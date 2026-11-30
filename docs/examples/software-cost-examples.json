@@ -1,0 +1,49 @@
+[
+  {
+    "label": "Mensuel",
+    "billingCycle": "MONTHLY",
+    "seats": 7,
+    "unitPrice": "19.99",
+    "monthly": "139,93 €",
+    "annual": "1 679,16 €",
+    "oneTime": "0,00 €"
+  },
+  {
+    "label": "Annuel",
+    "billingCycle": "YEARLY",
+    "seats": 3,
+    "unitPrice": "100.10",
+    "monthly": "25,03 €",
+    "annual": "300,30 €",
+    "oneTime": "0,00 €"
+  },
+  {
+    "label": "Achat unique",
+    "billingCycle": "ONE_TIME",
+    "seats": 4,
+    "unitPrice": "249.90",
+    "monthly": "0,00 €",
+    "annual": "0,00 €",
+    "oneTime": "999,60 €"
+  },
+  {
+    "label": "Essai gratuit",
+    "billingCycle": "MONTHLY",
+    "seats": 8,
+    "unitPrice": "0",
+    "status": "TRIAL",
+    "monthly": "0,00 €",
+    "annual": "0,00 €",
+    "oneTime": "0,00 €"
+  },
+  {
+    "label": "Deux sièges d’employés partis sur huit",
+    "billingCycle": "MONTHLY",
+    "seats": 8,
+    "unitPrice": "19.99",
+    "departed": 2,
+    "monthly": "39,98 €",
+    "annual": "479,76 €",
+    "oneTime": "0,00 €"
+  }
+]

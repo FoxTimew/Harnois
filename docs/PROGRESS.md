@@ -2,6 +2,26 @@
 
 ## Fait
 
+- Phase 06 implémentée depuis `main` (`90d2936`) sur `feat/06-software` :
+  catalogue et offres, abonnements et coûts Decimal, licences chiffrées,
+  comptes, accès, revue et retrait global au départ. Pages personnelles et
+  onglets employés renseignés ; exports CSV auditables sans clé.
+- Premier commit `6553aeb` : espaces insécables des deux côtés du tiret cadratin
+  dans les PDF. Étiquette étroite et attestation rendues et relues ; exemple
+  [régénéré](examples/equipment-label-typography.pdf). La coquille « fctif »,
+  non reproduite, reste ignorée à la demande du propriétaire.
+- Migration `20261130145727_software_subscription_accounts` créée par Prisma.
+  Second `migrate dev` immédiatement après :
+  `Already in sync, no schema change or pending migration was found.`
+- Le périmètre, les règles et les résultats de phase 06 sont décrits dans
+  [SOFTWARE.md](SOFTWARE.md) et [PHASE06-VALIDATION.md](PHASE06-VALIDATION.md).
+  Aucune dépendance, variable d’environnement, configuration serveur ni workflow ajouté.
+- Vérification locale finale avec les quatre variables de CI : lint, typecheck,
+  728 tests Vitest et build réussis. 54 scénarios Playwright validés à 375/1280 px,
+  soit 782 cas automatisés ; 18 captures fictives dans `docs/screenshots/phase06/`.
+- Image Docker de production construite et démarrée localement sous UID 1000 ;
+  connexion HTTP 200 et redirection des visiteurs anonymes des abonnements vérifiées.
+
 - Plan de phase 00 validé le 5 novembre 2026.
 - Base de travail : `main`, commit `60e3d6c963c68537e650b555064db2238a32875b`.
 - Socle implémenté sur `chore/00-bootstrap` : Next.js App Router, TypeScript strict,
@@ -226,6 +246,23 @@
 
 ## Décisions
 
+- Phase 06 : une seule fonction pure de statut effectif, dates civiles de Paris,
+  fin inclusive. Aucune persistance d’expiration en lecture. Renouveler remet
+  explicitement ACTIVE, que l’expiration soit enregistrée ou calculée.
+- Échéance automatique absente : début + un cycle, puis rattrapage jusqu’à
+  aujourd’hui avec conservation du jour d’ancrage (31 et 29 février compris).
+  Les tris et exports utilisent cette échéance calculée sans modifier la date stockée.
+- Coûts en Decimal de précision 40 ; total des bases annuelles avant division,
+  arrondi HALF_UP au centime seulement à l’affichage. ONE_TIME hors récurrent.
+- Licences non révoquées toujours occupantes, même après annulation/expiration.
+  L’organisation ventile seulement les coûts. Aucune action auprès des fournisseurs.
+- Droits de modification, export et revue réservés ADMIN/IT_MANAGER. TECHNICIAN
+  sans montants ni clés ; EMPLOYEE limité à son employé lié. Clés liées à leur
+  ID par AES-GCM, révélation auditée après preuve récente et masquée à 20 secondes.
+- Les nouveaux tableaux calculent leurs projections de dates/revue côté serveur
+  avant pagination pour conserver une politique unique. Le socle de validation
+  et les composants communs sont regroupés, les services restent par domaine.
+
 - Phase 05 : règles, machine à états, CSV, QR et impression dans
   [EQUIPMENT.md](EQUIPMENT.md). Prix exclu des réponses TECHNICIAN ; historique
   EMPLOYEE sans détenteurs suivants. Documents et scan réservés à l'équipe IT.
@@ -336,6 +373,14 @@
 
 ## Points ouverts
 
+- Phase 06 : validation HTTPS et presse-papiers sur les postes réels, Android/iPhone,
+  Safari/Firefox et lecteur d’écran non réalisée. Les preuves navigateur utilisent
+  Chromium local et des données fictives. Aucun appel réel à un éditeur de logiciel.
+- Les rappels après retrait et la liste de contrôle ne prouvent pas la suppression
+  effective sur les plateformes externes ; elle reste à effectuer par l’équipe IT.
+- Le test PDF porte sur le rendu local. Impression physique et autres lecteurs PDF
+  non vérifiés pour ce correctif.
+
 - Phase 05 : essais de caméra réels Chrome Android/Safari iOS en HTTPS, et impression
   L7160 à 100 % sur l'imprimante cible. Les PDF et QR ont été validés numériquement.
 - Déployer l'extension du modèle Nginx aux endpoints d'import équipements ; aucun
@@ -396,8 +441,14 @@
 
 ## Plus tard
 
+- Phase 11 : persistance planifiée des expirations et rappels de renouvellement,
+  en réutilisant la politique pure de phase 06.
+- Si le catalogue devient volumineux : paginer les sélecteurs, optimiser les
+  projections de statut/revue et réduire le verrou global employés conservé pour
+  la cohérence des départs, sans perdre les garanties transactionnelles.
+
 - Phases suivantes : remplir les onglets métier restants de la fiche employé
-  (logiciels/licences, comptes, tickets, checklists).
+  (tickets, checklists).
 - Phase 07 : photos et pièces jointes des équipements. Si le volume du parc
   l'exige, paginer les sélecteurs et réduire le périmètre d'invalidation de l'aperçu
   CSV, en conservant les garanties de concurrence et de confirmation atomique.

@@ -199,6 +199,12 @@ Une configuration partielle Google, Microsoft ou S3 est refusée au démarrage.
 
 ## Dépendances et contribution
 
+La phase 06 ajoute les [logiciels, abonnements, licences et comptes](docs/SOFTWARE.md),
+la revue des accès et la liste de contrôle au départ. Aucune nouvelle dépendance
+ni variable n’est nécessaire. Appliquer les migrations avant de démarrer la
+nouvelle version. Les [preuves de validation](docs/PHASE06-VALIDATION.md)
+rassemblent les tests, captures, coûts et le correctif typographique PDF.
+
 La phase 04 ajoute les [employés et référentiels](docs/EMPLOYEES.md), leur
 [import/export CSV](docs/EMPLOYEE-IMPORT.md), la recherche sans accents et le
 seed fictif protégé. La migration requiert le module PostgreSQL `pg_trgm`
