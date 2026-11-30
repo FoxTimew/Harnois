@@ -16,6 +16,9 @@ export function actionMessage(code: string, details?: Record<string, number>) {
   if (code === "REFERENCE_IN_USE" || code === "DEPARTMENT_HAS_EMPLOYEES") {
     const labels: Record<string, string> = {
       children: "sous-catégorie(s)",
+      plans: "offre(s)",
+      accounts: "compte(s)",
+      tickets: "ticket(s)",
       software: "logiciel(s)",
       invoices: "facture(s)",
       departments: "pôle(s)",
@@ -33,6 +36,23 @@ export function actionMessage(code: string, details?: Record<string, number>) {
     );
   }
   const messages: Record<string, string> = {
+    CAPACITY_EXCEEDED:
+      "Il ne reste pas assez de sièges. Aucun membre du lot n’a été attribué.",
+    SEATS_IN_USE:
+      "Retirez d’abord les licences excédentaires, y compris celles d’employés partis.",
+    ACCOUNT_NOT_SHARED:
+      "Un compte non partagé ne peut avoir qu’un seul accès actif.",
+    ACCESSES_IN_USE: "Retirez les accès avant d’archiver ce compte.",
+    ACCOUNT_INACTIVE: "Ce compte est suspendu ou archivé.",
+    SUBSCRIPTION_INACTIVE:
+      "Cet abonnement n’est pas utilisable : à venir, annulé ou expiré.",
+    SOFTWARE_IMMUTABLE:
+      "Ce rattachement au logiciel ne peut plus être modifié.",
+    INVALID_TRANSITION: "Cette transition n’est pas autorisée.",
+    RENEW_REQUIRED:
+      "Utilisez l’action Renouveler pour modifier les dates d’un abonnement expiré.",
+    EXPORT_LIMIT:
+      "Plus de 10 000 lignes. Affinez les filtres avant d’exporter.",
     NOTES_TOO_LONG:
       "Les notes et le motif dépassent 2 000 caractères. Raccourcissez le texte avant de valider.",
     CATEGORY_CYCLE: "Ce parent formerait une boucle de catégories.",
