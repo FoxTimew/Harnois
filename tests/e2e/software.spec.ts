@@ -240,12 +240,20 @@ test("ADMIN: catalog, subscription, bulk grant, review and departure checklist",
     }),
   ).toBeVisible();
   await capture(page, "departure", info.project.name);
+  // Another administrator updates the account after this page's initial read.
+  await db.softwareAccount.update({
+    where: { id: accountId },
+    data: { identifier: "updated-after-page-load@demonstration.invalid" },
+  });
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Tout retirer dans Harnois" }).click();
   await expect(
     page.getByRole("heading", {
       name: "Liste de contrôle chez les fournisseurs",
     }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel(/Accès · .*updated-after-page-load@demonstration.invalid/),
   ).toBeVisible();
   await expect(
     page.getByText(

@@ -414,7 +414,14 @@ it("revokes departure licenses and accesses atomically with durable individual a
       employeeId: e.id,
       kind: "all",
     }),
-  ).toEqual({ licenses: 1, accesses: 1 });
+  ).toMatchObject({
+    licenses: 1,
+    accesses: 1,
+    checklist: [
+      expect.stringMatching(/^Licence · .+ · Standard$/),
+      expect.stringMatching(/^Accès · .+ · account@example.invalid$/),
+    ],
+  });
   expect(
     await f.db.license.count({
       where: { employeeId: e.id, revokedAt: { not: null } },
@@ -438,6 +445,7 @@ it("revokes departure licenses and accesses atomically with durable individual a
     },
   });
   expect(audits).toHaveLength(3);
+  expect(JSON.stringify(audits)).not.toContain("account@example.invalid");
 });
 it("keeps revoked history, rejects departed grants and audits CSV without content", async () => {
   const s = await setup(),

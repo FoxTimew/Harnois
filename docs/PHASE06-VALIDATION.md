@@ -5,10 +5,10 @@ Validation locale du 30 novembre 2026, sur `feat/06-software`, depuis `main`
 
 ## Contrôles et totaux
 
-- `npm run lint` : réussi (15,6 s).
-- `npm run typecheck` : réussi (14,4 s).
-- `npm run test` : **728 tests, 24 fichiers, tous réussis** (55,9 s, commande).
-- `npm run build` : réussi (21,6 s), sortie standalone.
+- `npm run lint` : réussi (14,9 s).
+- `npm run typecheck` : réussi (8,4 s).
+- `npm run test` : **728 tests, 24 fichiers, tous réussis** (61,3 s, commande).
+- `npm run build` : réussi (27,2 s), sortie standalone.
 - Image Docker `harnois:phase06` construite sans secret de build ; démarrage
   local vérifié avec les quatre variables, utilisateur UID 1000, connexion
   HTTP 200 et `/subscriptions` anonyme redirigé vers la connexion (HTTP 307).
@@ -69,6 +69,9 @@ Sources : [intégration](../tests/integration/software.test.ts),
 - Formulaires logiciel, offre, essai, abonnement et compte réellement soumis
   dans les deux formats d’écran ; attributions/retraits, exports, pages personnelles
   et restrictions HTTP vérifiés.
+- Récapitulatif de départ produit par la transaction : un compte modifié après
+  chargement de la page apparaît avec son libellé courant dans la liste de contrôle,
+  sans ajouter ce libellé à l’audit. Parcours relancé aux deux largeurs après correction.
 
 ## Migration
 

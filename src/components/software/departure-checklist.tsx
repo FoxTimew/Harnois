@@ -26,12 +26,6 @@ export function DepartureChecklist({
       )
     )
       return;
-    const names = [
-      ...(kind !== "accesses"
-        ? licenses.map((l) => "Licence · " + l.name)
-        : []),
-      ...(kind !== "licenses" ? accesses.map((a) => "Accès · " + a.name) : []),
-    ];
     start(async () => {
       const result = await softwareAction("departure", { employeeId, kind });
       setMessage(
@@ -40,7 +34,9 @@ export function DepartureChecklist({
           : "Retrait enregistré. Terminez les actions chez les fournisseurs ci-dessous.",
       );
       if (!result.error) {
-        setRemoved((current) => [...new Set([...current, ...names])]);
+        setRemoved((current) => [
+          ...new Set([...current, ...(result.checklist ?? [])]),
+        ]);
       }
     });
   }

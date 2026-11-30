@@ -52,7 +52,7 @@ const schemas = {
 export async function softwareAction(
   kind: keyof typeof schemas,
   input: unknown,
-): Promise<ActionResult & { id?: string }> {
+): Promise<ActionResult & { id?: string; checklist?: string[] }> {
   try {
     const operation = z
       .enum(
@@ -94,7 +94,7 @@ export async function softwareAction(
     });
     const db = getDb(),
       actor = { userId: user.id, sessionId: session.id };
-    let result: { id?: string } | void = undefined;
+    let result: { id?: string; checklist?: string[] } | void = undefined;
     switch (operation) {
       case "software":
         result = await mutateSoftware(db, actor, data);
@@ -127,7 +127,7 @@ export async function softwareAction(
         await reviewSoftwareAccount(db, actor, data);
         break;
       case "departure":
-        await revokeEmployeeEntitlements(db, actor, data);
+        result = await revokeEmployeeEntitlements(db, actor, data);
         break;
     }
     for (const path of [

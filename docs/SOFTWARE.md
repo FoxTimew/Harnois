@@ -104,6 +104,9 @@ Les retraits écrivent `revokedAt`. Chaque retrait rappelle l’action externe :
 La fiche de modification d’employé présente les logiciels et comptes à clôturer.
 Le bouton global relit l’ensemble des attributions sous verrou et les retire dans
 une transaction avec audits individuels et récapitulatif. Ces attributions ne
+proviennent pas de la liste affichée au chargement : les libellés du récapitulatif
+sont aussi relus dans la transaction, afin de refléter les retraits réels. Ils ne
+sont jamais inscrits dans l’audit. Les attributions ne
 bloquent pas le départ ; la gestion du compte Harnois conserve les règles de phase 04.
 La liste de contrôle après retrait reste affichée dans l’onglet courant ; elle
 n’est pas une synchronisation ni une preuve de révocation chez un fournisseur.

@@ -21,6 +21,10 @@
   soit 782 cas automatisés ; 18 captures fictives dans `docs/screenshots/phase06/`.
 - Image Docker de production construite et démarrée localement sous UID 1000 ;
   connexion HTTP 200 et redirection des visiteurs anonymes des abonnements vérifiées.
+- [PR #8](https://github.com/FoxTimew/Harnois/pull/8) ouverte pour relecture, sans merge.
+  Le statut du dernier commit est consultable dans ses contrôles GitHub.
+- Récapitulatif de départ relu dans la transaction : le test navigateur vérifie
+  aussi un compte modifié après chargement de la page, sans libellé dans l’audit.
 
 - Plan de phase 00 validé le 5 novembre 2026.
 - Base de travail : `main`, commit `60e3d6c963c68537e650b555064db2238a32875b`.

@@ -29,6 +29,38 @@ export async function revokeEmployeeEntitlements(
       });
       if (!employee) throw new ServiceError("NOT_FOUND", 404);
       // Recompute the complete current set under the departure/grant lock; no browser IDs.
+      const currentLicenses =
+        data.kind === "accesses"
+          ? []
+          : await tx.license.findMany({
+              where: { employeeId: data.employeeId, revokedAt: null },
+              select: {
+                subscription: {
+                  select: {
+                    plan: {
+                      select: {
+                        name: true,
+                        software: { select: { name: true } },
+                      },
+                    },
+                  },
+                },
+              },
+            });
+      const currentAccesses =
+        data.kind === "licenses"
+          ? []
+          : await tx.accountAccess.findMany({
+              where: { employeeId: data.employeeId, revokedAt: null },
+              select: {
+                account: {
+                  select: {
+                    identifier: true,
+                    software: { select: { name: true } },
+                  },
+                },
+              },
+            });
       const licenses =
         data.kind === "accesses"
           ? 0
@@ -44,7 +76,20 @@ export async function revokeEmployeeEntitlements(
         entityId: data.employeeId,
         changes: { licenses, accesses },
       });
-      return { licenses, accesses };
+      return {
+        licenses,
+        accesses,
+        checklist: [
+          ...currentLicenses.map(
+            ({ subscription: { plan } }) =>
+              `Licence · ${plan.software.name} · ${plan.name}`,
+          ),
+          ...currentAccesses.map(
+            ({ account }) =>
+              `Accès · ${account.software.name} · ${account.identifier}`,
+          ),
+        ],
+      };
     },
   );
 }
