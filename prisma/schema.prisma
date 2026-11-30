@@ -551,6 +551,8 @@ model Software {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([supplierId])
 }
 
 model SoftwarePlan {
@@ -563,6 +565,7 @@ model SoftwarePlan {
   currency     String       @default("EUR")
 
   subscriptions Subscription[]
+  updatedAt     DateTime       @default(now()) @updatedAt
 
   @@unique([softwareId, name])
 }
@@ -594,6 +597,8 @@ model Subscription {
   @@index([planId])
   @@index([status])
   @@index([renewalDate])
+  @@index([organizationId])
+  @@index([endDate])
 }
 
 // Licences disponibles = Subscription.seats - nombre de License où revokedAt IS NULL
@@ -606,6 +611,7 @@ model License {
   licenseKey     String? // chiffrée côté application avant stockage
   assignedAt     DateTime     @default(now())
   revokedAt      DateTime?
+  updatedAt      DateTime     @default(now()) @updatedAt
 
   @@unique([subscriptionId, employeeId], where: { revokedAt: null }, map: "License_active_subscription_employee_key")
   @@index([subscriptionId, revokedAt])
@@ -620,16 +626,17 @@ model License {
 // ---------------------------------------------------------------------
 
 model SoftwareAccount {
-  id             String        @id @default(cuid())
-  identifier     String // login ou email utilisé sur la plateforme
-  softwareId     String
-  software       Software      @relation(fields: [softwareId], references: [id], onDelete: Restrict)
-  isShared       Boolean       @default(false)
-  status         AccountStatus @default(ACTIVE)
-  mfaEnabled     Boolean       @default(false)
-  url            String?
-  notes          String?
-  lastReviewedAt DateTime? // dernière revue des accès
+  id                      String        @id @default(cuid())
+  identifier              String // login ou email utilisé sur la plateforme
+  softwareId              String
+  software                Software      @relation(fields: [softwareId], references: [id], onDelete: Restrict)
+  isShared                Boolean       @default(false)
+  status                  AccountStatus @default(ACTIVE)
+  mfaEnabled              Boolean       @default(false)
+  url                     String?
+  notes                   String?
+  lastReviewedAt          DateTime? // dernière revue des accès
+  passwordManagerLocation String?       @db.VarChar(255)
 
   accesses AccountAccess[]
 
@@ -637,6 +644,7 @@ model SoftwareAccount {
   updatedAt DateTime @updatedAt
 
   @@unique([softwareId, identifier])
+  @@index([status, lastReviewedAt])
 }
 
 model AccountAccess {
