@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { employeeLicenses } from "@/server/services/licenses";
+import { employeeAccounts } from "@/server/services/account-accesses";
+import { LicenseCards, AccountCards } from "@/components/software/entitlements";
 import { employeeEquipment } from "@/server/services/equipment";
 import { EmployeeEquipment } from "@/components/equipment/equipment-history";
 import { notFound } from "next/navigation";
@@ -188,6 +191,18 @@ export default async function EmployeePage({
       ) : tab === "equipment" ? (
         <EmployeeEquipment
           rows={material ?? []}
+          personal={user.role === "EMPLOYEE"}
+        />
+      ) : tab === "software" ? (
+        <LicenseCards
+          rows={await employeeLicenses(getDb(), actor, id)}
+          manage={edit}
+          personal={user.role === "EMPLOYEE"}
+        />
+      ) : tab === "accounts" ? (
+        <AccountCards
+          rows={await employeeAccounts(getDb(), actor, id)}
+          manage={edit}
           personal={user.role === "EMPLOYEE"}
         />
       ) : tab === "history" ? (

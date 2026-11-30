@@ -139,6 +139,8 @@ test("admin invitation form is protected by role and displays delivery failures"
   const { recoveryCodes } = await confirmation.json();
   await page.goto("/profile/security");
   await expect(page).toHaveURL(/\/profile\/security$/);
+  if (info.project.name === "mobile")
+    await page.getByRole("button", { name: "Plus", exact: true }).click();
   await page
     .getByRole("link", { name: "Administration", exact: true })
     .filter({ visible: true })

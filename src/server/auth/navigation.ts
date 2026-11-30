@@ -41,6 +41,18 @@ export function visibleNavigation(user: PermissionUser) {
               icon: "computer",
             },
             {
+              id: "my-software",
+              label: "Mes logiciels",
+              href: "/my-software",
+              icon: "software",
+            },
+            {
+              id: "my-accounts",
+              label: "Mes comptes",
+              href: "/my-accounts",
+              icon: "key",
+            },
+            {
               id: "my-employee",
               label: "Ma fiche",
               href: "/employees/" + user.employeeId,

@@ -1,4 +1,7 @@
 import { employeeEquipment } from "@/server/services/equipment";
+import { employeeLicenses } from "@/server/services/licenses";
+import { employeeAccounts } from "@/server/services/account-accesses";
+import { DepartureChecklist } from "@/components/software/departure-checklist";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePageUser } from "@/server/auth/require-page-user";
@@ -62,6 +65,21 @@ export default async function EditEmployeePage({
           </p>
         </aside>
       )}
+      <DepartureChecklist
+        employeeId={id}
+        licenses={(await employeeLicenses(getDb(), actor, id))
+          .filter((l) => !l.revokedAt)
+          .map((l) => ({
+            id: l.id,
+            name: l.software.name + " · " + l.planName,
+          }))}
+        accesses={(await employeeAccounts(getDb(), actor, id))
+          .filter((a) => !a.revokedAt)
+          .map((a) => ({
+            id: a.id,
+            name: a.account.software.name + " · " + a.account.identifier,
+          }))}
+      />
       <EmployeeEditor
         key={row.updatedAt}
         id={id}
