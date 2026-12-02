@@ -9,6 +9,8 @@ Voir [le fonctionnement et le déploiement de l'authentification](docs/AUTHENTIC
 La phase 05 ajoute les équipements, catégories, fournisseurs, assignations et prêts,
 l'import/export CSV, les attestations PDF, les étiquettes QR et « Mon matériel ».
 Voir [les règles et l'utilisation du parc](docs/EQUIPMENT.md).
+La phase 07 ajoute les factures, photos et logos : voir [INVOICES.md](docs/INVOICES.md)
+et [FILES.md](docs/FILES.md) pour le stockage privé et le déploiement.
 Un build local ne vérifie plus les types : exécuter `npm run typecheck` avant tout push,
 en plus de lint, test et build. La configuration Vitest reste séquentielle.
 
@@ -17,7 +19,8 @@ en plus de lint, test et build. La configuration Vitest reste séquentielle.
 - Node.js **24.x** et npm (développement vérifié avec Node 24.13.1, npm 11.8.0).
 - Docker Engine / Docker Desktop avec Docker Compose v2 ou ultérieur.
 - Git. Le client PostgreSQL local n'est pas nécessaire : `psql` est inclus dans le conteneur.
-- Ports locaux disponibles : 5433 (PostgreSQL), 8333 (S3), 1025/8025 (Mailpit), 3000 (Next.js).
+- Ports locaux disponibles : 5433 (PostgreSQL), 1025/8025 (Mailpit), 3000 (Next.js).
+  Aucun port S3 publié. Le port 3041 est réservé aux tests navigateur.
 
 ## Installation locale
 
@@ -36,22 +39,27 @@ par Git et exclus des images Docker. Ne jamais les afficher dans les logs.
 - La base de développement s'appelle `harnois`, celle des tests **obligatoirement `harnois_test`**.
 - Générer BETTER_AUTH_SECRET et ENCRYPTION_KEY : `openssl rand -hex 32` pour chacune.
   ENCRYPTION_KEY doit comporter exactement 64 caractères hexadécimaux.
-- Définir les clés S3 locales et conserver le bucket `harnois-dev`.
+- Définir les quatre clés S3 (application et initialisation distinctes), bucket `harnois-dev`.
 - Les identifiants Google/Microsoft restent facultatifs ; les boutons sont alors désactivés.
-- SMTP local : localhost:1025, SMTP_FROM renseigné, SMTP_SECURE=false et SMTP_REQUIRE_TLS=false.
+- SMTP dans Compose : mailpit:1025, SMTP_FROM renseigné, SMTP_SECURE=false et SMTP_REQUIRE_TLS=false.
 
 Depuis une installation propre, exécuter :
 
 ```sh
-docker compose up -d
-npm run db:migrate
-npm run db:seed
-npm run dev
+docker compose build app
+docker compose up -d db seaweedfs mailpit
+docker compose run --rm app npm run db:migrate
+docker compose run --rm app npm run db:seed
+docker compose up -d app
 ```
 
 Ouvrir [Harnois](http://localhost:3000) et [Mailpit](http://localhost:8025).
-Le service S3 écoute sur `http://localhost:8333` ; son endpoint requiert une
-authentification S3, ce n'est pas une console Web.
+L’application de développement tourne dans Compose avec rechargement du code monté.
+S3 est accessible uniquement sur le réseau interne à `http://seaweedfs:8333`.
+Les commandes de développement utilisant DATABASE_URL se lancent avec
+`docker compose exec app <commande>`. Les tests hôte gardent `.env.test` sur localhost:5433.
+Après un changement du verrou npm, reconstruire l'image puis exécuter
+`docker compose run --rm app npm ci` pour mettre à jour le volume node_modules.
 
 Compose lance PostgreSQL 17, SeaweedFS 4.48 en mode `weed server -s3` et Mailpit.
 Deux services ponctuels écrivent la configuration S3 dans un volume privé puis
@@ -94,8 +102,8 @@ volumes contenant des données à conserver. `docker compose stop` conserve les 
 Pour créer une migration nommée :
 
 ```sh
-npx prisma migrate dev --name <nom>
-npx prisma generate
+docker compose exec app npx prisma migrate dev --name <nom>
+docker compose exec app npx prisma generate
 ```
 
 Ne jamais modifier une migration déjà mergée. Les quatre index partiels sont
@@ -121,6 +129,11 @@ DATABASE_URL héritée du terminal. Ils refusent toute base ne s'appelant pas
 Les tests du socle annulent leurs transactions. Les parcours Better Auth utilisent
 de vraies transactions et nettoient uniquement les enregistrements qu'ils créent,
 même en cas d'échec. Playwright réserve le port 3041 et utilise la même base de test.
+Depuis la phase 07, il construit et lance une image de production avec un SeaweedFS
+privé dédié (`compose.e2e.yml`). Le réseau `harnois_default` doit exister (service
+db de développement démarré). Les identifiants S3 de test sont générés dans un
+fichier ignoré, jamais affichés ; les objets créés sont supprimés après chaque test.
+Le stockage des tests Vitest est simulé : aucun S3 ni Docker requis par la CI.
 Exécuter Vitest et Playwright successivement, jamais en parallèle sur cette base :
 le test du seed vérifie volontairement l'absence d'autres employés.
 

@@ -2,6 +2,21 @@
 
 ## Fait
 
+- Phase 07 implémentée depuis `main` (`567b42d`) sur `feat/07-invoices`, après
+  merge de la PR #8 explicitement autorisé par le propriétaire.
+- Factures, TVA Decimal, états, totaux PostgreSQL, liens équipement/abonnement,
+  export comptable audité ; photos du matériel et logos privés.
+- SeaweedFS interne en développement et production ; application dev dans Compose,
+  initialisation idempotente et identités S3 séparées. Pipeline de fichiers borné,
+  nettoyage durable, réencodage sans EXIF et restriction à un seul parent en base.
+- Migration `20261202102317_invoice_files_storage` appliquée, puis second migrate dev :
+  `Already in sync, no schema change or pending migration was found.`
+  CHECK conservée, insertions avec zéro ou deux parents refusées.
+- Preuves et résultats : [PHASE07-VALIDATION.md](PHASE07-VALIDATION.md).
+- Lint, typecheck, 776 tests Vitest et build réussis avec les quatre variables CI.
+  64 parcours Playwright à 375/1280 px et un benchmark dans l'image de production
+  avec le vrai SeaweedFS réussis, soit 841 tests. Douze captures relues.
+
 - Phase 06 implémentée depuis `main` (`90d2936`) sur `feat/06-software` :
   catalogue et offres, abonnements et coûts Decimal, licences chiffrées,
   comptes, accès, revue et retrait global au départ. Pages personnelles et
@@ -250,6 +265,16 @@
 
 ## Décisions
 
+- Phase 07 : 10 Mo = 10 000 000 octets, logo 512 000 octets, 40 MP maximum.
+  JPEG/WEBP qualité 90, PNG sans perte, aucune réduction de dimensions.
+  Deux traitements simultanés et deux en attente ; tmpfs 96 Mio dans les deux Compose.
+- Les PDF sont téléchargés. Aucun accès S3 navigateur, aucune URL présignée.
+  `file-type` est externalisé pour préserver son chargement dynamique de strtok3
+  dans le standalone ; sharp est aussi externalisé et testé dans l'image finale.
+- Contrôle CHECK SQL autorisé par le propriétaire, préservé par Prisma 7.10.1.
+  Les avoirs restent reportés. Les libellés existants sont explicitement HT,
+  avec compatibilité de l'ancien nom de colonne d'import d'équipement.
+
 - Phase 06 : une seule fonction pure de statut effectif, dates civiles de Paris,
   fin inclusive. Aucune persistance d’expiration en lecture. Renouveler remet
   explicitement ACTIVE, que l’expiration soit enregistrée ou calculée.
@@ -377,6 +402,18 @@
 
 ## Points ouverts
 
+- Phase 07 : conversion HEIC et envoi depuis Safari iOS sur iPhone réel, Android,
+  HTTPS/Nginx du staging, lecteur d'écran et restauration du volume S3 non testés.
+  Aucun accès au serveur ni modification de ses services/workflows.
+- Installer le modèle Nginx d'envoi et compléter les variables S3 du staging,
+  notamment les deux identifiants bootstrap distincts, selon [FILES.md](FILES.md).
+- SeaweedFS 4.48 ferme la connexion sur certaines routes OPTIONS globales refusées
+  (`/` ou `/bucket` sans barre finale), au lieu de renvoyer 403. Aucun en-tête CORS
+  autorisé, routes objets vérifiées ; suivre la correction amont lors d'une mise à jour.
+- La mesure de deux images de 40 MP atteint 754,0 Mio au pic du conteneur ; prévoir
+  une marge et mesurer la charge réelle du staging. Le tmpfs ne borne pas la mémoire
+  native du décodage. La limite de concurrence vaut par processus applicatif.
+
 - Phase 06 : validation HTTPS et presse-papiers sur les postes réels, Android/iPhone,
   Safari/Firefox et lecteur d’écran non réalisée. Les preuves navigateur utilisent
   Chromium local et des données fictives. Aucun appel réel à un éditeur de logiciel.
@@ -445,6 +482,11 @@
 
 ## Plus tard
 
+- Phase 11 : reprise bornée de StorageCleanup sous verrou, avec contrôle du bail
+  expiré et des références ; métriques/alertes sur les échecs de nettoyage.
+- Phase 12 : sauvegarde et restauration cohérentes PostgreSQL + volume s3-data.
+- Avoirs et antivirus des PDF si le périmètre métier l'exige ultérieurement.
+
 - Phase 11 : persistance planifiée des expirations et rappels de renouvellement,
   en réutilisant la politique pure de phase 06.
 - Si le catalogue devient volumineux : paginer les sélecteurs, optimiser les
@@ -453,8 +495,7 @@
 
 - Phases suivantes : remplir les onglets métier restants de la fiche employé
   (tickets, checklists).
-- Phase 07 : photos et pièces jointes des équipements. Si le volume du parc
-  l'exige, paginer les sélecteurs et réduire le périmètre d'invalidation de l'aperçu
+- Si le volume du parc l'exige, paginer les sélecteurs et réduire le périmètre d'invalidation de l'aperçu
   CSV, en conservant les garanties de concurrence et de confirmation atomique.
 - Si le volume d'employés le justifie, réduire le périmètre de l'empreinte
   d'aperçu et paginer les sélecteurs ; conserver les garanties transactionnelles.
@@ -468,5 +509,4 @@
 - Rotation des clés de chiffrement et entretien borné des challenges MFA expirés
   à concevoir dans les phases d'exploitation ; conserver le format versionné.
 - Phases métier : invariants transactionnels décrits dans AGENTS.md.
-- Phase 07 : choix du stockage S3 de production.
 - Phase 12 : PWA et service worker.

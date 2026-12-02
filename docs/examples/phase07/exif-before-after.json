@@ -1,0 +1,25 @@
+[
+  {
+    "SourceFile": "/evidence/tests/fixtures/files/laptop-gps.jpg",
+    "FileSize": 2046050,
+    "ImageWidth": 3165,
+    "ImageHeight": 2334,
+    "Orientation": "Horizontal (normal)",
+    "ImageDescription": "Photographie CC0, coordonnees GPS fictives pour test Harnois",
+    "XResolution": 300,
+    "YResolution": 300,
+    "ResolutionUnit": "inches",
+    "ExifImageWidth": 3165,
+    "ExifImageHeight": 2334,
+    "GPSLatitudeRef": "North",
+    "GPSLatitude": "48 deg 51' 24.00\"",
+    "GPSLongitudeRef": "East",
+    "GPSLongitude": "2 deg 21' 8.00\""
+  },
+  {
+    "SourceFile": "/evidence/docs/examples/phase07/photo-clean.jpg",
+    "FileSize": 1518222,
+    "ImageWidth": 3165,
+    "ImageHeight": 2334
+  }
+]

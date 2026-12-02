@@ -12,7 +12,9 @@ en français ; code, variables, branches et commits en anglais.
 - Authentification en phase 01 : Better Auth, Google, Microsoft et email + mot de passe.
 - 2FA maison en phase 02 : otplib, @simplewebauthn/server et @simplewebauthn/browser.
 - Tests Vitest (unitaires et intégration PostgreSQL réelle), Playwright (e2e séparés).
-- Stockage compatible S3 : SeaweedFS en développement ; production à décider en phase 07.
+- Stockage compatible S3 : SeaweedFS privé en développement et en production.
+  Les fichiers passent uniquement par les Route Handlers, jamais par une URL S3 navigateur.
+  Application de développement dans Compose ; aucun port S3 publié ni CORS.
 - Brevo pour emails/SMS ; Mailpit pour les emails en développement.
 - Dépendances stables publiées depuis plus de 14 jours, versions exactes sans `^` ni `~`.
   Jamais de versions rc, beta, canary ou next. Vérifier aussi les dépendances transitives du verrou.
@@ -63,6 +65,9 @@ en français ; code, variables, branches et commits en anglais.
 - Migrations avec `prisma migrate dev --name <nom>` ; ne jamais modifier une migration mergée.
 - Les quatre index partiels sont déclarés dans le schéma (`partialIndexes`).
   Ne pas maintenir de SQL manuel séparé ; vérifier l'absence de dérive au second migrate dev.
+- Exception phase 07 validée : CHECK Attachment_exactly_one_parent_check dans la migration,
+  num_nonnulls(invoiceId, ticketId, equipmentId, softwareId) = 1. Préserver cette
+  contrainte SQL non représentable dans Prisma et vérifier l'absence de dérive.
 - Tests locaux uniquement sur `harnois_test`, via `.env.test`, jamais sur la base de développement.
   Chaque test nettoie ses propres données, notamment par rollback transactionnel.
 - En CI, utiliser directement la base jetable fournie par DATABASE_URL, sans Docker.
