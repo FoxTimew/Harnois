@@ -194,6 +194,15 @@ export function authFixture(
       await original.attachment.deleteMany({
         where: { id: { in: ids("Attachment") } },
       });
+      await original.ticketEvent.deleteMany({
+        where: { id: { in: ids("TicketEvent") } },
+      });
+      await original.ticketComment.deleteMany({
+        where: { id: { in: ids("TicketComment") } },
+      });
+      await original.ticket.deleteMany({
+        where: { id: { in: ids("Ticket") } },
+      });
       await original.storageCleanup.deleteMany({
         where: { id: { in: ids("StorageCleanup") } },
       });

@@ -12,6 +12,7 @@ import {
   type Actor,
 } from "@/server/auth/service-access";
 import { ServiceError } from "./errors";
+import { ticketEventSchemas } from "@/lib/ticket-events";
 
 const securityActions = [
   "ASSIGNMENTS_EXPORTED",
@@ -61,6 +62,11 @@ const securityActions = [
 ] as const;
 // Future domain services must register their actions explicitly. Unknown events are ADMIN-only.
 const businessActions = [
+  "TICKET_CREATED",
+  "TICKET_COMMENTED",
+  "TICKET_STATUS_CHANGED",
+  "TICKET_PRIORITY_CHANGED",
+  "TICKET_ASSIGNED",
   "INVOICE_CREATED",
   "INVOICE_UPDATED",
   "INVOICE_STATUS_CHANGED",
@@ -182,6 +188,11 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  TICKET_CREATED: ticketEventSchemas.CREATED,
+  TICKET_COMMENTED: ticketEventSchemas.COMMENTED,
+  TICKET_STATUS_CHANGED: ticketEventSchemas.STATUS_CHANGED,
+  TICKET_PRIORITY_CHANGED: ticketEventSchemas.PRIORITY_CHANGED,
+  TICKET_ASSIGNED: ticketEventSchemas.ASSIGNED,
   ASSIGNMENTS_EXPORTED: z
     .object({
       count: z.number().int().min(0).max(10000),
@@ -542,7 +553,8 @@ export function writeAudit(
       | "SoftwareAccount"
       | "AccountAccess"
       | "Invoice"
-      | "Attachment";
+      | "Attachment"
+      | "Ticket";
     // Software domain entities never carry raw model snapshots in audit changes.
 
     entityId?: string;
