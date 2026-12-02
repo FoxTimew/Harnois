@@ -377,7 +377,7 @@ test("ADMIN: editors persist catalogue, offers, subscriptions and account grants
     .getByLabel("Nom de l’offre", { exact: false })
     .fill("Offre navigateur");
   await page
-    .getByLabel("Prix catalogue par siège (€)", { exact: true })
+    .getByLabel("Prix catalogue par siège HT (€)", { exact: true })
     .fill("49,90");
   await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/software/${softwareId}$`));

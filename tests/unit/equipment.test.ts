@@ -112,7 +112,7 @@ describe("equipment validation", () => {
   it("reads the downloadable template and Windows-1252 data", () => {
     expect(
       readEquipmentCsv(Buffer.from(equipmentCsvTemplate())).records[0].cells
-        .prix_achat,
+        .prix_achat_ht,
     ).toBe("1 299,90");
     const bytes = Buffer.from(
       "designation;categorie\n\xc9cran;Moniteurs",
@@ -120,4 +120,19 @@ describe("equipment validation", () => {
     );
     expect(readEquipmentCsv(bytes).records[0].cells.designation).toBe("Écran");
   });
+});
+
+it("accepts the legacy price column but rejects ambiguous aliases", () => {
+  expect(
+    readEquipmentCsv(
+      Buffer.from("designation;categorie;prix_achat\nÉcran;Moniteurs;12"),
+    ).records[0].cells.prix_achat_ht,
+  ).toBe("12");
+  expect(() =>
+    readEquipmentCsv(
+      Buffer.from(
+        "designation;categorie;prix_achat;prix_achat_ht\nÉcran;Moniteurs;12;13",
+      ),
+    ),
+  ).toThrow("INVALID_CSV");
 });

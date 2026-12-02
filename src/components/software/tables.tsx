@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { DataTable, type DataColumn } from "@/components/data-table/data-table";
 import { TableFilters } from "@/components/data-table/filters";
 import { DownloadButton } from "@/components/equipment/download";
@@ -11,7 +12,24 @@ import type { listSoftware } from "@/server/services/software";
 import type { listSubscriptions } from "@/server/services/subscriptions";
 import type { listSoftwareAccounts } from "@/server/services/software-accounts";
 import { MutationButton } from "./mutation-button";
-export function SoftwareInitials({ name }: { name: string }) {
+export function SoftwareInitials({
+  name,
+  logo,
+}: {
+  name: string;
+  logo?: { id: string; width: number | null; height: number | null } | null;
+}) {
+  if (logo)
+    return (
+      <Image
+        unoptimized
+        src={`/api/attachments/${logo.id}`}
+        width={logo.width ?? 80}
+        height={logo.height ?? 80}
+        alt={`Logo ${name}`}
+        className="size-10 shrink-0 rounded-xl object-contain"
+      />
+    );
   return (
     <span
       aria-hidden
@@ -43,7 +61,7 @@ export function SoftwareTable({
           href={"/software/" + r.id}
           className="flex items-center gap-3 font-medium text-primary"
         >
-          <SoftwareInitials name={r.name} />
+          <SoftwareInitials name={r.name} logo={r.logo} />
           {r.name}
         </Link>
       ),
@@ -112,7 +130,7 @@ export function SubscriptionTable({
           {r.departed > 0 && (
             <span className="block text-xs text-danger">
               {r.departed} employé(s) parti(s) ·{" "}
-              {formatCost(r.costs.departedMonthly)}/mois
+              {formatCost(r.costs.departedMonthly)} HT/mois
             </span>
           )}
         </>
@@ -133,18 +151,22 @@ export function SubscriptionTable({
     },
     {
       id: "monthly",
-      label: "Mensuel",
+      label: "Mensuel HT",
       cell: (r) => formatCost(r.costs.monthly),
     },
-    { id: "annual", label: "Annuel", cell: (r) => formatCost(r.costs.annual) },
+    {
+      id: "annual",
+      label: "Annuel HT",
+      cell: (r) => formatCost(r.costs.annual),
+    },
   ];
   return (
     <>
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         {[
-          ["Récurrent mensuel", result.totals.monthly],
-          ["Récurrent annuel", result.totals.annual],
-          ["Achats uniques (hors récurrent)", result.totals.oneTime],
+          ["Récurrent mensuel HT", result.totals.monthly],
+          ["Récurrent annuel HT", result.totals.annual],
+          ["Achats uniques HT (hors récurrent)", result.totals.oneTime],
         ].map(([label, v]) => (
           <div key={label} className="rounded-xl border bg-card p-5">
             <p className="text-xs text-muted-foreground">{label}</p>

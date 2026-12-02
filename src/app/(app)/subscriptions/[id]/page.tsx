@@ -1,3 +1,5 @@
+import { invoiceLinks } from "@/server/services/invoices";
+import { InvoiceLinks } from "@/components/invoices/links";
 import Link from "next/link";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
@@ -32,6 +34,7 @@ export default async function Page({
       pageSize: 100,
     }),
     employees = await entitlementEmployeeOptions(getDb(), actor);
+  const invoices = await invoiceLinks(getDb(), actor, "subscription", id);
   const fields = subscriptionFieldsSchema.parse({
     planId: r.planId,
     organizationId: r.organizationId,
@@ -72,8 +75,8 @@ export default async function Page({
             "Sièges utilisés",
             r.used + " / " + r.seats + (r.full ? " · Complet" : ""),
           ],
-          ["Récurrent mensuel", formatCost(r.costs.monthly)],
-          ["Récurrent annuel", formatCost(r.costs.annual)],
+          ["Récurrent mensuel HT", formatCost(r.costs.monthly)],
+          ["Récurrent annuel HT", formatCost(r.costs.annual)],
           [
             "Prochaine échéance",
             displayCivilDate(r.nextRenewal) +
@@ -81,9 +84,12 @@ export default async function Page({
           ],
           [
             "Sièges d’employés partis",
-            r.departed + " · " + formatCost(r.costs.departedMonthly) + "/mois",
+            r.departed +
+              " · " +
+              formatCost(r.costs.departedMonthly) +
+              " HT/mois",
           ],
-          ["Achat unique", formatCost(r.costs.oneTime)],
+          ["Achat unique HT", formatCost(r.costs.oneTime)],
         ].map(([label, v]) => (
           <article key={label} className="rounded-xl border bg-card p-5">
             <p className="text-xs text-muted-foreground">{label}</p>
@@ -119,6 +125,9 @@ export default async function Page({
             Annuler immédiatement
           </MutationButton>
         )}
+      </div>
+      <div className="mb-6">
+        <InvoiceLinks result={invoices} kind="subscription" parentId={id} />
       </div>
       <h2 className="mb-4 text-xl font-semibold">Licences et historique</h2>
       <LicenseCards rows={licenses.rows} manage />

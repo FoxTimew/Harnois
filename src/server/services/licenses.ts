@@ -48,7 +48,16 @@ const select = {
       autoRenew: true,
       billingCycle: true,
       plan: {
-        select: { name: true, software: { select: { id: true, name: true } } },
+        select: {
+          name: true,
+          software: {
+            select: {
+              id: true,
+              name: true,
+              logo: { select: { id: true, width: true, height: true } },
+            },
+          },
+        },
       },
     },
   },

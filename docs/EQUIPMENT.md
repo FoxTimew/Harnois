@@ -64,7 +64,7 @@ ne peut pas être supprimé. Le comptage et la suppression s'exécutent sous ver
 [aperçu réellement obtenu](examples/equipment-import-preview-error.json).
 
 Colonnes : `numero_inventaire`, `designation`, `categorie`, `marque`, `modele`,
-`numero_serie`, `statut`, `etat`, `date_achat`, `prix_achat`, `fin_garantie`,
+`numero_serie`, `statut`, `etat`, `date_achat`, `prix_achat_ht`, `fin_garantie`,
 `amortissement_mois`, `fournisseur`, `site`, `employe_email`, `retour_prevu`.
 Les en-têtes désignation et catégorie sont obligatoires. Sur une création, leurs
 cellules le sont aussi ; sur une mise à jour, une cellule vide conserve la valeur.
@@ -123,3 +123,6 @@ lorsqu'on quitte la page. Aucune image n'est envoyée au serveur.
 Les exemples PDF du dossier `docs/examples` contiennent uniquement des données
 fictives et sont produits par les endpoints de l'image Docker de production.
 Ils sont destinés à la relecture ; leurs identifiants de test sont nettoyés ensuite.
+
+L’ancienne colonne `prix_achat` reste acceptée à l’import comme alias HT.
+La présence simultanée de `prix_achat` et `prix_achat_ht` est refusée.

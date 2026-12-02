@@ -1,0 +1,9 @@
+Authorized buckets: [ 'harnois-test' ]
+GetBucketCorsCommand 404 NoSuchCORSConfiguration
+HeadObjectCommand 403 Unknown
+{"method":"GET","origin":"https://example.invalid","status":403,"cors":[]}
+{"method":"GET","origin":"null","status":403,"cors":[]}
+{"method":"OPTIONS","origin":"https://example.invalid","status":403,"cors":[]}
+{"method":"OPTIONS","origin":"null","status":403,"cors":[]}
+Internal network: true
+Published ports: {}

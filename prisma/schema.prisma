@@ -535,15 +535,16 @@ model EquipmentAssignment {
 // ---------------------------------------------------------------------
 
 model Software {
-  id          String    @id @default(cuid())
-  name        String    @unique
+  id          String      @id @default(cuid())
+  name        String      @unique
   vendor      String? // éditeur
   category    String? // bureautique, design, gestion de projet...
   website     String?
-  logoUrl     String?
+  logoUrl     String? // legacy, unused; private logo relation is authoritative
+  logo        Attachment?
   description String?
   supplierId  String? // revendeur, si différent de l'éditeur
-  supplier    Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  supplier    Supplier?   @relation(fields: [supplierId], references: [id], onDelete: SetNull)
 
   plans    SoftwarePlan[]
   accounts SoftwareAccount[]
@@ -692,22 +693,29 @@ model Invoice {
 
   @@unique([supplierId, number])
   @@index([issueDate])
+  @@index([status, dueDate])
+  @@index([supplierId, issueDate])
 }
 
-// Fichiers stockés sur S3 / MinIO : factures, photos de matériel, captures de tickets
+// Fichiers stockés sur S3 / SeaweedFS : factures, photos de matériel, captures de tickets
 model Attachment {
   id         String @id @default(cuid())
   fileName   String
   mimeType   String
   sizeBytes  Int
+  sha256     String @db.Char(64)
+  width      Int?
+  height     Int?
   storageKey String @unique // chemin dans le bucket
 
   invoiceId    String?
-  invoice      Invoice?   @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoice      Invoice?   @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
   ticketId     String?
-  ticket       Ticket?    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  ticket       Ticket?    @relation(fields: [ticketId], references: [id], onDelete: Restrict)
   equipmentId  String?
-  equipment    Equipment? @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  equipment    Equipment? @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  softwareId   String?    @unique
+  software     Software?  @relation(fields: [softwareId], references: [id], onDelete: Restrict)
   uploadedById String?
   uploadedBy   User?      @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
 
@@ -716,6 +724,20 @@ model Attachment {
   @@index([invoiceId])
   @@index([ticketId])
   @@index([equipmentId])
+}
+
+// Durable reservations and post-commit deletion queue; worker delivered in phase 11.
+model StorageCleanup {
+  id            String    @id @default(cuid())
+  storageKey    String    @unique
+  notBefore     DateTime
+  attempts      Int       @default(0)
+  lastAttemptAt DateTime?
+  lastErrorCode String?   @db.VarChar(64)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([notBefore])
 }
 
 // ---------------------------------------------------------------------

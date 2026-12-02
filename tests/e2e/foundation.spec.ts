@@ -145,6 +145,11 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
           exact: true,
         }),
       ).toBeVisible();
+      await expect(
+        page
+          .getByRole("dialog")
+          .getByRole("link", { name: "Factures", exact: true }),
+      ).toBeVisible();
       await page.keyboard.press("Escape");
     } else if (role === "ADMIN" || role === "IT_MANAGER")
       await expect(
@@ -159,7 +164,15 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
     await expect(
       nav.getByRole("link", { name: "Équipements", exact: true }),
     ).toHaveCount(role === "EMPLOYEE" ? 0 : 1);
-    for (const name of ["Factures", "Tickets", "Checklists"])
+    await expect(
+      nav.getByRole("link", { name: "Factures", exact: true }),
+    ).toHaveCount(
+      info.project.name === "desktop" &&
+        (role === "ADMIN" || role === "IT_MANAGER")
+        ? 1
+        : 0,
+    );
+    for (const name of ["Tickets", "Checklists"])
       await expect(nav.getByRole("link", { name, exact: true })).toHaveCount(0);
     await page.goto("/admin/users");
     if (role === "ADMIN")
@@ -284,6 +297,15 @@ test("ADMIN: users, filters, sessions, audit, themes and evidence", async ({
         (await db.user.findUniqueOrThrow({ where: { id: target.id } })).role,
     )
     .toBe("TECHNICIAN");
+  // The committed role triggers an RSC remount. Finish that refresh before
+  // opening a dialog for the next, independent mutation.
+  await expect(
+    page.getByRole("button", { name: "Enregistrer le rôle" }),
+  ).toBeEnabled();
+  await page.reload();
+  await expect(
+    page.getByRole("combobox", { name: "Rôle", exact: true }),
+  ).toHaveValue("TECHNICIAN");
   await page.getByRole("button", { name: "Désactiver le compte" }).click();
   await page.getByRole("button", { name: "Confirmer", exact: true }).click();
   await expect

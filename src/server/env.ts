@@ -55,6 +55,7 @@ const serverEnvSchema = z
       .enum(["true", "false", ""])
       .optional()
       .transform((value) => value === "true"),
+    UPLOAD_TMP_DIR: optionalString,
     S3_ENDPOINT: optionalUrl,
     S3_REGION: optionalString,
     S3_BUCKET: z.preprocess(

@@ -309,9 +309,9 @@ export async function exportSubscriptions(
           "sieges",
           "utilises",
           "prochaine_echeance",
-          "mensuel_eur",
-          "annuel_eur",
-          "achat_unique_eur",
+          "mensuel_ht_eur",
+          "annuel_ht_eur",
+          "achat_unique_ht_eur",
         ]) +
         data
           .map((r) =>

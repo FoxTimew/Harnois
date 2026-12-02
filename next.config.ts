@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  serverExternalPackages: ["pdfkit"],
+  // file-type loads its Node tokenizer dynamically; retain native package resolution.
+  serverExternalPackages: ["pdfkit", "sharp", "file-type"],
   outputFileTracingIncludes: {
+    "/api/attachments/upload/*": ["./node_modules/strtok3/**/*"],
     "/api/equipment/*": [
       "./node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff",
       "./node_modules/pdfkit/js/data/**/*",
@@ -39,6 +41,7 @@ const nextConfig: NextConfig = {
       "/scan",
       "/software/:path*",
       "/subscriptions/:path*",
+      "/invoices/:path*",
       "/licenses/:path*",
       "/accounts/:path*",
       "/my-software",

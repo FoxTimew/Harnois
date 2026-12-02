@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02T11:22:27.215Z",
+  "productionImage": "sha256:8814f3163b71d6d168dd696051df5613d79c7953e926177c06db3ac3e556a753",
+  "image": "8000 × 5000 JPEG, 40,000,000 pixels each",
+  "inputBytesEach": 7053354,
+  "concurrentUploads": 2,
+  "outputBytes": [5196237, 5196237],
+  "elapsedMs": 811,
+  "before": "200097792\n237428736\nVmHWM:\t  274648 kB\nVmRSS:\t  220584 kB\nFilesystem     1B-blocks  Used Available Use% Mounted on\ntmpfs          100663296     0 100663296   0% /tmp/harnois-uploads\n",
+  "after": "322093056\n790585344\nVmHWM:\t  819396 kB\nVmRSS:\t  363016 kB\nFilesystem     1B-blocks  Used Available Use% Mounted on\ntmpfs          100663296     0 100663296   0% /tmp/harnois-uploads\n",
+  "method": "Freshly restarted production app; cgroup memory.peak includes all container memory, VmHWM is process 1 peak RSS; sh/cat measurement adds a small transient overhead."
+}

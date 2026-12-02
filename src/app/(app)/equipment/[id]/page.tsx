@@ -1,3 +1,7 @@
+import { listAttachments } from "@/server/services/attachments";
+import { AttachmentGallery } from "@/components/attachments/gallery";
+import { invoiceLinks } from "@/server/services/invoices";
+import { InvoiceLinks } from "@/components/invoices/links";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requirePageUser } from "@/server/auth/require-page-user";
@@ -34,6 +38,13 @@ export default async function EquipmentPage({
   }
   const staff = user.role !== "EMPLOYEE",
     options = staff ? await equipmentOptions(getDb(), actor) : null;
+  const photos = await listAttachments(getDb(), actor, {
+    kind: "equipment",
+    parentId: id,
+  });
+  const invoices = ["ADMIN", "IT_MANAGER"].includes(user.role)
+    ? await invoiceLinks(getDb(), actor, "equipment", id)
+    : null;
   const entries = [
     ["Numéro de série", row.serialNumber ?? "—"],
     [
@@ -142,6 +153,17 @@ export default async function EquipmentPage({
             <LabelsPanel ids={[id]} />
           </aside>
         ) : null}
+      </div>
+      <div className="mt-6 space-y-6">
+        <AttachmentGallery
+          target={{ kind: "equipment", parentId: id }}
+          files={photos}
+          manage={staff}
+          title="Photos du matériel"
+        />
+        {invoices && (
+          <InvoiceLinks result={invoices} kind="equipment" parentId={id} />
+        )}
       </div>
       <div className="mt-6">
         <EquipmentHistory rows={row.history} documents={staff} />

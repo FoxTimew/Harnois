@@ -1,0 +1,22 @@
+[
+  {
+    "step": "lint",
+    "exitCode": 0,
+    "seconds": 19.3
+  },
+  {
+    "step": "typecheck",
+    "exitCode": 0,
+    "seconds": 10.7
+  },
+  {
+    "step": "test",
+    "exitCode": 0,
+    "seconds": 91.4
+  },
+  {
+    "step": "build",
+    "exitCode": 0,
+    "seconds": 48.9
+  }
+]

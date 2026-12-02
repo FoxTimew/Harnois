@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: private, no-store
+content-disposition: attachment; filename="facture-demonstration.pdf"; filename*=UTF-8''facture-demonstration.pdf
+content-security-policy: sandbox
+content-type: application/pdf
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+date: Wed, 02 Dec 2026 11:20:07 GMT
+connection: keep-alive
+keep-alive: timeout=5
+transfer-encoding: chunked

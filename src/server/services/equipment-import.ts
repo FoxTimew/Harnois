@@ -85,7 +85,7 @@ async function buildPlan(
     categoryId: "categorie",
     supplierId: "fournisseur",
     locationId: "site",
-    purchasePrice: "prix_achat",
+    purchasePrice: "prix_achat_ht",
     purchaseDate: "date_achat",
     warrantyEndDate: "fin_garantie",
     depreciationMonths: "amortissement_mois",
@@ -229,8 +229,9 @@ async function buildPlan(
         const v = c[column];
         if (v) base[key] = v === "__CLEAR__" ? null : parseCivilDate(v);
       }
-      if (c.prix_achat)
-        base.purchasePrice = c.prix_achat === "__CLEAR__" ? null : c.prix_achat;
+      if (c.prix_achat_ht)
+        base.purchasePrice =
+          c.prix_achat_ht === "__CLEAR__" ? null : c.prix_achat_ht;
       if (c.amortissement_mois)
         base.depreciationMonths =
           c.amortissement_mois === "__CLEAR__"

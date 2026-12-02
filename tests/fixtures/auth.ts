@@ -41,7 +41,8 @@ export function authFixture(
             throw new Error("Injected user creation failure");
           const result = await query(args);
           if (
-            operation === "create" &&
+            (operation === "create" ||
+              (model === "StorageCleanup" && operation === "upsert")) &&
             result &&
             typeof result === "object" &&
             "id" in result &&
@@ -187,6 +188,15 @@ export function authFixture(
       });
       await original.invitation.deleteMany({
         where: { id: { in: ids("Invitation") } },
+      });
+      await original.attachment.deleteMany({
+        where: { id: { in: ids("Attachment") } },
+      });
+      await original.storageCleanup.deleteMany({
+        where: { id: { in: ids("StorageCleanup") } },
+      });
+      await original.invoice.deleteMany({
+        where: { id: { in: ids("Invoice") } },
       });
       await original.equipmentAssignment.deleteMany({
         where: { id: { in: ids("EquipmentAssignment") } },

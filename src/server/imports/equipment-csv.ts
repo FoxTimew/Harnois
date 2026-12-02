@@ -1,4 +1,5 @@
 import "server-only";
+import { ServiceError } from "@/server/services/errors";
 import { readCsv } from "./csv";
 import { csvRow } from "@/lib/csv";
 export const equipmentCsvColumns = [
@@ -11,7 +12,7 @@ export const equipmentCsvColumns = [
   "statut",
   "etat",
   "date_achat",
-  "prix_achat",
+  "prix_achat_ht",
   "fin_garantie",
   "amortissement_mois",
   "fournisseur",
@@ -20,12 +21,21 @@ export const equipmentCsvColumns = [
   "retour_prevu",
 ] as const;
 export function readEquipmentCsv(bytes: Uint8Array, options: unknown = {}) {
-  return readCsv(
+  const result = readCsv(
     bytes,
-    equipmentCsvColumns,
+    [...equipmentCsvColumns, "prix_achat"] as const,
     ["designation", "categorie"],
     options,
   );
+  for (const row of result.records) {
+    if ("prix_achat" in row.cells && "prix_achat_ht" in row.cells)
+      throw new ServiceError("INVALID_CSV");
+    if ("prix_achat" in row.cells) {
+      row.cells.prix_achat_ht = row.cells.prix_achat;
+      delete row.cells.prix_achat;
+    }
+  }
+  return result;
 }
 export function equipmentCsvTemplate() {
   return (

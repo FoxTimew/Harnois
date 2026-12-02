@@ -2,6 +2,13 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  INVOICES_EXPORTED: "Factures exportées",
+  INVOICE_CREATED: "Facture créée",
+  INVOICE_UPDATED: "Facture modifiée",
+  INVOICE_STATUS_CHANGED: "Statut de facture modifié",
+  INVOICE_LINKS_UPDATED: "Rattachements de facture modifiés",
+  ATTACHMENT_CREATED: "Fichier ajouté ou remplacé",
+  ATTACHMENT_DELETED: "Fichier supprimé",
   SUBSCRIPTIONS_EXPORTED: "Abonnements exportés",
   LICENSES_EXPORTED: "Licences exportées",
   SOFTWARE_ACCOUNTS_EXPORTED: "Comptes logiciels exportés",

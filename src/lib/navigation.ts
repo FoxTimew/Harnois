@@ -55,7 +55,7 @@ export const navigation: NavigationItem[] = [
     label: "Factures",
     href: "/invoices",
     icon: "invoice",
-    enabled: false,
+    enabled: true,
     permission: { action: "read", resource: "invoices" },
   },
   {

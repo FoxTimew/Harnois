@@ -62,6 +62,7 @@ export function can(
   );
   if (
     [
+      "invoices:export",
       "subscriptions:export",
       "licenses:export",
       "accounts:export",

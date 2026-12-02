@@ -1,0 +1,197 @@
+[
+  {
+    "name": "@aws-sdk/checksums",
+    "version": "3.1002.4",
+    "published": "2026-11-09T20:14:47.645Z"
+  },
+  {
+    "name": "@aws-sdk/client-s3",
+    "version": "3.1165.0",
+    "published": "2026-11-09T20:14:53.326Z"
+  },
+  {
+    "name": "@aws-sdk/core",
+    "version": "3.980.2",
+    "published": "2026-11-09T20:14:18.222Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-env",
+    "version": "3.972.83",
+    "published": "2026-11-09T20:13:40.983Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-http",
+    "version": "3.972.85",
+    "published": "2026-11-09T20:14:00.677Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-ini",
+    "version": "3.973.28",
+    "published": "2026-11-09T20:13:45.796Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-login",
+    "version": "3.972.90",
+    "published": "2026-11-09T20:14:53.746Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-node",
+    "version": "3.972.95",
+    "published": "2026-11-09T20:14:06.638Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-process",
+    "version": "3.972.83",
+    "published": "2026-11-09T20:15:23.940Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-sso",
+    "version": "3.973.27",
+    "published": "2026-11-09T20:16:58.712Z"
+  },
+  {
+    "name": "@aws-sdk/credential-provider-web-identity",
+    "version": "3.972.89",
+    "published": "2026-11-09T20:14:26.705Z"
+  },
+  {
+    "name": "@aws-sdk/middleware-sdk-s3",
+    "version": "3.972.88",
+    "published": "2026-11-09T20:14:16.820Z"
+  },
+  {
+    "name": "@aws-sdk/nested-clients",
+    "version": "3.998.2",
+    "published": "2026-11-09T20:14:02.200Z"
+  },
+  {
+    "name": "@aws-sdk/signature-v4-multi-region",
+    "version": "3.996.52",
+    "published": "2026-11-09T20:14:01.716Z"
+  },
+  {
+    "name": "@aws-sdk/token-providers",
+    "version": "3.1165.0",
+    "published": "2026-11-09T20:14:01.179Z"
+  },
+  {
+    "name": "@aws-sdk/types",
+    "version": "3.975.1",
+    "published": "2026-11-09T20:13:57.153Z"
+  },
+  {
+    "name": "@aws-sdk/xml-builder",
+    "version": "3.972.43",
+    "published": "2026-11-09T20:13:35.872Z"
+  },
+  {
+    "name": "@aws/lambda-invoke-store",
+    "version": "0.3.0",
+    "published": "2026-07-01T16:26:03.941Z"
+  },
+  {
+    "name": "@borewit/text-codec",
+    "version": "0.2.3",
+    "published": "2026-10-28T20:10:23.703Z"
+  },
+  {
+    "name": "@smithy/core",
+    "version": "3.39.0",
+    "published": "2026-11-04T21:23:14.028Z"
+  },
+  {
+    "name": "@smithy/credential-provider-imds",
+    "version": "4.5.2",
+    "published": "2026-08-15T17:24:58.804Z"
+  },
+  {
+    "name": "@smithy/fetch-http-handler",
+    "version": "5.8.1",
+    "published": "2026-11-05T16:39:01.637Z"
+  },
+  {
+    "name": "@smithy/node-http-handler",
+    "version": "4.14.2",
+    "published": "2026-11-04T21:25:49.247Z"
+  },
+  {
+    "name": "@smithy/signature-v4",
+    "version": "5.7.5",
+    "published": "2026-10-29T15:49:12.834Z"
+  },
+  {
+    "name": "@smithy/types",
+    "version": "4.20.0",
+    "published": "2026-11-04T21:23:08.024Z"
+  },
+  {
+    "name": "@emnapi/core",
+    "version": "1.11.1",
+    "published": "2026-06-13T03:36:11.046Z"
+  },
+  {
+    "name": "@emnapi/runtime",
+    "version": "1.11.1",
+    "published": "2026-06-13T03:35:59.303Z"
+  },
+  {
+    "name": "@emnapi/wasi-threads",
+    "version": "1.2.2",
+    "published": "2026-06-08T03:01:05.029Z"
+  },
+  {
+    "name": "@napi-rs/wasm-runtime",
+    "version": "1.1.4",
+    "published": "2026-04-15T14:22:55.260Z"
+  },
+  {
+    "name": "@tybys/wasm-util",
+    "version": "0.10.2",
+    "published": "2026-05-04T04:17:09.547Z"
+  },
+  {
+    "name": "tslib",
+    "version": "2.8.1",
+    "published": "2024-10-31T22:42:48.624Z"
+  },
+  {
+    "name": "@tokenizer/inflate",
+    "version": "0.6.0",
+    "published": "2026-10-24T10:54:32.200Z"
+  },
+  {
+    "name": "@tokenizer/token",
+    "version": "0.3.0",
+    "published": "2021-07-12T18:56:47.869Z"
+  },
+  {
+    "name": "bowser",
+    "version": "2.15.0",
+    "published": "2026-10-26T20:06:27.699Z"
+  },
+  {
+    "name": "file-type",
+    "version": "22.3.0",
+    "published": "2026-10-29T11:19:14.852Z"
+  },
+  {
+    "name": "ieee754",
+    "version": "1.2.1",
+    "published": "2020-10-27T23:06:07.424Z"
+  },
+  {
+    "name": "strtok3",
+    "version": "10.7.0",
+    "published": "2026-11-02T11:30:26.883Z"
+  },
+  {
+    "name": "token-types",
+    "version": "6.2.0",
+    "published": "2026-11-02T09:41:18.706Z"
+  },
+  {
+    "name": "uint8array-extras",
+    "version": "1.6.0",
+    "published": "2026-09-26T17:14:30.113Z"
+  }
+]

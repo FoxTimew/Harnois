@@ -168,6 +168,14 @@ L'option expérimentale Next.js `authInterrupts` n'est pas activée.
 
 ## Couverture
 
+Phase 07 : factures et capacité `invoices:export` réservées à ADMIN/IT_MANAGER.
+Pièces jointes de facture : même règle, y compris GET/HEAD par URL directe.
+Photos : lecture selon la propriété courante du matériel, écriture selon
+`equipment:update` ; EMPLOYEE perd l'accès après restitution. Logos : écriture
+selon `software:update`, lecture équipe IT ou employé lié au logiciel par ses
+licences/accès. Les quotas sont recontrôlés sous verrou après l'écriture S3.
+Ces règles et leurs refus sont testés dans les services et avec le vrai stockage.
+
 Le test tabulaire indépendant vérifie **272 combinaisons** :
 4 rôles × 17 ressources × 4 actions. Les tests complémentaires portent sur la
 propriété, le destinataire, les rôles invités, les capacités, les utilisateurs
