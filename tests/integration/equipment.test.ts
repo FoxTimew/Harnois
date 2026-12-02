@@ -30,6 +30,7 @@ import {
   equipmentLabels,
 } from "@/server/services/equipment-documents";
 import * as pdfModule from "@/server/pdf/equipment";
+import * as envModule from "@/server/env";
 let f: AuthFixture;
 beforeEach(() => {
   f = authFixture();
@@ -236,6 +237,42 @@ describe("equipment transactional boundaries", () => {
       ]);
     expect(new Set(items.map((i) => i.assetTag)).size).toBe(2);
     expect(new Set(items.map((i) => i.inventoryNumber)).size).toBe(2);
+  });
+  it("changes the generated prefix without renaming existing equipment", async () => {
+    const a = await setup();
+    const old = await equipment(a.actor, a.category.id);
+    vi.spyOn(envModule, "getServerEnv").mockReturnValue({
+      ...envModule.getServerEnv(),
+      ASSET_TAG_PREFIX: "NEW9",
+    });
+    const next = await equipment(a.actor, a.category.id);
+    expect(next.assetTag).toMatch(/^NEW9-/);
+    expect(next.inventoryNumber).toBeGreaterThan(old.inventoryNumber);
+    expect(
+      (await f.db.equipment.findUniqueOrThrow({ where: { id: old.id } }))
+        .assetTag,
+    ).toBe(old.assetTag);
+  });
+  it("invalidates an import preview when its configured prefix changes", async () => {
+    const a = await setup();
+    const bytes = Buffer.from(
+      "designation;categorie;statut\nÉcran;" + a.category.name + ";En stock",
+    );
+    const p = await previewEquipmentImport(f.db, a.actor, bytes);
+    expect(p.rows[0].assetTag).toContain(
+      envModule.getServerEnv().ASSET_TAG_PREFIX + "-",
+    );
+    vi.spyOn(envModule, "getServerEnv").mockReturnValue({
+      ...envModule.getServerEnv(),
+      ASSET_TAG_PREFIX: "CHANGED",
+    });
+    await expect(
+      confirmEquipmentImport(f.db, a.actor, bytes, {
+        previewId: p.previewId,
+        options: p.options,
+        approvedReferences: [],
+      }),
+    ).rejects.toMatchObject({ code: "PREVIEW_CHANGED" });
   });
   it("skips a manually occupied next tag", async () => {
     const a = await setup(),

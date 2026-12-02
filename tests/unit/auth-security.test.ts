@@ -49,7 +49,7 @@ describe("authentication boundary helpers", () => {
     ).toBeNull();
   });
   it("uses HttpOnly, SameSite=Lax and Secure outside localhost", () => {
-    expect(flowCookieOptions("https://inventory.atlasv.io")).toMatchObject({
+    expect(flowCookieOptions("https://harnois.example.com")).toMatchObject({
       httpOnly: true,
       sameSite: "lax",
       secure: true,
@@ -83,12 +83,12 @@ describe("authentication boundary helpers", () => {
   });
   it("requires HTTPS off localhost and a concrete Microsoft tenant for HTTPS", () => {
     expect(() =>
-      parseServerEnv({ ...minimum, BETTER_AUTH_URL: "http://192.168.1.63" }),
+      parseServerEnv({ ...minimum, BETTER_AUTH_URL: "http://192.0.2.63" }),
     ).toThrow("BETTER_AUTH_URL");
     expect(() =>
       parseServerEnv({
         ...minimum,
-        BETTER_AUTH_URL: "https://inventory.atlasv.io",
+        BETTER_AUTH_URL: "https://harnois.example.com",
         MICROSOFT_CLIENT_ID: "test",
         MICROSOFT_CLIENT_SECRET: "test",
         MICROSOFT_TENANT_ID: "common",

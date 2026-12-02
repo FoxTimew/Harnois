@@ -173,10 +173,10 @@ Le propriétaire conserve l'environnement sur le serveur, hors du dépôt. Utili
 Les variables et secrets sont injectés à l'exécution, jamais au build :
 
 ```sh
-docker compose -p harnois-staging -f compose.prod.yml --env-file /opt/harnois-ci/env/staging.env --profile tools build
-docker compose -p harnois-staging -f compose.prod.yml --env-file /opt/harnois-ci/env/staging.env up -d db
-docker compose -p harnois-staging -f compose.prod.yml --env-file /opt/harnois-ci/env/staging.env run --rm migrate
-docker compose -p harnois-staging -f compose.prod.yml --env-file /opt/harnois-ci/env/staging.env up -d app
+docker compose -p harnois-staging -f compose.prod.yml --env-file /chemin/installation.env --profile tools build
+docker compose -p harnois-staging -f compose.prod.yml --env-file /chemin/installation.env up -d db
+docker compose -p harnois-staging -f compose.prod.yml --env-file /chemin/installation.env run --rm migrate
+docker compose -p harnois-staging -f compose.prod.yml --env-file /chemin/installation.env up -d app
 ```
 
 Premier administrateur : exécuter sous **harnois-deploy**, depuis le dossier de
@@ -184,12 +184,12 @@ travail du dernier déploiement, avec le même nom de projet Compose :
 
 ```sh
 docker compose -p harnois-staging -f compose.prod.yml \
-  --env-file /opt/harnois-ci/env/staging.env \
+  --env-file /chemin/installation.env \
   run --rm --entrypoint npm migrate run auth:invite-admin -- --email admin@example.org
 ```
 
 En production, adapter le projet en `harnois-production` et l'env-file en
-`/opt/harnois-ci/env/production.env`. Le lien affiché est confidentiel, ne pas
+`/chemin/production.env`. Le lien affiché est confidentiel, ne pas
 archiver cette sortie dans des logs. Voir [AUTHENTICATION.md](docs/AUTHENTICATION.md)
 pour les callbacks OAuth, SMTP, Nginx, HTTPS et le changement d'IP/URL sans code.
 

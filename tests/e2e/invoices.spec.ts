@@ -29,7 +29,7 @@ test.beforeEach(async ({ page }) => {
   supplierId = (
     await db.supplier.create({
       data: {
-        name: "Atlas Informatique · " + batch,
+        name: "Fournisseur fictif · " + batch,
         searchText: "atlas informatique · " + batch,
       },
     })

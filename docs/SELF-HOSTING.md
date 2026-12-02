@@ -166,3 +166,16 @@ ne peut pas accéder directement au port applicatif. Pour un déploiement utilis
 le modèle Nginx du dépôt, ajouter `TRUSTED_PROXY_IP_HEADER=x-real-ip` au fichier
 d'environnement puis recréer le service app. Aucun changement de serveur n'est
 effectué par les scripts applicatifs.
+
+## Préfixe du matériel
+
+`ASSET_TAG_PREFIX` vaut `HRN` par défaut. Il accepte 1 à 12 lettres ASCII ou chiffres,
+normalisés en majuscules. Le tiret est ajouté par le générateur. Une modification
+ne renomme aucun équipement existant et ne réinitialise pas la séquence.
+L'aperçu d'import montre le préfixe et réserve le numéro à la confirmation ; si
+le préfixe change entre ces étapes, un nouvel aperçu est nécessaire.
+
+Les chemins des modèles Nginx/logrotate sont des exemples : adapter ensemble les
+journaux, le chemin du binaire Nginx et son PID avant installation. Garder le
+répertoire des erreurs `root:root 0700`, la rotation quotidienne (7 fichiers),
+USR1 puis test de configuration et recharge gracieuse.

@@ -1,4 +1,5 @@
 import "server-only";
+import { getServerEnv } from "@/server/env";
 import { normalizeSearch } from "@/lib/search-text";
 import { z } from "zod";
 import type {
@@ -371,7 +372,9 @@ async function buildPlan(
       });
       rows.push({
         line: record.line,
-        assetTag: tag ?? "Attribué à la confirmation",
+        assetTag:
+          tag ??
+          getServerEnv().ASSET_TAG_PREFIX + "-… (attribué à la confirmation)",
         name: fields.name,
         status: equipmentStatusLabels[fields.status],
         operation: old ? (unchanged ? "unchanged" : "update") : "create",
@@ -380,7 +383,7 @@ async function buildPlan(
     } else
       rows.push({
         line: record.line,
-        assetTag: tag ?? "À générer",
+        assetTag: tag ?? getServerEnv().ASSET_TAG_PREFIX + "-… (à générer)",
         name: c.designation ?? "",
         status: c.statut ?? "",
         operation: old ? "update" : "create",
@@ -397,6 +400,7 @@ async function buildPlan(
     baseline,
     planHash: digest(
       JSON.stringify({
+        assetTagPrefix: getServerEnv().ASSET_TAG_PREFIX,
         changes: changes.map((c) => ({ ...c, old: c.old?.id ?? null })),
         references,
       }),

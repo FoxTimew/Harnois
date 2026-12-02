@@ -115,7 +115,7 @@ en production. Le propriétaire la configure dans son fichier de staging.
 npm run db:seed:demo -- --confirm-demo
 
 docker compose -p harnois-staging -f compose.prod.yml \
-  --env-file /opt/harnois-ci/env/staging.env \
+  --env-file /chemin/installation.env \
   run --rm --entrypoint npm migrate run db:seed:demo -- --confirm-demo
 ```
 
