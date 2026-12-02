@@ -3,6 +3,8 @@
 name: harnois-e2e
 services:
   app:
+    environment:
+      S3_ENDPOINT: http://harnois-e2e-seaweedfs-1:8333
     restart: "no"
     depends_on: !override
       s3-bucket:
