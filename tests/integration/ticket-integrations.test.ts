@@ -9,6 +9,9 @@ import {
   createTicket,
   addTicketComment,
   listTickets,
+  ticketOptions,
+  ticketDetail,
+  assignTicket,
 } from "@/server/services/tickets";
 import { globalSearch } from "@/server/services/global-search";
 import { getDashboard } from "@/server/services/dashboard";
@@ -116,6 +119,38 @@ it("counts open priorities and late tickets by requester organization without ch
     (await f.db.ticket.findUniqueOrThrow({ where: { id: resolved.id } }))
       .status,
   ).toBe("RESOLVED");
+});
+it("keeps departed requesters and former assignees searchable in history filters, while excluding them from creation", async () => {
+  const s = await setup();
+  const version = (await ticketDetail(f.db, s.it, s.own.id)).updatedAt;
+  await assignTicket(f.db, s.it, s.own.id, {
+    assigneeId: s.it.userId,
+    updatedAt: version,
+  });
+  expect(
+    (await ticketDetail(f.db, s.actor, s.own.id)).events.find(
+      (e) => e.type === "ASSIGNED",
+    )?.assignment,
+  ).toEqual({
+    before: "Non assigné",
+    after: (await f.db.user.findUniqueOrThrow({ where: { id: s.it.userId } }))
+      .name,
+  });
+  await f.db.employee.update({
+    where: { id: s.emp.id },
+    data: { status: "LEFT" },
+  });
+  await f.db.user.update({
+    where: { id: s.it.userId },
+    data: { isActive: false },
+  });
+  const admin = await ticketIdentity(f, "ADMIN");
+  const filters = await ticketOptions(f.db, admin, "", "filter");
+  expect(filters.employees.some((e) => e.id === s.emp.id)).toBe(true);
+  expect(filters.assignees.some((u) => u.id === s.it.userId)).toBe(true);
+  const creation = await ticketOptions(f.db, admin);
+  expect(creation.employees.some((e) => e.id === s.emp.id)).toBe(false);
+  expect(creation.assignees.some((u) => u.id === s.it.userId)).toBe(false);
 });
 it.each(["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const)(
   "shows the tickets entry for authorized %s",

@@ -5,7 +5,7 @@ import { listTickets, ticketOptions } from "@/server/services/tickets";
 import { PageHeading } from "@/components/layout/page-heading";
 import { buttonVariants } from "@/components/ui/button";
 import { TicketTable } from "@/components/tickets/table";
-import type { SearchParams } from "@/lib/table-query";
+import { queryString, type SearchParams } from "@/lib/table-query";
 export default async function TicketsPage({
   searchParams,
 }: {
@@ -15,7 +15,7 @@ export default async function TicketsPage({
     actor = { userId: user.id, sessionId: session.id },
     params = await searchParams;
   const result = await listTickets(getDb(), actor, params),
-    options = await ticketOptions(getDb(), actor);
+    options = await ticketOptions(getDb(), actor, "", "filter");
   return (
     <>
       <PageHeading
@@ -60,7 +60,11 @@ export default async function TicketsPage({
           Votre compte n’est pas lié à une fiche employé. Contactez l’équipe IT.
         </p>
       )}
-      <TicketTable result={result} options={options} />
+      <TicketTable
+        key={queryString(result.query)}
+        result={result}
+        options={options}
+      />
     </>
   );
 }

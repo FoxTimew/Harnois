@@ -183,8 +183,14 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
         ? 1
         : 0,
     );
-    for (const name of ["Tickets", "Checklists"])
-      await expect(nav.getByRole("link", { name, exact: true })).toHaveCount(0);
+    await expect(
+      nav.getByRole("link", { name: "Checklists", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      nav.getByRole("link", { name: "Tickets", exact: true }),
+    ).toHaveCount(
+      info.project.name === "desktop" && role !== "EMPLOYEE" ? 1 : 0,
+    );
     await page.goto("/admin/users");
     if (role === "ADMIN")
       await expect(

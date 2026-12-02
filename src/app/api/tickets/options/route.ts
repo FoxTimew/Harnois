@@ -8,5 +8,8 @@ export const GET = (request: Request) =>
       getDb(),
       actor,
       new URL(request.url).searchParams.get("q") ?? "",
+      new URL(request.url).searchParams.get("mode") === "filter"
+        ? "filter"
+        : "create",
     ),
   );

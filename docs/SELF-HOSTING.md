@@ -38,7 +38,9 @@ confiance à toutes les adresses. Aucun nombre de sauts n'est configurable.
 
 ## Limites anonymes
 
-Les fenêtres sont fixes, mesurées depuis leur première requête, en PostgreSQL.
+Les compteurs sont persistés en PostgreSQL. La limite par email utilise une
+fenêtre fixe depuis sa première tentative ; le limiteur HTTP natif de Better Auth
+réinitialise son compteur après une fenêtre sans requête comptée.
 Une adresse absente/invalide utilise aussi le plafond partagé, même si un mode
 proxy est configuré. Les en-têtes non choisis n'offrent aucun contournement.
 

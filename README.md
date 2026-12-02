@@ -245,6 +245,11 @@ limite de résolution à `2026-11-10T00:00:00Z` pour respecter les 14 jours d'an
 Réévaluer cette date lors d'une future mise à jour de dépendances.
 Les seules exceptions transitives autorisées figurent dans AGENTS.md.
 
+La phase 09 apporte les [tickets et leur cycle de traitement](docs/TICKETS.md),
+les notes internes et leurs fichiers privés. Le [guide d’auto-hébergement](docs/SELF-HOSTING.md)
+décrit le proxy de confiance, les limites sans IP fiable et le préfixe du matériel.
+Le [rapport de phase 09](docs/PHASE09-VALIDATION.md) regroupe les tests et captures.
+
 Lire [AGENTS.md](AGENTS.md) et [docs/PROGRESS.md](docs/PROGRESS.md) avant chaque phase.
 Branche et PR par phase ; ne jamais pousser sur main, merger, modifier les paramètres
 du dépôt ou les workflows. Le déploiement est géré exclusivement par le propriétaire.

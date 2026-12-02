@@ -25,6 +25,8 @@ export function TicketTimeline({
       <ol className="space-y-5">
         {row.events.map((event) => {
           let detail = "";
+          if (event.assignment)
+            detail = event.assignment.before + " → " + event.assignment.after;
           if (event.type === "STATUS_CHANGED") {
             const m = ticketEventSchemas.STATUS_CHANGED.parse(event.metadata);
             detail =

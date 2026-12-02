@@ -651,6 +651,25 @@ export async function ticketDetail(
         select: { id: true, name: true },
       })
     : null;
+  const assignmentIds = events.flatMap((e) =>
+    e.type === "ASSIGNED"
+      ? [
+          String((e.metadata as { before?: string }).before ?? ""),
+          String((e.metadata as { after?: string }).after ?? ""),
+        ].filter(Boolean)
+      : [],
+  );
+  const assignmentUsers = assignmentIds.length
+    ? await db.user.findMany({
+        where: { id: { in: assignmentIds } },
+        select: { id: true, name: true },
+      })
+    : [];
+  const assignmentLabel = (id: string | null) =>
+    id
+      ? (assignmentUsers.find((u) => u.id === id)?.name ??
+        "Compte indisponible")
+      : "Non assigné";
   return {
     ...summary(row, now),
     description: row.description,
@@ -669,6 +688,17 @@ export async function ticketDetail(
       effectiveTicketStatus(ticket, now) === "CLOSED",
     events: events.map((e) => ({
       ...e,
+      assignment:
+        e.type === "ASSIGNED"
+          ? {
+              before: assignmentLabel(
+                (e.metadata as { before: string | null }).before,
+              ),
+              after: assignmentLabel(
+                (e.metadata as { after: string | null }).after,
+              ),
+            }
+          : null,
       createdAt: e.createdAt.toISOString(),
       comment: e.comment
         ? {
@@ -688,6 +718,7 @@ export async function ticketOptions(
   db: PrismaClient,
   actor: Actor,
   search = "",
+  mode: "create" | "filter" = "create",
 ) {
   const { user } = await serviceAccess(db, actor),
     own = user.role === "EMPLOYEE",
@@ -695,7 +726,7 @@ export async function ticketOptions(
   const [employees, equipment, software, assignees] = await db.$transaction([
     db.employee.findMany({
       where: {
-        status: { not: "LEFT" },
+        ...(mode === "create" ? { status: { not: "LEFT" as const } } : {}),
         ...(own ? { id: user.employeeId ?? "" } : {}),
         ...(q ? { searchText: { contains: q } } : {}),
       },
@@ -729,8 +760,16 @@ export async function ticketOptions(
     }),
     db.user.findMany({
       where: {
-        isActive: true,
-        role: { in: ["ADMIN", "IT_MANAGER", "TECHNICIAN"] },
+        ...(mode === "create"
+          ? {
+              isActive: true,
+              role: {
+                in: ["ADMIN", "IT_MANAGER", "TECHNICIAN"] as (
+                  "ADMIN" | "IT_MANAGER" | "TECHNICIAN"
+                )[],
+              },
+            }
+          : { ticketsAssigned: { some: {} } }),
         ...(own ? { id: "" } : {}),
         ...(q ? { name: { contains: search, mode: "insensitive" } } : {}),
       },
