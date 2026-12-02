@@ -33,6 +33,7 @@ import {
 } from "./categories";
 import { writeAudit } from "./audit";
 import { ServiceError } from "./errors";
+import { withinDaysWhere } from "@/server/civil-window";
 
 export const equipmentSearchText = (
   row: Pick<
@@ -316,9 +317,7 @@ export async function equipmentWhere(
   tx: Prisma.TransactionClient,
   query: ReturnType<typeof equipmentQuerySchema.parse>,
 ): Promise<Prisma.EquipmentWhereInput> {
-  const today = todayInParis(),
-    soon = new Date(today);
-  soon.setUTCDate(soon.getUTCDate() + 60);
+  const today = todayInParis();
   return {
     ...(query.q
       ? { searchText: { contains: escapeSearchPattern(query.q) } }
@@ -326,10 +325,12 @@ export async function equipmentWhere(
     ...(query.categoryId
       ? {
           categoryId: {
-            in: categoryDescendants(
-              await tx.category.findMany(),
-              query.categoryId,
-            ),
+            in: query.categoryExact
+              ? [query.categoryId]
+              : categoryDescendants(
+                  await tx.category.findMany(),
+                  query.categoryId,
+                ),
           },
         }
       : {}),
@@ -341,15 +342,57 @@ export async function equipmentWhere(
       : query.warranty === "expired"
         ? { warrantyEndDate: { lt: new Date(today) } }
         : query.warranty === "soon"
-          ? { warrantyEndDate: { gte: new Date(today), lte: soon } }
+          ? { warrantyEndDate: withinDaysWhere(today, 60) }
           : {}),
-    ...(query.employeeId || query.departed
+    AND: [
+      ...(query.lifecycle || query.warranty === "soon" || query.valuation
+        ? [{ status: { not: "RETIRED" as const } }]
+        : []),
+      ...(query.valuation
+        ? [
+            query.valuation === "eligible"
+              ? {
+                  purchasePrice: { not: null },
+                  purchaseDate: { lte: new Date(today) },
+                  depreciationMonths: { gt: 0 },
+                }
+              : {
+                  OR: [
+                    { purchasePrice: null },
+                    { purchaseDate: null },
+                    { purchaseDate: { gt: new Date(today) } },
+                    { depreciationMonths: null },
+                    { depreciationMonths: { lte: 0 } },
+                  ],
+                },
+          ]
+        : []),
+    ],
+    ...(query.employeeId ||
+    query.departed ||
+    query.lateLoan ||
+    query.organizationId
       ? {
           assignments: {
             some: {
               returnedAt: null,
               ...(query.employeeId ? { employeeId: query.employeeId } : {}),
-              ...(query.departed ? { employee: { status: "LEFT" } } : {}),
+              ...(query.departed || query.organizationId
+                ? {
+                    employee: {
+                      ...(query.departed ? { status: "LEFT" as const } : {}),
+                      ...(query.organizationId
+                        ? { organizationId: query.organizationId }
+                        : {}),
+                    },
+                  }
+                : {}),
+              ...(query.lateLoan
+                ? {
+                    kind: "LOAN" as const,
+                    expectedReturnDate: { lt: new Date(today) },
+                  }
+                : {}),
             },
           },
         }
@@ -370,6 +413,8 @@ export async function listEquipment(
       });
       const financial = can(user, "financials:read", { type: "financials" }),
         where = await equipmentWhere(tx, query);
+      if (query.valuation && !financial)
+        throw new ServiceError("FORBIDDEN", 403);
       const total = await tx.equipment.count({ where });
       const rows = await tx.equipment.findMany({
         where,
@@ -494,6 +539,10 @@ export async function equipmentOptions(db: PrismaClient, actor: Actor) {
     suppliers,
     locations,
     employees,
+    organizations: await db.organization.findMany({
+      select: { id: true, name: true },
+      orderBy: { name: "asc" },
+    }),
   };
 }
 export async function employeeEquipment(
@@ -643,6 +692,11 @@ export async function exportEquipment(
             status,
             warranty,
             departed,
+            organizationId: query.organizationId,
+            lateLoan: query.lateLoan,
+            categoryExact: query.categoryExact,
+            lifecycle: query.lifecycle,
+            valuation: query.valuation,
             searchUsed: !!query.q,
           },
         },

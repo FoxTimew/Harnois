@@ -192,6 +192,19 @@ export const softwareQuerySchema = tableQuerySchema.extend({
     .optional()
     .catch(undefined),
   review: z.enum(["true"]).optional().catch(undefined),
+  reviewReason: z
+    .enum(["DEPARTED", "SHARED_NO_MFA", "OVERDUE"])
+    .optional()
+    .catch(undefined),
+  capacity: z.enum(["available", "full"]).optional().catch(undefined),
+  renewalDays: z.enum(["30", "60"]).optional().catch(undefined),
+  current: z.enum(["true"]).optional().catch(undefined),
+  departed: z.enum(["true"]).optional().catch(undefined),
+  oneTimeYear: z
+    .string()
+    .regex(/^\d{4}$/)
+    .optional()
+    .catch(undefined),
 });
 export type SoftwareQuery = z.infer<typeof softwareQuerySchema>;
 export const licenseRemovalReminder =

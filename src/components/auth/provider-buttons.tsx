@@ -21,7 +21,7 @@ export function ProviderButtons({
       if (prepare && !(await prepare())) return;
       const result = await authClient.signIn.social({
         provider,
-        callbackURL: "/profile/security",
+        callbackURL: "/",
         errorCallbackURL: "/login",
       });
       if (result.error) onError(authErrorMessage(result.error.code));

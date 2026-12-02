@@ -10,9 +10,12 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { PublicSession } from "@/components/auth/public-session";
+import { redirect } from "next/navigation";
+import { homeForRole } from "@/lib/home";
 
 export default async function HomePage() {
-  await guardIncompletePage();
+  const context = await guardIncompletePage();
+  if (context) redirect(homeForRole(context.user.role));
   return (
     <div className="mx-auto flex min-h-svh max-w-7xl flex-col px-6 sm:px-10 lg:px-16">
       <header className="flex items-center justify-between border-b border-border py-6 sm:py-8">

@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeSearch } from "@/lib/search-text";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { lockInventory } from "@/server/locks";
 import {
@@ -73,6 +74,7 @@ export async function mutateSupplier(
           return { id: old.id };
         }
         const fields = {
+          searchText: normalizeSearch(data.name),
           name: data.name,
           email: data.email,
           phone: data.phone,

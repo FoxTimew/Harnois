@@ -107,14 +107,14 @@ describe("single subscription calendar policy", () => {
     expect(effectiveSubscriptionStatus(s)).toBe("EXPIRED");
     expect(s.status).toBe("ACTIVE");
   });
-  it("includes today in the 30-day indicator, excludes day 30", () => {
+  it("includes today and day 30 in the 30-day indicator", () => {
     expect(subscriptionIndicators(base, "2024-01-31").renewalSoon).toBe(true);
     expect(
       subscriptionIndicators(
         { ...base, renewalDate: "2024-03-30" },
         "2024-02-29",
       ).renewalSoon,
-    ).toBe(false);
+    ).toBe(true);
   });
   it("does not renew one-time, inactive or beyond the final date", () => {
     expect(

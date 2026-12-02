@@ -52,7 +52,9 @@ async function identity(role: UserRole = "ADMIN", employeeId?: string) {
 }
 async function setup() {
   const actor = await identity(),
-    supplier = await f.db.supplier.create({ data: { name: randomUUID() } });
+    supplier = await f.db.supplier.create({
+      data: { name: randomUUID(), searchText: "fixture supplier" },
+    });
   const fields = {
     number: "FACT-" + randomUUID(),
     supplierId: supplier.id,
@@ -146,7 +148,9 @@ it("rejects inconsistent totals and duplicate vendor numbers but allows another 
   await expect(
     mutateInvoice(f.db, s.actor, { fields: s.fields }),
   ).rejects.toMatchObject({ code: "DUPLICATE_INVOICE" });
-  const supplier = await f.db.supplier.create({ data: { name: randomUUID() } });
+  const supplier = await f.db.supplier.create({
+    data: { name: randomUUID(), searchText: "fixture supplier" },
+  });
   await expect(
     mutateInvoice(f.db, s.actor, {
       fields: { ...s.fields, supplierId: supplier.id },
@@ -564,7 +568,9 @@ it.each(["invoice", "equipment"] as const)(
 );
 it("keeps the previous logo when upload fails then atomically replaces it", async () => {
   const actor = await identity(),
-    software = await f.db.software.create({ data: { name: randomUUID() } }),
+    software = await f.db.software.create({
+      data: { name: randomUUID(), searchText: "fixture software" },
+    }),
     target = { kind: "software", parentId: software.id };
   const file = await uploadAttachment(
     f.db,

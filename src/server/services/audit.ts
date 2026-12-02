@@ -14,6 +14,7 @@ import {
 import { ServiceError } from "./errors";
 
 const securityActions = [
+  "ASSIGNMENTS_EXPORTED",
   "INVOICES_EXPORTED",
   "SUBSCRIPTIONS_EXPORTED",
   "LICENSES_EXPORTED",
@@ -181,6 +182,24 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  ASSIGNMENTS_EXPORTED: z
+    .object({
+      count: z.number().int().min(0).max(10000),
+      filters: z
+        .object({
+          organizationId: recordId.optional(),
+          departmentId: recordId.optional(),
+          locationId: recordId.optional(),
+          status: z.enum(["ONBOARDING", "ACTIVE", "OFFBOARDING"]).optional(),
+          noEquipment: z.literal("true").optional(),
+          noLicense: z.literal("true").optional(),
+          sort: z.literal("name"),
+          order: z.enum(["asc", "desc"]),
+          searchUsed: z.boolean(),
+        })
+        .strict(),
+    })
+    .strict(),
   ATTACHMENT_CREATED: z
     .object({
       parentId: recordId,
@@ -218,6 +237,7 @@ const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
           supplierId: recordId.optional(),
           status: z.string().optional(),
           overdue: z.boolean(),
+          excludeCancelled: z.literal("true").optional(),
           searchUsed: z.boolean(),
         })
         .strict(),
@@ -280,6 +300,17 @@ const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
               employeeId: recordId.optional(),
               status: z.string().optional(),
               review: z.string().optional(),
+              reviewReason: z
+                .enum(["DEPARTED", "SHARED_NO_MFA", "OVERDUE"])
+                .optional(),
+              capacity: z.enum(["available", "full"]).optional(),
+              renewalDays: z.enum(["30", "60"]).optional(),
+              current: z.literal("true").optional(),
+              departed: z.literal("true").optional(),
+              oneTimeYear: z
+                .string()
+                .regex(/^\d{4}$/)
+                .optional(),
               searchUsed: z.boolean(),
             })
             .strict(),
@@ -350,6 +381,11 @@ const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
           status: z.string().optional(),
           warranty: z.string().optional(),
           departed: z.string().optional(),
+          organizationId: recordId.optional(),
+          lateLoan: z.literal("true").optional(),
+          categoryExact: z.literal("true").optional(),
+          lifecycle: z.literal("current").optional(),
+          valuation: z.enum(["eligible", "missing"]).optional(),
           searchUsed: z.boolean(),
         })
         .strict(),

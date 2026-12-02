@@ -1,5 +1,6 @@
 import "server-only";
-import type { PrismaClient, Prisma } from "@/generated/prisma/client";
+import { normalizeSearch, escapeSearchPattern } from "@/lib/search-text";
+import { type PrismaClient, Prisma } from "@/generated/prisma/client";
 import {
   accountMutationSchema,
   softwareQuerySchema,
@@ -10,7 +11,6 @@ import { serviceAccess, type Actor } from "@/server/auth/service-access";
 import {
   softwareTransaction,
   checkVersion,
-  paginate,
   personSelect,
   exportLimit,
 } from "./software-common";
@@ -18,6 +18,8 @@ import { writeAudit } from "./audit";
 import { ServiceError } from "./errors";
 import { csvRow } from "@/lib/csv";
 import { exportFilters } from "./subscriptions";
+import { accountReviewSql } from "./account-review";
+import { todayInParis } from "@/lib/date-only";
 const select = {
   id: true,
   softwareId: true,
@@ -44,14 +46,8 @@ const select = {
   },
 } satisfies Prisma.SoftwareAccountSelect;
 type Row = Prisma.SoftwareAccountGetPayload<{ select: typeof select }>;
-function dto(r: Row, now: Date) {
+function dto(r: Row, reasons: string[]) {
   const active = r.accesses.filter((a) => !a.revokedAt);
-  const reasons: string[] = [];
-  if (active.some((a) => a.employee.status === "LEFT"))
-    reasons.push("DEPARTED");
-  if (r.isShared && !r.mfaEnabled) reasons.push("SHARED_NO_MFA");
-  if (!r.lastReviewedAt || +now - +r.lastReviewedAt > 90 * 86400000)
-    reasons.push("OVERDUE");
   return {
     ...r,
     updatedAt: r.updatedAt.toISOString(),
@@ -75,46 +71,46 @@ function dto(r: Row, now: Date) {
 async function rows(
   db: PrismaClient | Prisma.TransactionClient,
   q: SoftwareQuery,
+  exporting = false,
 ) {
-  const now = new Date();
-  const data = (
-    await db.softwareAccount.findMany({
-      where: {
-        ...(q.softwareId ? { softwareId: q.softwareId } : {}),
-        ...(q.q
-          ? {
-              OR: [
-                { identifier: { contains: q.q, mode: "insensitive" } },
-                { software: { name: { contains: q.q, mode: "insensitive" } } },
-              ],
-            }
-          : {}),
-        ...(q.status && ["ACTIVE", "SUSPENDED", "DELETED"].includes(q.status)
-          ? { status: q.status as "ACTIVE" | "SUSPENDED" | "DELETED" }
-          : {}),
-        ...(q.employeeId
-          ? {
-              accesses: { some: { employeeId: q.employeeId, revokedAt: null } },
-            }
-          : {}),
-      },
-      select,
-    })
-  )
-    .map((r) => dto(r, now))
-    .filter(
-      (r) => !q.review || (r.status !== "DELETED" && r.reasons.length > 0),
-    );
-  data.sort((a, b) =>
-    q.review
-      ? a.priority - b.priority ||
-        (a.lastReviewedAt ?? "").localeCompare(b.lastReviewedAt ?? "") ||
-        a.id.localeCompare(b.id)
-      : (q.order === "desc" ? -1 : 1) *
-        (a.identifier.localeCompare(b.identifier, "fr") ||
-          a.id.localeCompare(b.id)),
-  );
-  return data;
+  const review = accountReviewSql(todayInParis(), q.organizationId);
+  const reason =
+    q.reviewReason === "DEPARTED"
+      ? review.departed
+      : q.reviewReason === "SHARED_NO_MFA"
+        ? review.shared
+        : review.overdue;
+  const where = Prisma.sql`${review.scope}
+    ${q.softwareId ? Prisma.sql`AND a."softwareId"=${q.softwareId}` : Prisma.empty}
+    ${q.q ? Prisma.sql`AND (a."searchText" LIKE ${"%" + escapeSearchPattern(q.q) + "%"} OR sw."searchText" LIKE ${"%" + escapeSearchPattern(q.q) + "%"})` : Prisma.empty}
+    ${q.status ? Prisma.sql`AND a.status::text=${q.status}` : Prisma.empty}
+    ${q.employeeId ? Prisma.sql`AND EXISTS(SELECT 1 FROM "AccountAccess" ac WHERE ac."accountId"=a.id AND ac."employeeId"=${q.employeeId} AND ac."revokedAt" IS NULL)` : Prisma.empty}
+    ${q.review || q.reviewReason ? Prisma.sql`AND a.status<>'DELETED' AND ${q.reviewReason ? reason : review.any}` : Prisma.empty}`;
+  const total = (
+    await db.$queryRaw<{ count: number }[]>(
+      Prisma.sql`SELECT count(*)::int AS count FROM "SoftwareAccount" a JOIN "Software" sw ON sw.id=a."softwareId" WHERE ${where}`,
+    )
+  )[0].count;
+  if (exporting && total > 10000) throw new ServiceError("EXPORT_LIMIT", 422);
+  const page = Math.min(q.page, Math.max(1, Math.ceil(total / q.pageSize)));
+  const selected = await db.$queryRaw<
+    { id: string; reasons: string[] }[]
+  >(Prisma.sql`SELECT a.id,${review.reasons} AS reasons FROM "SoftwareAccount" a JOIN "Software" sw ON sw.id=a."softwareId" WHERE ${where}
+    ORDER BY ${q.review || q.reviewReason ? Prisma.sql`CASE WHEN ${review.departed} THEN 1 WHEN ${review.shared} THEN 2 WHEN ${review.overdue} THEN 3 ELSE 4 END,a."lastReviewedAt" NULLS FIRST,` : Prisma.empty}
+    a.identifier ${q.order === "desc" ? Prisma.sql`DESC` : Prisma.sql`ASC`},a.id LIMIT ${exporting ? 10001 : q.pageSize} OFFSET ${exporting ? 0 : (page - 1) * q.pageSize}`);
+  const raw = await db.softwareAccount.findMany({
+    where: { id: { in: selected.map((r) => r.id) } },
+    select,
+  });
+  const byId = new Map(raw.map((r) => [r.id, r]));
+  return {
+    rows: selected.flatMap((r) => {
+      const item = byId.get(r.id);
+      return item ? [dto(item, r.reasons)] : [];
+    }),
+    total,
+    query: { ...q, page },
+  };
 }
 export async function listSoftwareAccounts(
   db: PrismaClient,
@@ -123,7 +119,13 @@ export async function listSoftwareAccounts(
 ) {
   await serviceAccess(db, actor, { action: "read", resource: "accounts" });
   const query = softwareQuerySchema.parse(input);
-  return paginate(await rows(db, query), query);
+  return {
+    ...(await rows(db, query)),
+    organizations: await db.organization.findMany({
+      select: { id: true, name: true },
+      orderBy: { name: "asc" },
+    }),
+  };
 }
 export async function softwareAccountDetail(
   db: PrismaClient,
@@ -133,7 +135,11 @@ export async function softwareAccountDetail(
   await serviceAccess(db, actor, { action: "read", resource: "accounts" });
   const row = await db.softwareAccount.findUnique({ where: { id }, select });
   if (!row) throw new ServiceError("NOT_FOUND", 404);
-  return dto(row, new Date());
+  const review = accountReviewSql(todayInParis());
+  const result = await db.$queryRaw<{ reasons: string[] }[]>(
+    Prisma.sql`SELECT ${review.reasons} AS reasons FROM "SoftwareAccount" a WHERE a.id=${id}`,
+  );
+  return dto(row, result[0].reasons);
 }
 export async function mutateSoftwareAccount(
   db: PrismaClient,
@@ -170,12 +176,16 @@ export async function mutateSoftwareAccount(
         throw new ServiceError("ACCOUNT_NOT_SHARED", 409);
       if (data.fields.status === "DELETED" && used)
         throw new ServiceError("ACCESSES_IN_USE", 409);
+      const fields = {
+        ...data.fields,
+        searchText: normalizeSearch(data.fields.identifier),
+      };
       const saved = old
         ? await tx.softwareAccount.update({
             where: { id: old.id },
-            data: data.fields,
+            data: fields,
           })
-        : await tx.softwareAccount.create({ data: data.fields });
+        : await tx.softwareAccount.create({ data: fields });
       await writeAudit(tx, {
         action: old ? "SOFTWARE_ACCOUNT_UPDATED" : "SOFTWARE_ACCOUNT_CREATED",
         userId: actor.userId,
@@ -233,7 +243,7 @@ export async function exportSoftwareAccounts(
     actor,
     { action: "accounts:export", resource: "accounts" },
     async (tx) => {
-      const data = await rows(tx, query);
+      const { rows: data } = await rows(tx, query, true);
       exportLimit(data);
       await writeAudit(tx, {
         action: "SOFTWARE_ACCOUNTS_EXPORTED",

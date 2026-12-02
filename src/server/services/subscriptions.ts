@@ -26,6 +26,7 @@ import {
 import { writeAudit } from "./audit";
 import { ServiceError } from "./errors";
 import { csvRow } from "@/lib/csv";
+import { matchesSubscription } from "@/lib/subscription-filter";
 const include = {
   plan: {
     select: {
@@ -99,7 +100,7 @@ async function rows(
   });
   const data = raw
     .map((r) => dto(r, today))
-    .filter((r) => !query.status || r.status === query.status);
+    .filter((r) => matchesSubscription(r, query, today));
   data.sort((a, b) => {
     const compared =
       query.sort === "used"
@@ -135,7 +136,18 @@ export async function listSubscriptions(
   await serviceAccess(db, actor, { action: "read", resource: "subscriptions" });
   const query = softwareQuerySchema.parse(input),
     result = await rows(db, query);
-  return { ...paginate(result.data, query), totals: result.totals };
+  return {
+    ...paginate(result.data, query),
+    totals: result.totals,
+    available: result.data.reduce(
+      (sum, r) => sum + (r.usable ? Math.max(0, r.seats - r.used) : 0),
+      0,
+    ),
+    organizations: await db.organization.findMany({
+      select: { id: true, name: true },
+      orderBy: { name: "asc" },
+    }),
+  };
 }
 export async function subscriptionDetail(
   db: PrismaClient,
@@ -278,6 +290,12 @@ export function exportFilters(query: SoftwareQuery) {
     status,
     review,
     searchUsed: Boolean(q),
+    reviewReason: query.reviewReason,
+    capacity: query.capacity,
+    renewalDays: query.renewalDays,
+    current: query.current,
+    departed: query.departed,
+    oneTimeYear: query.oneTimeYear,
   };
 }
 export async function exportSubscriptions(

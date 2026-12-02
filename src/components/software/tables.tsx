@@ -44,6 +44,7 @@ export function SoftwareInitials({
     </span>
   );
 }
+import { subscriptionFilterFields } from "./operational-subscriptions";
 import { reviewLabels } from "@/lib/software-validation";
 export function SoftwareTable({
   result,
@@ -174,15 +175,20 @@ export function SubscriptionTable({
           </div>
         ))}
       </div>
+      <p className="mb-4 text-sm text-muted-foreground">
+        {result.total} abonnement(s) · {result.available} siège(s) disponible(s)
+      </p>
       <TableFilters
         query={result.query}
         fields={[
+          ...subscriptionFilterFields,
           {
-            name: "status",
-            label: "Statut",
-            options: Object.entries(subscriptionStatusLabels).map(
-              ([value, label]) => ({ value, label }),
-            ),
+            name: "organizationId",
+            label: "Organisation budgétaire",
+            options: result.organizations.map((r) => ({
+              value: r.id,
+              label: r.name,
+            })),
           },
         ]}
         search
@@ -288,6 +294,27 @@ export function AccountsTable({
       <TableFilters
         query={result.query}
         fields={[
+          {
+            name: "organizationId",
+            label: "Organisation des accès",
+            options: result.organizations.map((r) => ({
+              value: r.id,
+              label: r.name,
+            })),
+          },
+          {
+            name: "review",
+            label: "Revue",
+            options: [{ value: "true", label: "Comptes à revoir" }],
+          },
+          {
+            name: "reviewReason",
+            label: "Motif",
+            options: Object.entries(reviewLabels).map(([value, label]) => ({
+              value,
+              label,
+            })),
+          },
           {
             name: "status",
             label: "Statut",

@@ -221,7 +221,8 @@ test("TOTP setup, recovery login, low-code warning and regeneration", async ({
   );
   await page.getByLabel("J’ai conservé mes codes de secours.").check();
   await page.getByRole("button", { name: "Continuer", exact: true }).click();
-  await expect(page).toHaveURL(/\/profile\/security$/);
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await page.goto("/profile/security");
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Conservez vos codes de secours" }),
@@ -237,7 +238,8 @@ test("TOTP setup, recovery login, low-code warning and regeneration", async ({
     .getByLabel("Code de secours", { exact: true })
     .fill(codes[0].toLowerCase().replaceAll("-", " "));
   await page.getByRole("button", { name: "Vérifier", exact: true }).click();
-  await expect(page).toHaveURL(/\/profile\/security$/);
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await page.goto("/profile/security");
   for (const code of codes.slice(1, 7))
     expect(
       (
@@ -270,7 +272,7 @@ test("promotion blocks public pages and Server Actions at the next request", asy
 }) => {
   await db.user.update({ where: { id: userId }, data: { role: "EMPLOYEE" } });
   await login(page);
-  await expect(page).toHaveURL(/\/profile\/security$/);
+  await expect(page).toHaveURL(/\/my-space$/);
   await db.user.update({ where: { id: userId }, data: { role: "ADMIN" } });
   await page.goto("/");
   await expect(page).toHaveURL(/\/mfa\/setup/);

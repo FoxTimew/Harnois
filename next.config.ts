@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
   logging: { incomingRequests: false, fetches: { fullUrl: false } },
   async headers() {
     return [
+      "/dashboard",
+      "/my-space",
+      "/assignments",
+      "/api/assignments/:path*",
+      "/api/search",
       "/invitation/:path*",
       "/reset-password",
       "/verify-email",

@@ -1,0 +1,54 @@
+{
+  "method": "Temporary pg.Client instrumentation in an otherwise identical production image; no query text or values recorded; full HTML GET and separate browser session refresh.",
+  "counts": [
+    {
+      "role": "ADMIN",
+      "rsc": {
+        "queries": 27,
+        "inflight": 0,
+        "peak": 2,
+        "commands": {
+          "SELECT": 22,
+          "UPDATE": 2,
+          "WITH": 3
+        }
+      },
+      "browserSession": {
+        "queries": 9,
+        "inflight": 0,
+        "peak": 1,
+        "commands": {
+          "SELECT": 5,
+          "BEGIN": 1,
+          "UPDATE": 1,
+          "COMMIT": 1,
+          "DELETE": 1
+        }
+      }
+    },
+    {
+      "role": "TECHNICIAN",
+      "rsc": {
+        "queries": 25,
+        "inflight": 0,
+        "peak": 2,
+        "commands": {
+          "SELECT": 21,
+          "UPDATE": 2,
+          "WITH": 2
+        }
+      },
+      "browserSession": {
+        "queries": 8,
+        "inflight": 0,
+        "peak": 1,
+        "commands": {
+          "SELECT": 5,
+          "BEGIN": 1,
+          "UPDATE": 1,
+          "COMMIT": 1
+        }
+      }
+    }
+  ]
+}

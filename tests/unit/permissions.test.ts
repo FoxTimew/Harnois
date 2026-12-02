@@ -181,6 +181,14 @@ it.each(roles)(
   (role) => {
     const person = user(role);
     const specs: [string, Resource, boolean][] = [
+      ["dashboard:read", { type: "dashboard" }, role !== "EMPLOYEE"],
+      ["assignments:overview", "assignments", role !== "EMPLOYEE"],
+      [
+        "assignments:export",
+        "assignments",
+        role === "ADMIN" || role === "IT_MANAGER",
+      ],
+      ["subscriptions:read-operational", "subscriptions", role !== "EMPLOYEE"],
       [
         "financials:read",
         { type: "financials" },
@@ -280,8 +288,11 @@ it.each(roles)(
     const nav = visibleNavigation(user(role));
     expect(nav.main.map((item) => item.id)).toEqual(
       role === "EMPLOYEE"
-        ? []
+        ? ["my-space"]
         : [
+            "dashboard",
+            "assignments",
+            "subscriptions",
             "employees",
             "equipment",
             "software",

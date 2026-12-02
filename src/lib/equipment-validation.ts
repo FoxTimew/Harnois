@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { recordId } from "./admin-validation";
-import { dateOnlySchema, todayInParis } from "./date-only";
+import { dateOnlySchema, todayInParis, isWithinDays } from "./date-only";
 import { tableQuerySchema } from "./table-query";
 import { euroAmountSchema } from "./money";
 import { specsSchema } from "./equipment-specs";
@@ -103,6 +103,11 @@ export const equipmentQuerySchema = tableQuerySchema.extend({
   employeeId: recordId.optional().catch(undefined),
   warranty: z.enum(["expired", "soon", "none"]).optional().catch(undefined),
   departed: z.enum(["true"]).optional().catch(undefined),
+  organizationId: recordId.optional().catch(undefined),
+  lateLoan: z.enum(["true"]).optional().catch(undefined),
+  categoryExact: z.enum(["true"]).optional().catch(undefined),
+  lifecycle: z.enum(["current"]).optional().catch(undefined),
+  valuation: z.enum(["eligible", "missing"]).optional().catch(undefined),
 });
 export function parseEquipmentLabel<T extends string>(
   value: string,
@@ -124,8 +129,6 @@ export function equipmentIndicators(
   },
   today = todayInParis(),
 ) {
-  const soon = new Date(today + "T00:00:00Z");
-  soon.setUTCDate(soon.getUTCDate() + 60);
   let end: string | null = null;
   if (row.purchaseDate && row.depreciationMonths) {
     const date = new Date(row.purchaseDate + "T00:00:00Z");
@@ -140,10 +143,7 @@ export function equipmentIndicators(
   }
   return {
     warrantyExpired: !!row.warrantyEndDate && row.warrantyEndDate < today,
-    warrantySoon:
-      !!row.warrantyEndDate &&
-      row.warrantyEndDate >= today &&
-      row.warrantyEndDate <= soon.toISOString().slice(0, 10),
+    warrantySoon: isWithinDays(row.warrantyEndDate, today, 60),
     depreciated: end === null ? null : end <= today,
   };
 }

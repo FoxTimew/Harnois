@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-02T13:22:21.118Z",
+  "database": "harnois_test",
+  "measurementHost": {
+    "node": "v24.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "processor": "Intel(R) Core(TM) i5-14400F",
+    "logicalProcessors": 16,
+    "memoryBytes": 34138931200
+  },
+  "volume": {
+    "employees": 500,
+    "equipment": 3000,
+    "subscriptions": 100,
+    "licenses": 2000,
+    "accounts": 1500,
+    "accountAccesses": 3000,
+    "invoices": 5000
+  },
+  "protocol": "Three warmups, then 20 trials; milliseconds. HTTP includes full response body, no browser assets/hydration.",
+  "pool": 10,
+  "dashboardParallelism": 2,
+  "migration": {
+    "name": "20261202122633_dashboard_global_search",
+    "durationMs": 330.74,
+    "partialIndexes": 4,
+    "invoicesBackfilled": 5000,
+    "parentCheck": 1
+  },
+  "serviceQueryCount": 11,
+  "dashboardRawQueries": 6,
+  "dashboardDataQueries": 7,
+  "slowMeasurements": [],
+  "measurements": {
+    "dashboardService": {
+      "medianMs": 47.73,
+      "maxMs": 69.36,
+      "samples": [
+        45.71, 69.36, 45.87, 45.1, 50.1, 53.19, 46.15, 47.06, 47.13, 49.72,
+        47.29, 45.1, 46.81, 48.37, 52.89, 50.02, 47.5, 50.22, 48.82, 47.97
+      ]
+    },
+    "assignmentsService": {
+      "medianMs": 18.44,
+      "maxMs": 21.38,
+      "samples": [
+        19.27, 19.48, 16.94, 17.92, 16.38, 20.02, 16.42, 18.45, 16.4, 18.89,
+        17.71, 21.38, 16.08, 19.89, 18.58, 18.53, 18.42, 17.72, 17.39, 19.43
+      ]
+    },
+    "searchService": {
+      "medianMs": 17.7,
+      "maxMs": 22.13,
+      "samples": [
+        19.14, 17.79, 16.8, 16.75, 17.6, 17.54, 17.56, 17.79, 18.5, 21.89,
+        21.32, 21.07, 22.13, 19.82, 17.46, 20.03, 16.41, 16.78, 17.39, 16.87
+      ]
+    },
+    "fiveDashboardServices": {
+      "medianMs": 80.48,
+      "maxMs": 101.3,
+      "samples": [
+        78.59, 76.53, 78.49, 78.84, 85.49, 79.14, 79.86, 101.3, 89.76, 88.71,
+        92.69, 81.95, 75.97, 81.09, 81.74, 78.53, 84.86, 81.67, 77.68, 70.37
+      ]
+    },
+    "dashboardHttp": {
+      "medianMs": 72.72,
+      "maxMs": 98.03,
+      "samples": [
+        75.85, 72.15, 73.94, 70.59, 79.53, 73.3, 78.06, 80.58, 68.49, 69.9,
+        98.03, 71.24, 66.8, 68.39, 71.71, 65.21, 83.68, 71.81, 84.82, 96.33
+      ]
+    },
+    "assignmentsHttp": {
+      "medianMs": 50.29,
+      "maxMs": 96.99,
+      "samples": [
+        46.83, 60.47, 49.04, 50.65, 50.76, 96.99, 43.27, 42.57, 41.24, 50.01,
+        44.66, 50.47, 48.23, 54.39, 51.83, 51.83, 51.04, 54.88, 50.11, 47.89
+      ]
+    },
+    "searchHttp": {
+      "medianMs": 24.3,
+      "maxMs": 26.77,
+      "samples": [
+        25.76, 25.1, 25.24, 24.88, 26.77, 24.2, 24.4, 24.47, 24.62, 22.15,
+        21.99, 26.37, 22.15, 24.82, 22.16, 20.24, 19.89, 21.7, 20.39, 19.75
+      ]
+    },
+    "fiveDashboardHttp": {
+      "medianMs": 202.68,
+      "maxMs": 218.62,
+      "samples": [
+        218.62, 198.24, 204.53, 217.93, 181.42, 191.33, 212.29, 187.52, 190.37,
+        182.96, 208.29, 203.13, 187.68, 184.09, 206.16, 216.97, 210.77, 184.94,
+        202.22, 208.17
+      ]
+    }
+  }
+}

@@ -6,10 +6,7 @@ export function PublicSession({ hideLogin = false }: { hideLogin?: boolean }) {
   const { data } = authClient.useSession();
   return data ? (
     <div className="flex flex-wrap items-center gap-2 text-sm">
-      <Link
-        href="/profile/security"
-        className="inline-flex min-h-11 items-center"
-      >
+      <Link href="/" className="inline-flex min-h-11 items-center">
         Mon compte
       </Link>
       <SessionControls />

@@ -118,7 +118,9 @@ describe("PostgreSQL integration", () => {
           ...employeeFixtureFields(`${id}@example.invalid`),
         },
       });
-      const software = await tx.software.create({ data: { name: id } });
+      const software = await tx.software.create({
+        data: { name: id, searchText: id },
+      });
       const plan = await tx.softwarePlan.create({
         data: { name: id, softwareId: software.id },
       });
@@ -142,9 +144,11 @@ describe("PostgreSQL integration", () => {
           ...employeeFixtureFields(`${id}@example.invalid`),
         },
       });
-      const software = await tx.software.create({ data: { name: id } });
+      const software = await tx.software.create({
+        data: { name: id, searchText: id },
+      });
       const account = await tx.softwareAccount.create({
-        data: { softwareId: software.id, identifier: id },
+        data: { softwareId: software.id, identifier: id, searchText: id },
       });
       const data = { accountId: account.id, employeeId: employee.id };
       await tx.accountAccess.create({

@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeSearch } from "@/lib/search-text";
 import { z } from "zod";
 import type {
   Prisma,
@@ -479,7 +480,14 @@ export async function confirmEquipmentImport(
           await tx.category.create({
             data: { id: ref.id, name: ref.name, parentId: ref.parentId },
           });
-        else await tx.supplier.create({ data: { id: ref.id, name: ref.name } });
+        else
+          await tx.supplier.create({
+            data: {
+              id: ref.id,
+              name: ref.name,
+              searchText: normalizeSearch(ref.name),
+            },
+          });
         await writeAudit(tx, {
           action:
             ref.kind === "category" ? "CATEGORY_CREATED" : "SUPPLIER_CREATED",

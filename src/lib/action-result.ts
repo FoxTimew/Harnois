@@ -39,6 +39,10 @@ export function actionMessage(code: string, details?: Record<string, number>) {
     );
   }
   const messages: Record<string, string> = {
+    SEARCH_RETRY:
+      "Recherche trop large ou momentanément indisponible. Précisez votre recherche et réessayez.",
+    RATE_LIMITED:
+      "Trop de recherches. Patientez une minute avant de réessayer.",
     ...fileMessages,
     ...invoiceMessages,
     CAPACITY_EXCEEDED:

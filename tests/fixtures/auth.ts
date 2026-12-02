@@ -254,9 +254,10 @@ export function authFixture(
             { key: { startsWith: `${ip}|` } },
             {
               key: {
-                in: [...emails]
-                  .map(passwordRateKey)
-                  .concat(privateRateKey("invitation-prepare", ip)),
+                in: [...emails].map(passwordRateKey).concat(
+                  ids("User").map((id) => privateRateKey("global-search", id)),
+                  privateRateKey("invitation-prepare", ip),
+                ),
               },
             },
           ],

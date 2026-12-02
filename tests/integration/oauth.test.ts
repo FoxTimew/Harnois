@@ -163,7 +163,10 @@ describe("OAuth redirect flows with signed test IdP tokens and real PostgreSQL",
       const cookie = responseCookies(prepared);
       expect(cookie.includes(token)).toBe(false);
       const result = await oauth(provider, cookie);
-      expect(result.headers.get("location")).toContain("/profile/security");
+      expect(
+        new URL(result.headers.get("location")!, f.env.BETTER_AUTH_URL)
+          .pathname,
+      ).toBe("/");
       const user = await f.db.user.findUniqueOrThrow({
         where: { email: invitation.email },
       });

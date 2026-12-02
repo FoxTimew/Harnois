@@ -73,8 +73,10 @@ describe("MFA security primitives", () => {
     "/mfa/verify",
     "/profile%2fevil",
     "/profile/\\evil",
+    "/profile/../api/auth/sign-out",
+    "/equipment/%2e%2e/api/search",
   ])("rejects unsafe return URL %s", (value) =>
-    expect(safeReturnUrl(value)).toBe("/profile/security"),
+    expect(safeReturnUrl(value)).toBe("/"),
   );
   it("preserves an internal return path and query", () =>
     expect(safeReturnUrl("/admin/invitations?filter=pending")).toBe(
