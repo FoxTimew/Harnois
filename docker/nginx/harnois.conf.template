@@ -62,7 +62,7 @@ server {
         proxy_send_timeout 150s;
     }
     # Stream raw files; never spool request bodies to disk.
-    location ~ ^/api/attachments/upload/(invoice|equipment)/[^/]+$ {
+    location ~ ^/api/attachments/upload/(invoice|equipment|ticket|ticketComment)/[^/]+$ {
         client_max_body_size 10000000;
         client_body_buffer_size 10000000;
         client_body_in_file_only off;

@@ -2,7 +2,13 @@ import { z } from "zod";
 import { recordId } from "./admin-validation";
 export const attachmentTargetSchema = z
   .object({
-    kind: z.enum(["invoice", "equipment", "software"]),
+    kind: z.enum([
+      "invoice",
+      "equipment",
+      "software",
+      "ticket",
+      "ticketComment",
+    ]),
     parentId: recordId,
   })
   .strict();
@@ -25,6 +31,8 @@ export const fileMessages: Record<string, string> = {
   UPLOAD_TIMEOUT: "L’envoi ou le traitement a pris trop de temps. Réessayez.",
   ATTACHMENT_LIMIT:
     "Le nombre maximal de fichiers est atteint : 10 par facture ou 5 photos par équipement.",
+  TICKET_ATTACHMENT_LIMIT:
+    "Quota de fichiers du ticket atteint (20 fichiers ou 100 Mo au total).",
   STORAGE_UNAVAILABLE: "Le stockage est momentanément indisponible. Réessayez.",
   UPLOAD_EXPIRED: "L’envoi a expiré. Réessayez.",
 };
