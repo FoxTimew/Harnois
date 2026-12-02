@@ -85,6 +85,7 @@ export const ticketQuerySchema = z.object({
   organizationId: recordId.optional().catch(undefined),
   page: tableQuerySchema.shape.page,
   pageSize: tableQuerySchema.shape.pageSize,
+  columns: tableQuerySchema.shape.columns,
   sort: z
     .enum(["createdAt", "dueAt", "priority", "number"])
     .default("createdAt")
