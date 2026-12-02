@@ -6,6 +6,10 @@ FROM base AS dependencies
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
 
+FROM dependencies AS development
+COPY . .
+CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+
 FROM dependencies AS builder
 COPY . .
 RUN npm run build

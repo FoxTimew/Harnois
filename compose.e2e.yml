@@ -1,0 +1,17 @@
+# Local browser tests share only the dedicated harnois_test database with development.
+# Start the development db first; app and SeaweedFS remain isolated from browsers.
+name: harnois-e2e
+services:
+  app:
+    restart: "no"
+    depends_on: !override
+      s3-bucket:
+        condition: service_completed_successfully
+  db:
+    profiles: [isolated-db]
+  migrate:
+    depends_on: !reset {}
+networks:
+  default:
+    external: true
+    name: harnois_default
