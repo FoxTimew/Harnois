@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { emailSchema } from "@/lib/validation";
+import { trustedIpHeader } from "./client-ip";
 
 export function passwordRateKey(email: string) {
   return createHash("sha256").update(emailSchema.parse(email)).digest("hex");
@@ -42,3 +43,34 @@ export const authRateRules = {
   "/reset-password*": { window: 600, max: 10 },
   "/callback/*": { window: 60, max: 20 },
 };
+
+/** Shared fallback limits preserve traffic from many accounts; account limits stay unchanged. */
+export const sharedAuthRateRules = {
+  "/sign-in/email": { window: 60, max: 300 },
+  "/sign-in/social": { window: 60, max: 300 },
+  "/sign-up/email": { window: 600, max: 100 },
+  "/send-verification-email": { window: 900, max: 100 },
+  "/request-password-reset": { window: 900, max: 100 },
+  "/verify-email": { window: 600, max: 300 },
+  "/reset-password*": { window: 600, max: 300 },
+  "/callback/*": { window: 60, max: 600 },
+};
+
+export function configuredAuthRateRules() {
+  return Object.fromEntries([
+    ...Object.entries(authRateRules).map(([path, rule]) => [
+      path,
+      (request: Request) =>
+        request.headers.has(trustedIpHeader)
+          ? rule
+          : sharedAuthRateRules[path as keyof typeof sharedAuthRateRules],
+    ]),
+    [
+      "/*",
+      (request: Request) => ({
+        window: 60,
+        max: request.headers.has(trustedIpHeader) ? 120 : 1200,
+      }),
+    ],
+  ]);
+}

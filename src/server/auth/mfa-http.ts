@@ -1,4 +1,5 @@
 import "server-only";
+import { clientIp } from "./client-ip";
 import { z } from "zod";
 import * as schemas from "@/lib/mfa-validation";
 import { requireUser, type SessionReader } from "./require-user";
@@ -149,7 +150,7 @@ export async function handleMfaRequest(
       {
         userId: context.user.id,
         sessionId: context.session.id,
-        ip: request.headers.get("x-real-ip") ?? undefined,
+        ip: clientIp(request.headers, service.env.TRUSTED_PROXY_IP_HEADER),
       },
       input,
     );

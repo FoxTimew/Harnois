@@ -14,6 +14,8 @@ const env = {
   POSTGRES_PASSWORD: decodeURIComponent(database.password),
   POSTGRES_DB: "harnois_test",
   APP_PORT: "3041",
+  // Test fixture emulates a trusted proxy on a loopback-only listener.
+  TRUSTED_PROXY_IP_HEADER: process.env.HARNOIS_E2E_IP_MODE || "x-real-ip",
   BETTER_AUTH_URL: "http://localhost:3041",
   BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
   ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,

@@ -26,7 +26,13 @@ import {
   readFlowCookie,
   signFlowCookie,
 } from "./flow-cookie";
-import { authRateRules, consumeRateLimit, passwordRateKey } from "./rate-limit";
+import {
+  configuredAuthRateRules,
+  consumeRateLimit,
+  passwordRateKey,
+  privateRateKey,
+} from "./rate-limit";
+import { trustedIpHeader, withTrustedClientIp } from "./client-ip";
 import { requireUser, type SessionReader } from "./require-user";
 import { lockUsers } from "./service-access";
 
@@ -143,7 +149,7 @@ export function createAuth(dependencies: {
     telemetry: { enabled: false },
     // Native messages sometimes include an email. Only our closed AuditLog payload is recorded.
     logger: { disabled: true },
-    advanced: { ipAddress: { ipAddressHeaders: ["x-real-ip"] } },
+    advanced: { ipAddress: { ipAddressHeaders: [trustedIpHeader] } },
     socialProviders: dependencies.socialProviders ?? configuredProviders,
     emailAndPassword: {
       enabled: true,
@@ -325,7 +331,7 @@ export function createAuth(dependencies: {
       storage: "database",
       window: 60,
       max: 120,
-      customRules: authRateRules,
+      customRules: configuredAuthRateRules(),
     },
     onAPIError: { errorURL: "/login" },
     hooks: {
@@ -404,8 +410,22 @@ export function createAuth(dependencies: {
           if (
             ctx.path === "/request-password-reset" ||
             ctx.path === "/send-verification-email"
-          )
+          ) {
             mailReady();
+            const email = emailSchema.parse(ctx.body?.email);
+            if (
+              !(await consumeRateLimit(
+                db,
+                privateRateKey(ctx.path, email),
+                3,
+                900,
+              ))
+            )
+              throw new APIError("TOO_MANY_REQUESTS", {
+                code: "TOO_MANY_REQUESTS",
+                message: "Réessayez plus tard.",
+              });
+          }
           if (protectedPaths.has(ctx.path)) {
             const session = await authorize(
               headers,
@@ -643,7 +663,11 @@ export function createAuth(dependencies: {
       headers,
       query: { disableCookieCache: true, disableRefresh: true },
     });
-  return auth;
+  return {
+    ...auth,
+    handler: (request: Request) =>
+      auth.handler(withTrustedClientIp(request, env.TRUSTED_PROXY_IP_HEADER)),
+  };
 }
 
 let singleton: ReturnType<typeof createAuth> | undefined;

@@ -31,6 +31,15 @@ en français ; code, variables, branches et commits en anglais.
 
 ## Architecture
 
+- Auto-hébergement : aucune valeur propre à une installation (domaine, IP, chemin
+  serveur, nom d'organisation ou préfixe) dans le code. Utiliser une configuration
+  documentée dans .env.example, avec une valeur par défaut sûre. Les organisations
+  métier vivent en base ; les fixtures sont explicitement fictives. Les modèles
+  Nginx/logrotate sont des exemples adaptables, jamais des dépendances applicatives.
+- Résolution IP centrale : aucun en-tête fiable par défaut ; X-Forwarded-For prend
+  uniquement le dernier élément derrière un seul proxy. Le port applicatif doit
+  être inaccessible aux clients directs lorsque la confiance proxy est activée.
+
 - `src/app/(auth)/` : connexion, invitation, `/mfa/setup`, `/mfa/verify`.
 - `src/app/(app)/` : pages protégées de l'application.
 - `src/app/api/` : Route Handlers.
