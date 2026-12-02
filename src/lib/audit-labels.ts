@@ -2,6 +2,7 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  ASSIGNMENTS_EXPORTED: "Export des assignations",
   INVOICES_EXPORTED: "Factures exportées",
   INVOICE_CREATED: "Facture créée",
   INVOICE_UPDATED: "Facture modifiée",

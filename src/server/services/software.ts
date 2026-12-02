@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeSearch } from "@/lib/search-text";
 import type { PrismaClient } from "@/generated/prisma/client";
 import {
   softwareMutationSchema,
@@ -170,9 +171,15 @@ export async function mutateSoftware(
         !(await tx.supplier.count({ where: { id: data.fields.supplierId } }))
       )
         throw new ServiceError("NOT_FOUND", 404);
+      const fields = {
+        ...data.fields,
+        searchText: normalizeSearch(
+          [data.fields.name, data.fields.vendor].filter(Boolean).join(" "),
+        ),
+      };
       const saved = old
-        ? await tx.software.update({ where: { id: old.id }, data: data.fields })
-        : await tx.software.create({ data: data.fields });
+        ? await tx.software.update({ where: { id: old.id }, data: fields })
+        : await tx.software.create({ data: fields });
       await writeAudit(tx, {
         action: old ? "SOFTWARE_UPDATED" : "SOFTWARE_CREATED",
         userId: actor.userId,

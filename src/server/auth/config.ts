@@ -395,9 +395,11 @@ export function createAuth(dependencies: {
               throw credentialFailure();
           }
           if (ctx.path === "/sign-in/social" || ctx.path === "/link-social") {
-            ctx.body.callbackURL = "/profile/security";
+            ctx.body.callbackURL =
+              ctx.path === "/link-social" ? "/profile/security" : "/";
             ctx.body.errorCallbackURL = "/login";
-            ctx.body.newUserCallbackURL = "/profile/security";
+            ctx.body.newUserCallbackURL =
+              ctx.path === "/link-social" ? "/profile/security" : "/";
           }
           if (
             ctx.path === "/request-password-reset" ||

@@ -32,7 +32,7 @@ export type PermissionUser = {
 export type Resource =
   | ResourceType
   | {
-      type: ResourceType | "financials" | "sessions" | "ui";
+      type: ResourceType | "financials" | "sessions" | "ui" | "dashboard";
       ownerEmployeeId?: string | null;
       recipientUserId?: string | null;
       ownerUserId?: string | null;
@@ -60,6 +60,13 @@ export function can(
   const owns = Boolean(
     user.employeeId && target.ownerEmployeeId === user.employeeId,
   );
+  if (action === "dashboard:read") return type === "dashboard" && !employee;
+  if (action === "assignments:overview")
+    return type === "assignments" && !employee;
+  if (action === "assignments:export")
+    return type === "assignments" && (admin || manager);
+  if (action === "subscriptions:read-operational")
+    return type === "subscriptions" && !employee;
   if (
     [
       "invoices:export",

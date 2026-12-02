@@ -420,6 +420,7 @@ model Employee {
   @@index([departmentId])
   @@index([status])
   @@index([lastName, firstName])
+  @@index([locationId])
   @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
@@ -444,12 +445,13 @@ model Category {
 }
 
 model Supplier {
-  id      String  @id @default(cuid())
-  name    String  @unique
-  email   String?
-  phone   String?
-  website String?
-  notes   String?
+  searchText String
+  id         String  @id @default(cuid())
+  name       String  @unique
+  email      String?
+  phone      String?
+  website    String?
+  notes      String?
 
   equipments Equipment[]
   software   Software[]
@@ -457,6 +459,8 @@ model Supplier {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 model Equipment {
@@ -535,6 +539,7 @@ model EquipmentAssignment {
 // ---------------------------------------------------------------------
 
 model Software {
+  searchText  String
   id          String      @id @default(cuid())
   name        String      @unique
   vendor      String? // éditeur
@@ -554,6 +559,7 @@ model Software {
   updatedAt DateTime @updatedAt
 
   @@index([supplierId])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 model SoftwarePlan {
@@ -627,6 +633,7 @@ model License {
 // ---------------------------------------------------------------------
 
 model SoftwareAccount {
+  searchText              String
   id                      String        @id @default(cuid())
   identifier              String // login ou email utilisé sur la plateforme
   softwareId              String
@@ -646,6 +653,7 @@ model SoftwareAccount {
 
   @@unique([softwareId, identifier])
   @@index([status, lastReviewedAt])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 model AccountAccess {
@@ -669,6 +677,7 @@ model AccountAccess {
 
 // Une facture peut couvrir plusieurs équipements et/ou plusieurs abonnements
 model Invoice {
+  searchText    String
   id            String        @id @default(cuid())
   number        String
   supplierId    String
@@ -695,6 +704,7 @@ model Invoice {
   @@index([issueDate])
   @@index([status, dueDate])
   @@index([supplierId, issueDate])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 // Fichiers stockés sur S3 / SeaweedFS : factures, photos de matériel, captures de tickets

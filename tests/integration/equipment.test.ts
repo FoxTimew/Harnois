@@ -412,7 +412,7 @@ describe("equipment transactional boundaries", () => {
       }),
     ).rejects.toMatchObject({ code: "REFERENCE_IN_USE" });
     const supplier = await f.db.supplier.create({
-      data: { name: randomUUID() },
+      data: { name: randomUUID(), searchText: "fixture supplier" },
     });
     await equipment(a.actor, a.category.id, { supplierId: supplier.id });
     await expect(

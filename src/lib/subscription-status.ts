@@ -1,4 +1,4 @@
-import { dateOnly, todayInParis } from "./date-only";
+import { dateOnly, todayInParis, isWithinDays } from "./date-only";
 
 export type SubscriptionDates = {
   status: "TRIAL" | "ACTIVE" | "CANCELLED" | "EXPIRED";
@@ -65,15 +65,10 @@ export function subscriptionIndicators(
 ) {
   const status = effectiveSubscriptionStatus(s, today),
     nextRenewal = nextRenewalDate(s, today);
-  const days = nextRenewal
-    ? (Date.parse(nextRenewal + "T00:00:00Z") -
-        Date.parse(today + "T00:00:00Z")) /
-      86400000
-    : null;
   return {
     status,
     nextRenewal,
-    renewalSoon: days !== null && days >= 0 && days < 30,
+    renewalSoon: isWithinDays(nextRenewal, today, 30),
     usable: status === "ACTIVE" || status === "TRIAL",
   };
 }

@@ -63,6 +63,7 @@ export const invoiceMutationSchema = z
   })
   .strict();
 export const invoiceQuerySchema = tableQuerySchema.extend({
+  excludeCancelled: z.enum(["true"]).optional().catch(undefined),
   from: dateOnlySchema.optional().catch(undefined),
   to: dateOnlySchema.optional().catch(undefined),
   supplierId: recordId.optional().catch(undefined),

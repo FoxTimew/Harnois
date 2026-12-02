@@ -43,4 +43,5 @@ export async function guardIncompletePage() {
   }
   if (context.mfa.state === "setup") redirect("/mfa/setup");
   if (context.mfa.state === "verify") redirect("/mfa/verify");
+  return context;
 }

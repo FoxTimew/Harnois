@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeSearch } from "@/lib/search-text";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import {
   invoiceMutationSchema,
@@ -50,6 +51,9 @@ function dto(r: Row) {
 function whereQuery(q: InvoiceQuery): Prisma.InvoiceWhereInput {
   return {
     AND: [
+      ...(q.excludeCancelled
+        ? [{ status: { not: "CANCELLED" as const } }]
+        : []),
       {
         ...(q.supplierId ? { supplierId: q.supplierId } : {}),
         ...(q.status ? { status: q.status } : {}),
@@ -263,6 +267,7 @@ export async function mutateInvoice(
         throw new ServiceError("PAYMENT_DATE_REQUIRED");
       const record = {
         ...fields,
+        searchText: normalizeSearch(fields.number),
         issueDate: new Date(fields.issueDate),
         dueDate: fields.dueDate ? new Date(fields.dueDate) : null,
       };
@@ -434,6 +439,7 @@ export async function exportInvoices(
           supplierId: query.supplierId,
           status: query.status,
           overdue: query.overdue,
+          excludeCancelled: query.excludeCancelled,
           searchUsed: Boolean(query.q),
         },
       },

@@ -16,6 +16,16 @@ export function visibleNavigation(user: PermissionUser) {
       .map(({ id, label, href, icon }) => ({ id, label, href, icon }));
   return {
     main: [
+      ...(user.role === "EMPLOYEE"
+        ? [
+            {
+              id: "my-space",
+              label: "Mon espace",
+              href: "/my-space",
+              icon: "dashboard",
+            },
+          ]
+        : []),
       ...filter(navigation),
       ...(can(user, "read", "organizations")
         ? [
