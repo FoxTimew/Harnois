@@ -78,7 +78,7 @@ export function DomainEditor({
               options: cycles,
               required: true,
             },
-            { name: "listPrice", label: "Prix catalogue par siège (€)" },
+            { name: "listPrice", label: "Prix catalogue par siège HT (€)" },
           ]
         : kind === "subscription"
           ? [
@@ -101,7 +101,7 @@ export function DomainEditor({
               },
               {
                 name: "unitPrice",
-                label: "Prix réel par siège et par cycle (€)",
+                label: "Prix réel par siège et par cycle HT (€)",
                 required: true,
               },
               {

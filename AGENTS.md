@@ -39,6 +39,8 @@ en français ; code, variables, branches et commits en anglais.
 - `docs/PROGRESS.md` : avancement, décisions, points ouverts et idées pour plus tard.
 - Toute mutation applicative suit : validation Zod → contrôle d'accès → service → AuditLog.
 - Argent en Decimal, jamais en number flottant ; affichage en euros au format fr-FR.
+- Tous les prix et coûts sont HT ; préciser HT dans les libellés et les exports.
+  Seuls les champs TVA et TTC des factures font exception.
 - Archiver au lieu de supprimer (`returnedAt`, `revokedAt`, `status`) ; ne jamais effacer les historiques.
 - Variables d'environnement validées par Zod au démarrage du serveur, pas au build.
   Le build ne demande aucun secret Google, Microsoft, Brevo ou S3.

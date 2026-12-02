@@ -69,6 +69,8 @@ dupliquer la politique de dates. Les exports sont refusés au-delà de 10 000 li
 
 ## Coûts exacts
 
+Tous les prix et coûts sont hors taxes (HT), y compris les exports.
+
 `src/lib/subscription-costs.ts` utilise un clone Decimal de précision 40, sans
 modifier la précision globale des autres modules. Aucun montant ne passe par
 un `number`. Les chaînes décimales circulent dans les réponses et formulaires.

@@ -72,8 +72,8 @@ export default async function Page({
             "Sièges utilisés",
             r.used + " / " + r.seats + (r.full ? " · Complet" : ""),
           ],
-          ["Récurrent mensuel", formatCost(r.costs.monthly)],
-          ["Récurrent annuel", formatCost(r.costs.annual)],
+          ["Récurrent mensuel HT", formatCost(r.costs.monthly)],
+          ["Récurrent annuel HT", formatCost(r.costs.annual)],
           [
             "Prochaine échéance",
             displayCivilDate(r.nextRenewal) +
@@ -81,9 +81,12 @@ export default async function Page({
           ],
           [
             "Sièges d’employés partis",
-            r.departed + " · " + formatCost(r.costs.departedMonthly) + "/mois",
+            r.departed +
+              " · " +
+              formatCost(r.costs.departedMonthly) +
+              " HT/mois",
           ],
-          ["Achat unique", formatCost(r.costs.oneTime)],
+          ["Achat unique HT", formatCost(r.costs.oneTime)],
         ].map(([label, v]) => (
           <article key={label} className="rounded-xl border bg-card p-5">
             <p className="text-xs text-muted-foreground">{label}</p>

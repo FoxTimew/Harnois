@@ -94,7 +94,7 @@ export default async function Page({
             <p className="mt-2 text-sm text-muted-foreground">
               {cycleLabels[p.billingCycle]}
               {p.listPrice !== undefined && p.listPrice !== null
-                ? ` · ${formatCost(p.listPrice)} / siège`
+                ? ` · ${formatCost(p.listPrice)} HT / siège`
                 : ""}
             </p>
             {row.financial && (

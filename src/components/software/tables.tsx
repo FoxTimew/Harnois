@@ -112,7 +112,7 @@ export function SubscriptionTable({
           {r.departed > 0 && (
             <span className="block text-xs text-danger">
               {r.departed} employé(s) parti(s) ·{" "}
-              {formatCost(r.costs.departedMonthly)}/mois
+              {formatCost(r.costs.departedMonthly)} HT/mois
             </span>
           )}
         </>
@@ -133,18 +133,22 @@ export function SubscriptionTable({
     },
     {
       id: "monthly",
-      label: "Mensuel",
+      label: "Mensuel HT",
       cell: (r) => formatCost(r.costs.monthly),
     },
-    { id: "annual", label: "Annuel", cell: (r) => formatCost(r.costs.annual) },
+    {
+      id: "annual",
+      label: "Annuel HT",
+      cell: (r) => formatCost(r.costs.annual),
+    },
   ];
   return (
     <>
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         {[
-          ["Récurrent mensuel", result.totals.monthly],
-          ["Récurrent annuel", result.totals.annual],
-          ["Achats uniques (hors récurrent)", result.totals.oneTime],
+          ["Récurrent mensuel HT", result.totals.monthly],
+          ["Récurrent annuel HT", result.totals.annual],
+          ["Achats uniques HT (hors récurrent)", result.totals.oneTime],
         ].map(([label, v]) => (
           <div key={label} className="rounded-xl border bg-card p-5">
             <p className="text-xs text-muted-foreground">{label}</p>

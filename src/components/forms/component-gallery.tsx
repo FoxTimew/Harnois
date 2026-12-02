@@ -110,7 +110,7 @@ export function ComponentGallery() {
           <h2 className="mb-5 text-xl font-semibold">Formats partagés</h2>
           <dl className="space-y-5 text-sm">
             <div>
-              <dt className="text-muted-foreground">Montant exact</dt>
+              <dt className="text-muted-foreground">Montant exact HT</dt>
               <dd className="mt-2 text-2xl font-semibold">
                 {formatMoney("1234567.89")}
               </dd>

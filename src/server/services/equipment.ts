@@ -578,7 +578,7 @@ export async function exportEquipment(
           "statut",
           "etat",
           "date_achat",
-          "prix_achat",
+          "prix_achat_ht",
           "fin_garantie",
           "amortissement_mois",
           "fournisseur",
