@@ -214,7 +214,13 @@ const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
   ATTACHMENT_CREATED: z
     .object({
       parentId: recordId,
-      kind: z.enum(["invoice", "equipment", "software", "ticket", "ticketComment"]),
+      kind: z.enum([
+        "invoice",
+        "equipment",
+        "software",
+        "ticket",
+        "ticketComment",
+      ]),
       sizeBytes: z.number().int(),
       replaced: z.boolean(),
     })
@@ -222,7 +228,13 @@ const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
   ATTACHMENT_DELETED: z
     .object({
       parentId: recordId,
-      kind: z.enum(["invoice", "equipment", "software", "ticket", "ticketComment"]),
+      kind: z.enum([
+        "invoice",
+        "equipment",
+        "software",
+        "ticket",
+        "ticketComment",
+      ]),
     })
     .strict(),
   INVOICE_CREATED: z

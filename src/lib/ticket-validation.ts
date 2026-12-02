@@ -80,6 +80,7 @@ export const ticketQuerySchema = z.object({
   equipmentId: recordId.optional().catch(undefined),
   softwareId: recordId.optional().catch(undefined),
   overdue: z.enum(["true", "false"]).optional().catch(undefined),
+  open: z.enum(["true", "false"]).optional().catch(undefined),
   mine: z.enum(["true", "false"]).optional().catch(undefined),
   assignedToMe: z.enum(["true", "false"]).optional().catch(undefined),
   organizationId: recordId.optional().catch(undefined),

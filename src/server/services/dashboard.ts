@@ -9,6 +9,13 @@ import { withinDaysSql } from "@/server/civil-window";
 import { equipmentValuation } from "./equipment-valuation";
 import { accountReviewSql } from "./account-review";
 import { subscriptionOverview } from "./subscription-overview";
+import { ticketStatusSql } from "@/server/tickets/query";
+import { openTicketStatuses } from "@/server/tickets/policy";
+import type { TicketPriority } from "@/generated/prisma/client";
+export type TicketMetrics = {
+  priorities: { priority: TicketPriority; count: number }[];
+  overdue: number;
+};
 
 export type ParkMetrics = {
   statuses: { status: string; count: number }[];
@@ -40,6 +47,7 @@ export async function getDashboard(
   actor: Actor,
   input: unknown = {},
   today = todayInParis(),
+  now = new Date(),
 ) {
   const query = dashboardQuerySchema.parse(input);
   const { user } = await serviceAccess(db, actor, {
@@ -94,6 +102,16 @@ export async function getDashboard(
       'overdueCount',count(*),'overdueTtc',COALESCE(sum("amountInclTax"),0)::text) AS data
       FROM "Invoice" WHERE status='PENDING' AND "dueDate"<${today}::date`),
     );
+  const ticketIndex = tasks.length;
+  tasks.push(
+    json<TicketMetrics>(Prisma.sql`WITH active AS (
+    SELECT t.priority,t."dueAt" FROM "Ticket" t JOIN "Employee" e ON e.id=t."requesterId"
+    WHERE (${ticketStatusSql(now)})::text IN (${Prisma.join(openTicketStatuses)}) ${organization}
+  ), priorities AS (SELECT v.priority::text AS priority,count(a.priority)::int AS count
+    FROM unnest(enum_range(NULL::"TicketPriority")) v(priority) LEFT JOIN active a ON a.priority=v.priority GROUP BY v.priority)
+  SELECT jsonb_build_object('priorities',(SELECT jsonb_agg(priorities) FROM priorities),
+    'overdue',(SELECT count(*) FROM active WHERE "dueAt"<${now})) AS data`),
+  );
   const result = await boundedQueries(tasks);
   const subscriptions = result[3] as Awaited<
     ReturnType<typeof subscriptionOverview>
@@ -106,6 +124,7 @@ export async function getDashboard(
     assignments: result[1] as AssignmentMetrics,
     review: result[2] as ReviewMetrics,
     subscriptions,
+    tickets: result[ticketIndex] as TicketMetrics,
     ...(financial
       ? {
           financial: {

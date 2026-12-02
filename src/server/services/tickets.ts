@@ -521,6 +521,12 @@ export async function listTickets(
   if (query.mine === "true") and.push({ requesterId: user.employeeId ?? "" });
   if (query.assignedToMe === "true") and.push({ assigneeId: user.id });
   if (query.status) and.push(ticketStatusWhere(query.status, now));
+  if (query.open)
+    and.push(
+      query.open === "true"
+        ? { status: { in: openTicketStatuses } }
+        : { status: { notIn: openTicketStatuses } },
+    );
   if (query.overdue)
     and.push(
       query.overdue === "true"

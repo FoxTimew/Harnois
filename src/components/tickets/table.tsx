@@ -24,6 +24,14 @@ export function TicketTable({
 }) {
   const fields: FilterField[] = [
     {
+      name: "open",
+      label: "Cycle",
+      options: [
+        { value: "true", label: "Tickets ouverts" },
+        { value: "false", label: "Résolus ou fermés" },
+      ],
+    },
+    {
       name: "status",
       label: "Statut",
       options: ticketStatuses.map((value) => ({

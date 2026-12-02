@@ -11,7 +11,13 @@ export function visibleNavigation(user: PermissionUser) {
       .filter(
         (item) =>
           item.enabled &&
-          can(user, item.permission.action, item.permission.resource),
+          can(
+            user,
+            item.permission.action,
+            item.id === "tickets"
+              ? { type: "tickets", ownerEmployeeId: user.employeeId }
+              : item.permission.resource,
+          ),
       )
       .map(({ id, label, href, icon }) => ({ id, label, href, icon }));
   return {

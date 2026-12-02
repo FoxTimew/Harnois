@@ -46,6 +46,12 @@ export async function globalSearch(
     clauses.push(
       Prisma.sql`(SELECT 'invoices' AS type,i.id,i.number AS label,s.name AS detail,'/invoices/' || i.id AS href,false AS exact FROM "Invoice" i JOIN "Supplier" s ON s.id=i."supplierId" WHERE i."searchText" LIKE ${pattern} OR s."searchText" LIKE ${pattern} ORDER BY i."issueDate" DESC,i.id LIMIT 5)`,
     );
+  if (own || can(user, "read", "tickets")) {
+    const number = /^#?\d{1,9}$/.test(q) ? Number(q.replace("#", "")) : null;
+    clauses.push(
+      Prisma.sql`(SELECT 'tickets' AS type,t.id,'#' || t.number || ' · ' || t.title AS label,NULL::text AS detail,'/tickets/' || t.id AS href,COALESCE(t.number=${number},false) AS exact FROM "Ticket" t WHERE (t."searchText" LIKE ${pattern} OR t.number=${number}) ${own ? Prisma.sql`AND t."requesterId"=${employeeId}` : Prisma.empty} ORDER BY exact DESC,t."createdAt" DESC,t.id LIMIT 5)`,
+    );
+  }
   if (!clauses.length) return { results: [], exactHref: null };
   try {
     const results = await db.$transaction(
@@ -55,7 +61,7 @@ export async function globalSearch(
       },
       { timeout: 4000 },
     );
-    const exact = results.filter((r) => r.type === "equipment" && r.exact);
+    const exact = results.filter((r) => r.exact);
     return { results, exactHref: exact.length === 1 ? exact[0].href : null };
   } catch (error) {
     // Neither SQL text nor bind parameters may enter logs or the HTTP response.

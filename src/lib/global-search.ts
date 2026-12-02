@@ -15,6 +15,7 @@ export const searchTypeLabels = {
   software: "Logiciels",
   accounts: "Comptes",
   invoices: "Factures",
+  tickets: "Tickets",
 } as const;
 export type SearchHit = {
   type: keyof typeof searchTypeLabels;

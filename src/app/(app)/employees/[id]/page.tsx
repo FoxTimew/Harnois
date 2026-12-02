@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedTickets } from "@/components/tickets/related";
 import { employeeLicenses } from "@/server/services/licenses";
 import { employeeAccounts } from "@/server/services/account-accesses";
 import { LicenseCards, AccountCards } from "@/components/software/entitlements";
@@ -205,6 +206,8 @@ export default async function EmployeePage({
           manage={edit}
           personal={user.role === "EMPLOYEE"}
         />
+      ) : tab === "tickets" ? (
+        <RelatedTickets actor={actor} filters={{ requesterId: id }} />
       ) : tab === "history" ? (
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="mb-5 text-lg font-semibold">Historique de la fiche</h2>
