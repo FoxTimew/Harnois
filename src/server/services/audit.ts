@@ -14,6 +14,7 @@ import {
 import { ServiceError } from "./errors";
 
 const securityActions = [
+  "INVOICES_EXPORTED",
   "SUBSCRIPTIONS_EXPORTED",
   "LICENSES_EXPORTED",
   "SOFTWARE_ACCOUNTS_EXPORTED",
@@ -59,6 +60,12 @@ const securityActions = [
 ] as const;
 // Future domain services must register their actions explicitly. Unknown events are ADMIN-only.
 const businessActions = [
+  "INVOICE_CREATED",
+  "INVOICE_UPDATED",
+  "INVOICE_STATUS_CHANGED",
+  "INVOICE_LINKS_UPDATED",
+  "ATTACHMENT_CREATED",
+  "ATTACHMENT_DELETED",
   "SOFTWARE_CREATED",
   "SOFTWARE_UPDATED",
   "SOFTWARE_DELETED",
@@ -174,6 +181,48 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  ATTACHMENT_CREATED: z
+    .object({
+      parentId: recordId,
+      kind: z.enum(["invoice", "equipment", "software"]),
+      sizeBytes: z.number().int(),
+      replaced: z.boolean(),
+    })
+    .strict(),
+  ATTACHMENT_DELETED: z
+    .object({
+      parentId: recordId,
+      kind: z.enum(["invoice", "equipment", "software"]),
+    })
+    .strict(),
+  INVOICE_CREATED: z
+    .object({ status: z.enum(["PENDING", "PAID", "CANCELLED"]) })
+    .strict(),
+  INVOICE_UPDATED: z.object({ fields: z.array(z.string()) }).strict(),
+  INVOICE_STATUS_CHANGED: z
+    .object({
+      before: z.enum(["PENDING", "PAID", "CANCELLED"]),
+      after: z.enum(["PENDING", "PAID", "CANCELLED"]),
+    })
+    .strict(),
+  INVOICE_LINKS_UPDATED: z
+    .object({ equipment: z.number().int(), subscriptions: z.number().int() })
+    .strict(),
+  INVOICES_EXPORTED: z
+    .object({
+      count: z.number().int().max(10000),
+      filters: z
+        .object({
+          from: z.string(),
+          to: z.string(),
+          supplierId: recordId.optional(),
+          status: z.string().optional(),
+          overdue: z.boolean(),
+          searchUsed: z.boolean(),
+        })
+        .strict(),
+    })
+    .strict(),
   ...Object.fromEntries(
     [
       "SOFTWARE_CREATED",
@@ -455,7 +504,9 @@ export function writeAudit(
       | "Subscription"
       | "License"
       | "SoftwareAccount"
-      | "AccountAccess";
+      | "AccountAccess"
+      | "Invoice"
+      | "Attachment";
     // Software domain entities never carry raw model snapshots in audit changes.
 
     entityId?: string;

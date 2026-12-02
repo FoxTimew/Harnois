@@ -1,3 +1,5 @@
+import { fileMessages } from "./attachment-validation";
+import { invoiceMessages } from "./invoice-validation";
 import { ServiceError } from "@/server/services/errors";
 export type ActionResult = {
   error?: string;
@@ -21,6 +23,7 @@ export function actionMessage(code: string, details?: Record<string, number>) {
       tickets: "ticket(s)",
       software: "logiciel(s)",
       invoices: "facture(s)",
+      attachments: "fichier(s)",
       departments: "pôle(s)",
       employees: "employé(s)",
       subscriptions: "abonnement(s)",
@@ -36,6 +39,8 @@ export function actionMessage(code: string, details?: Record<string, number>) {
     );
   }
   const messages: Record<string, string> = {
+    ...fileMessages,
+    ...invoiceMessages,
     CAPACITY_EXCEEDED:
       "Il ne reste pas assez de sièges. Aucun membre du lot n’a été attribué.",
     SEATS_IN_USE:
