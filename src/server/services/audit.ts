@@ -14,6 +14,17 @@ import {
 import { ServiceError } from "./errors";
 
 const securityActions = [
+  "SUBSCRIPTIONS_EXPORTED",
+  "LICENSES_EXPORTED",
+  "SOFTWARE_ACCOUNTS_EXPORTED",
+  "LICENSE_KEY_REVEALED",
+  "LICENSE_KEY_UPDATED",
+  "LICENSE_GRANTED",
+  "LICENSE_REVOKED",
+  "ACCOUNT_ACCESS_GRANTED",
+  "ACCOUNT_ACCESS_REVOKED",
+  "ACCOUNT_REVIEWED",
+  "EMPLOYEE_ENTITLEMENTS_REVOKED",
   "LOGIN_SUCCEEDED",
   "LOGIN_FAILED",
   "INVITATION_CREATED",
@@ -48,6 +59,19 @@ const securityActions = [
 ] as const;
 // Future domain services must register their actions explicitly. Unknown events are ADMIN-only.
 const businessActions = [
+  "SOFTWARE_CREATED",
+  "SOFTWARE_UPDATED",
+  "SOFTWARE_DELETED",
+  "SOFTWARE_PLAN_CREATED",
+  "SOFTWARE_PLAN_UPDATED",
+  "SOFTWARE_PLAN_DELETED",
+  "SUBSCRIPTION_CREATED",
+  "SUBSCRIPTION_UPDATED",
+  "SUBSCRIPTION_ACTIVATED",
+  "SUBSCRIPTION_CANCELLED",
+  "SUBSCRIPTION_RENEWED",
+  "SOFTWARE_ACCOUNT_CREATED",
+  "SOFTWARE_ACCOUNT_UPDATED",
   "REFERENCE_CREATED",
   "REFERENCE_UPDATED",
   "REFERENCE_DELETED",
@@ -150,6 +174,70 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  ...Object.fromEntries(
+    [
+      "SOFTWARE_CREATED",
+      "SOFTWARE_UPDATED",
+      "SOFTWARE_DELETED",
+      "SOFTWARE_PLAN_CREATED",
+      "SOFTWARE_PLAN_UPDATED",
+      "SOFTWARE_PLAN_DELETED",
+      "SUBSCRIPTION_CREATED",
+      "SUBSCRIPTION_UPDATED",
+      "SUBSCRIPTION_ACTIVATED",
+      "SUBSCRIPTION_CANCELLED",
+      "SUBSCRIPTION_RENEWED",
+      "SOFTWARE_ACCOUNT_CREATED",
+      "SOFTWARE_ACCOUNT_UPDATED",
+      "LICENSE_KEY_UPDATED",
+      "LICENSE_KEY_REVEALED",
+      "ACCOUNT_REVIEWED",
+    ].map((action) => [
+      action,
+      z
+        .object({ fields: z.array(z.string().max(40)).max(30).optional() })
+        .strict(),
+    ]),
+  ),
+  ...Object.fromEntries(
+    [
+      "LICENSE_GRANTED",
+      "LICENSE_REVOKED",
+      "ACCOUNT_ACCESS_GRANTED",
+      "ACCOUNT_ACCESS_REVOKED",
+    ].map((action) => [
+      action,
+      z.object({ employeeId: recordId, parentId: recordId }).strict(),
+    ]),
+  ),
+  EMPLOYEE_ENTITLEMENTS_REVOKED: z
+    .object({ licenses: z.number().int(), accesses: z.number().int() })
+    .strict(),
+  ...Object.fromEntries(
+    [
+      "SUBSCRIPTIONS_EXPORTED",
+      "LICENSES_EXPORTED",
+      "SOFTWARE_ACCOUNTS_EXPORTED",
+    ].map((action) => [
+      action,
+      z
+        .object({
+          count: z.number().int().max(10000),
+          filters: z
+            .object({
+              softwareId: recordId.optional(),
+              subscriptionId: recordId.optional(),
+              organizationId: recordId.optional(),
+              employeeId: recordId.optional(),
+              status: z.string().optional(),
+              review: z.string().optional(),
+              searchUsed: z.boolean(),
+            })
+            .strict(),
+        })
+        .strict(),
+    ]),
+  ),
   ...Object.fromEntries(
     [
       "EQUIPMENT_CREATED",
@@ -361,7 +449,14 @@ export function writeAudit(
       | "Department"
       | "Location"
       | "Category"
-      | "Supplier";
+      | "Supplier"
+      | "Software"
+      | "SoftwarePlan"
+      | "Subscription"
+      | "License"
+      | "SoftwareAccount"
+      | "AccountAccess";
+    // Software domain entities never carry raw model snapshots in audit changes.
 
     entityId?: string;
     providerId?: string;

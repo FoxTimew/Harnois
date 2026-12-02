@@ -37,6 +37,15 @@ const nextConfig: NextConfig = {
       "/equipment/:path*",
       "/my-equipment",
       "/scan",
+      "/software/:path*",
+      "/subscriptions/:path*",
+      "/licenses/:path*",
+      "/accounts/:path*",
+      "/my-software",
+      "/my-accounts",
+      "/api/licenses/:path*",
+      "/api/subscriptions/:path*",
+      "/api/accounts/:path*",
     ].map((source) => ({
       source,
       headers: [

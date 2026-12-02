@@ -6,6 +6,7 @@ import type { z } from "zod";
 import { labelOptionsSchema, equipmentUrl } from "@/lib/equipment-qr";
 import { displayCivilDate } from "@/lib/date-only";
 import { conditionLabels } from "@/lib/equipment-validation";
+import { pdfTypography } from "@/lib/pdf-typography";
 
 const regular = path.join(
   process.cwd(),
@@ -76,11 +77,11 @@ export async function renderCertificate(data: CertificateData) {
     .fillColor("#142b38")
     .font("bold")
     .fontSize(12)
-    .text(data.organization);
+    .text(pdfTypography(data.organization));
   doc
     .font("regular")
     .fontSize(11)
-    .text("Collaborateur : " + data.employee);
+    .text(pdfTypography("Collaborateur : " + data.employee));
   doc.text(
     "Généré le " +
       new Intl.DateTimeFormat("fr-FR", {
@@ -95,12 +96,16 @@ export async function renderCertificate(data: CertificateData) {
       .moveDown(1.3)
       .font("bold")
       .fontSize(12)
-      .text(index + 1 + ". " + row.assetTag + " · " + row.name);
+      .text(pdfTypography(index + 1 + ". " + row.assetTag + " · " + row.name));
     doc
       .font("regular")
       .fontSize(10)
       .fillColor("#334155")
-      .text("Numéro de série : " + (row.serialNumber ?? "Non renseigné"));
+      .text(
+        pdfTypography(
+          "Numéro de série : " + (row.serialNumber ?? "Non renseigné"),
+        ),
+      );
     doc.text(
       "Remise : " +
         displayCivilDate(row.assignedAt.slice(0, 10)) +
@@ -123,7 +128,9 @@ export async function renderCertificate(data: CertificateData) {
             : "Non renseigné"),
       );
     if (row.notes)
-      doc.moveDown(0.3).text("Observations : " + row.notes, { lineGap: 2 });
+      doc
+        .moveDown(0.3)
+        .text(pdfTypography("Observations : " + row.notes), { lineGap: 2 });
     doc.fillColor("#142b38");
   }
   if (doc.y > 620) doc.addPage();
@@ -187,7 +194,7 @@ export async function renderLabels(
       .fontSize(7)
       .text("HARNOIS", x + mm(33), y + mm(5), { width: mm(28), height: mm(5) });
     // The bounded label cannot wrap into a neighbouring label.
-    doc.fontSize(8).text(row.assetTag, x + mm(33), y + mm(12), {
+    doc.fontSize(8).text(pdfTypography(row.assetTag), x + mm(33), y + mm(12), {
       width: mm(28),
       height: mm(10),
       ellipsis: true,
@@ -195,7 +202,7 @@ export async function renderLabels(
     doc
       .font("regular")
       .fontSize(7)
-      .text(row.name, x + mm(33), y + mm(23), {
+      .text(pdfTypography(row.name), x + mm(33), y + mm(23), {
         width: mm(28),
         height: mm(12),
         ellipsis: true,

@@ -30,6 +30,19 @@ l'identifiant employé vient de la relation en base, jamais de la requête.
 
 ## Capacités particulières
 
+- Phase 06 : `subscriptions:export`, `licenses:export`, `accounts:export` et
+  `accounts:review` sont réservées à ADMIN / IT_MANAGER (16 combinaisons testées).
+- `licenses:reveal-key` exige en plus une preuve récente, pour la lecture comme
+  pour l’ajout/remplacement d’une clé. Chaque consultation est auditée.
+- TECHNICIAN ne reçoit aucun prix catalogue, montant d’abonnement ou clé ;
+  il ne peut ni attribuer/retirer une licence ou un accès, ni exporter, ni marquer
+  un compte comme revu. Les contrôles sont répétés dans les services.
+- EMPLOYEE accède à « Mes logiciels », « Mes comptes » et aux onglets de sa fiche,
+  selon son employé lié en base. Les réponses excluent les autres détenteurs,
+  les clés, montants, notes internes et emplacements de gestionnaires.
+- Le retrait global au départ utilise les mêmes droits ADMIN / IT_MANAGER, sans
+  modifier les règles ADMIN et preuve récente applicables au compte Harnois.
+
 - `equipment:import` et `equipment:export` : ADMIN / IT_MANAGER.
 - `equipment:documents`, `equipment:labels`, `equipment:scan` : ADMIN / IT_MANAGER / TECHNICIAN.
 - Le prix d'achat est exclu des sélections de lecture et des réponses TECHNICIAN
@@ -139,10 +152,15 @@ Les contrôles serveur restent obligatoires même si un lien est masqué.
 
 Exemple :
 `/admin/users?q=alice&role=TECHNICIAN&active=true&page=2&pageSize=25&sort=lastLoginAt&order=desc&columns=name,email,role,lastLoginAt`.
-Recherche, filtres, tri et pagination sont exécutés en base. Zod borne les
+Recherche, filtres, tri et pagination des tableaux historiques sont exécutés en base. Zod borne les
 valeurs et autorise seulement les colonnes prévues. L'identifiant départage
 les valeurs de tri égales. Le choix des colonnes ne peut pas ajouter de données
 absentes du DTO. Le mobile utilise les mêmes lignes sous forme de cartes.
+
+Exception documentée en phase 06 : les projections de statut, échéance et revue
+sont filtrées/triées côté serveur avant pagination, après sélection SQL des
+candidats. Cela conserve une seule politique pure de statut, sans écriture lors
+des lectures. Voir [SOFTWARE.md](SOFTWARE.md) pour les limites de volume.
 
 L'accès refusé d'une page redirige vers `/forbidden`, en français
 (réponse finale HTTP 200). Les API refusées répondent réellement HTTP 403.

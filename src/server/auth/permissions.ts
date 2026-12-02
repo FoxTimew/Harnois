@@ -60,6 +60,15 @@ export function can(
   const owns = Boolean(
     user.employeeId && target.ownerEmployeeId === user.employeeId,
   );
+  if (
+    [
+      "subscriptions:export",
+      "licenses:export",
+      "accounts:export",
+      "accounts:review",
+    ].includes(action)
+  )
+    return type === action.split(":")[0] && (admin || manager);
   if (["equipment:import", "equipment:export"].includes(action))
     return type === "equipment" && (admin || manager);
   if (

@@ -242,11 +242,14 @@ test("ADMIN: employee search, detail, departure, references and account warning"
   ).toContainText("Céline");
   await screenshot(page, "departed-accounts", info.project.name);
   await page.goto("/references/departments");
+  if (info.project.name === "mobile")
+    await page.getByRole("button", { name: "Plus", exact: true }).click();
   await expect(
     page
       .getByRole("link", { name: "Référentiels", exact: true })
       .filter({ visible: true }),
   ).toHaveAttribute("aria-current", "page");
+  if (info.project.name === "mobile") await page.keyboard.press("Escape");
   await expect(
     page.getByRole("heading", { name: "Référentiels", exact: true }),
   ).toBeVisible();

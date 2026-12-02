@@ -197,6 +197,24 @@ export function authFixture(
       await original.category.deleteMany({
         where: { id: { in: ids("Category") } },
       });
+      await original.accountAccess.deleteMany({
+        where: { id: { in: ids("AccountAccess") } },
+      });
+      await original.license.deleteMany({
+        where: { id: { in: ids("License") } },
+      });
+      await original.softwareAccount.deleteMany({
+        where: { id: { in: ids("SoftwareAccount") } },
+      });
+      await original.subscription.deleteMany({
+        where: { id: { in: ids("Subscription") } },
+      });
+      await original.softwarePlan.deleteMany({
+        where: { id: { in: ids("SoftwarePlan") } },
+      });
+      await original.software.deleteMany({
+        where: { id: { in: ids("Software") } },
+      });
       await original.supplier.deleteMany({
         where: { id: { in: ids("Supplier") } },
       });

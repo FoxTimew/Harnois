@@ -279,7 +279,9 @@ it.each(roles)(
   (role) => {
     const nav = visibleNavigation(user(role));
     expect(nav.main.map((item) => item.id)).toEqual(
-      role === "EMPLOYEE" ? [] : ["employees", "equipment", "references"],
+      role === "EMPLOYEE"
+        ? []
+        : ["employees", "equipment", "software", "accounts", "references"],
     );
     expect(nav.adminLabel).toBe(
       role === "ADMIN" ? "Administration" : "Gestion",

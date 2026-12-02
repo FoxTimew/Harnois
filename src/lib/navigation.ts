@@ -39,7 +39,7 @@ export const navigation: NavigationItem[] = [
     label: "Logiciels",
     href: "/software",
     icon: "software",
-    enabled: false,
+    enabled: true,
     permission: { action: "read", resource: "software" },
   },
   {
@@ -47,7 +47,7 @@ export const navigation: NavigationItem[] = [
     label: "Comptes",
     href: "/accounts",
     icon: "key",
-    enabled: false,
+    enabled: true,
     permission: { action: "read", resource: "accounts" },
   },
   {

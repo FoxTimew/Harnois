@@ -134,7 +134,19 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
           : "Navigation principale",
       exact: true,
     });
-    if (role === "ADMIN" || role === "IT_MANAGER")
+    if (
+      info.project.name === "mobile" &&
+      (role === "ADMIN" || role === "IT_MANAGER")
+    ) {
+      await page.getByRole("button", { name: "Plus", exact: true }).click();
+      await expect(
+        page.getByRole("dialog").getByRole("link", {
+          name: role === "ADMIN" ? "Administration" : "Gestion",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+    } else if (role === "ADMIN" || role === "IT_MANAGER")
       await expect(
         nav.getByRole("link", {
           name: role === "ADMIN" ? "Administration" : "Gestion",
@@ -147,13 +159,7 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
     await expect(
       nav.getByRole("link", { name: "Équipements", exact: true }),
     ).toHaveCount(role === "EMPLOYEE" ? 0 : 1);
-    for (const name of [
-      "Logiciels",
-      "Comptes",
-      "Factures",
-      "Tickets",
-      "Checklists",
-    ])
+    for (const name of ["Factures", "Tickets", "Checklists"])
       await expect(nav.getByRole("link", { name, exact: true })).toHaveCount(0);
     await page.goto("/admin/users");
     if (role === "ADMIN")
