@@ -58,7 +58,8 @@ Une date exactement aujourd’hui reste l’échéance courante.
 ONE_TIME n’a ni renouvellement automatique ni date de renouvellement.
 Une échéance au-delà de la date de fin n’est pas proposée. Une échéance passée
 sans renouvellement automatique reste enregistrée, mais ne produit pas d’alerte.
-L’indicateur « Sous 30 jours » couvre aujourd’hui à J+29, exclut J+30.
+Depuis la phase 08, « Sous 30 jours » couvre aujourd’hui à J+30, bornes incluses.
+Les fenêtres de 30 et 60 jours partagent la règle décrite dans [DASHBOARD.md](DASHBOARD.md).
 Les tris et exports utilisent l’échéance calculée, jamais une réécriture en base.
 
 Les filtres de base sont appliqués en SQL. Les projections de statut/échéance,
@@ -145,6 +146,10 @@ facultatif indique seulement un chemin dans un gestionnaire externe.
 La revue liste chaque compte non archivé une fois avec tous ses motifs. Ordre :
 accès actif d’un employé parti, compte partagé sans MFA, revue absente ou datant
 de plus de 90 jours. Les égalités sont départagées par dernière revue puis ID.
+Depuis la phase 08, ce calcul utilise les dates civiles de Paris en SQL ; une
+revue exactement à J−90 n’est pas ancienne. Le tableau de bord, les listes et les
+exports partagent la même politique. Le filtre d’organisation suit les accès
+actifs ; le motif « employé parti » est lui aussi limité à cette organisation.
 Marquer comme revu actualise la date et crée un audit ; les deux premiers motifs
 restent affichés jusqu’à résolution réelle.
 

@@ -2,6 +2,20 @@
 
 ## Fait
 
+- Phase 08 implémentée depuis `main` (`f7167c4`) sur `feat/08-dashboard`, après
+  merge de la PR #9 explicitement autorisé par le propriétaire.
+- Accueils par rôle, tableau de bord sans finances pour TECHNICIAN, assignations
+  paginées et export audité, recherche POST filtrée en SQL, lecture opérationnelle
+  des abonnements. Graphiques SVG et tableaux accessibles, sans dépendance ajoutée.
+- Fenêtre civile inclusive commune aux garanties et renouvellements ; revue des
+  comptes désormais filtrée/comptée/paginée en SQL. Champs de recherche remplis
+  par les services, migration `20261202122633_dashboard_global_search` sans dérive.
+  Les quatre index partiels et la CHECK Attachment restent intacts.
+- Lint, typecheck, 808 tests Vitest et build réussis avec les quatre variables CI.
+  70 parcours Playwright réussis dans l’image de production : 878 tests au total.
+  Mesures sur volume synthétique séparé du seed ; détails, preuves navigateur
+  et résultat de livraison dans [PHASE08-VALIDATION.md](PHASE08-VALIDATION.md).
+
 - Phase 07 implémentée depuis `main` (`567b42d`) sur `feat/07-invoices`, après
   merge de la PR #8 explicitement autorisé par le propriétaire.
 - Factures, TVA Decimal, états, totaux PostgreSQL, liens équipement/abonnement,
@@ -265,6 +279,22 @@
 
 ## Décisions
 
+- Phase 08 : pool explicite de 10 connexions, deux requêtes d’agrégats simultanées
+  au maximum par tableau de bord. Maintien des relectures d’authentification.
+  Le GET HTML complet mesure 27 commandes SQL ADMIN, 25 TECHNICIAN ; pic observé 2.
+- « Sous N jours » : aujourd’hui et J+N inclus, calendrier de Paris. Les fenêtres
+  de 30/60 jours partagent la fonction pure et son équivalent SQL.
+- Matériel et factures globaux ; abonnements par organisation budgétaire ;
+  assignations et comptes via les employés. Comptes partagés non additionnables.
+- Abonnements : projection minimale sans troncature, avertissement numérique
+  au-delà de 2 000 après filtre d’organisation ; politiques pures de phase 06 conservées.
+- Recherche : texte dans le corps POST, sans audit ni log ; 120/min/utilisateur,
+  corps 2 Kio et délai SQL 2 s. Les erreurs ne renvoient ni requête ni paramètres.
+- Contrôle local de migration : l’ancienne copie de la migration 07 appliquée à
+  `harnois_test` contenait un CRLF supplémentaire. Identité SQL et hash après
+  normalisation vérifiés ; seul son checksum dans cette base de test a été aligné
+  sur le fichier Git. Aucun SQL mergé, serveur distant ni donnée métier modifié.
+
 - Phase 07 : 10 Mo = 10 000 000 octets, logo 512 000 octets, 40 MP maximum.
   JPEG/WEBP qualité 90, PNG sans perte, aucune réduction de dimensions.
   Deux traitements simultanés et deux en attente ; tmpfs 96 Mio dans les deux Compose.
@@ -402,6 +432,22 @@
 
 ## Points ouverts
 
+- Phase 08 : mesures locales Docker/PostgreSQL 17, pas un engagement de latence
+  sur VMGIT ou sur le staging. Confirmer après déploiement avec les données et
+  ressources réelles. Aucun changement de serveur ou de workflow effectué.
+- Navigateur Chromium local à 375/1280 px ; pas de nouvelle vérification physique
+  Android/iPhone, Safari/Firefox, lecteur d’écran ni navigation HTTPS du staging.
+- Audit npm de phase 08 : nouvelle alerte Windows `cross-spawn@7.0.6`
+  ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)),
+  via ESLint et l’outillage Prisma. Correctifs 7.1.x publiés les 28/29 novembre :
+  encore trop récents et après la date limite `.npmrc`. Aucune résolution forcée.
+  Réévaluer une mise à jour compatible après le 13 décembre et validation de la
+  date limite. Les commandes vérifiées ont des arguments contrôlés ; l’avis vise
+  l’exécution de scripts Windows avec arguments non fiables, pas le runner Linux.
+  L’image app ne contient pas le paquet npm autonome, mais Next embarque aussi
+  `next/dist/compiled/cross-spawn` sans version déclarée : ne pas confondre les deux
+  ni conclure à l’absence de ce composant. L’image de production est Linux.
+
 - Phase 07 : conversion HEIC et envoi depuis Safari iOS sur iPhone réel, Android,
   HTTPS/Nginx du staging, lecteur d'écran et restauration du volume S3 non testés.
   Aucun accès au serveur ni modification de ses services/workflows.
@@ -481,6 +527,11 @@
   à jour compatible de l'outillage et de la date limite de résolution npm.
 
 ## Plus tard
+
+- Réévaluer projection/pagination des abonnements au-delà du seuil de 2 000,
+  à partir de mesures réelles ; aucun index supplémentaire sans analyse préalable.
+- Réduire les lectures répétées d’authentification uniquement si cela préserve
+  la réévaluation des droits et de la MFA à chaque requête ; pas de cache transversal.
 
 - Phase 11 : reprise bornée de StorageCleanup sous verrou, avec contrôle du bail
   expiré et des références ; métriques/alertes sur les échecs de nettoyage.

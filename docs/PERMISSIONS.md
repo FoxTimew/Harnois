@@ -1,6 +1,6 @@
 # Permissions de Harnois
 
-Matrice de phase 03, complétée pour les employés en phase 04 et le matériel en phase 05. Source exécutable : `src/server/auth/permissions.ts`.
+Matrice de phase 03, complétée jusqu’à la phase 08. Source exécutable : `src/server/auth/permissions.ts`.
 `can(user, action, resource)` est réservé au serveur ; un utilisateur inactif,
 une action inconnue ou une ressource inconnue sont refusés.
 
@@ -17,7 +17,7 @@ l'identifiant employé vient de la relation en base, jamais de la requête.
 | equipment     | R C U A        | R C U A                          | R C U A        | R propre                     |
 | assignments   | R C U A        | R C U A                          | R C U A        | R propre                     |
 | software      | R C U A        | R C U A                          | R              | —                            |
-| subscriptions | R C U A        | R C U A                          | —              | —                            |
+| subscriptions | R C U A        | R C U A                          | R opérationnel | —                            |
 | licenses      | R C U A        | R C U A                          | R              | R propre                     |
 | accounts      | R C U A        | R C U A                          | R              | R propre                     |
 | invoices      | R C U A        | R C U A                          | —              | —                            |
@@ -29,6 +29,22 @@ l'identifiant employé vient de la relation en base, jamais de la requête.
 | audit         | R, export      | R, export métier                 | —              | —                            |
 
 ## Capacités particulières
+
+- Phase 08 : `dashboard:read`, `assignments:overview` et
+  `subscriptions:read-operational` autorisent ADMIN, IT_MANAGER et TECHNICIAN.
+  `assignments:export` autorise ADMIN/IT_MANAGER seulement. Ces quatre capacités
+  sont testées pour les quatre rôles, l’inactivité et la mauvaise ressource.
+- « R opérationnel » est une capacité distincte de `subscriptions/read`, qui reste
+  refusée à TECHNICIAN : logiciel/offre, organisation budgétaire, dates, état calculé,
+  capacité et occupation uniquement. Aucun prix, montant, note, référence de contrat,
+  export ou mutation n’est sélectionné/transmis dans ce parcours.
+- EMPLOYEE ne voit pas la vue globale Assignations. `/my-space` et la recherche
+  utilisent son employé lié en base ; aucun identifiant propriétaire fourni par
+  le navigateur. Les logiciels liés uniquement par un accès restent recherchables.
+- `POST /api/search` filtre chaque type en SQL avant LIMIT 5. TECHNICIAN ne lance
+  aucune recherche de facture. Les recherches ne produisent pas d’AuditLog.
+- `ASSIGNMENTS_EXPORTED` est un audit de sécurité : auteur/date, filtres structurés,
+  présence d’une recherche et nombre de lignes ; aucun contenu ni texte recherché.
 
 - Phase 06 : `subscriptions:export`, `licenses:export`, `accounts:export` et
   `accounts:review` sont réservées à ADMIN / IT_MANAGER (16 combinaisons testées).
@@ -157,10 +173,12 @@ valeurs et autorise seulement les colonnes prévues. L'identifiant départage
 les valeurs de tri égales. Le choix des colonnes ne peut pas ajouter de données
 absentes du DTO. Le mobile utilise les mêmes lignes sous forme de cartes.
 
-Exception documentée en phase 06 : les projections de statut, échéance et revue
+Exception documentée en phase 06 : les projections de statut et échéance
 sont filtrées/triées côté serveur avant pagination, après sélection SQL des
 candidats. Cela conserve une seule politique pure de statut, sans écriture lors
 des lectures. Voir [SOFTWARE.md](SOFTWARE.md) pour les limites de volume.
+Depuis la phase 08, les motifs de revue des comptes, leur filtrage, comptage et
+pagination sont calculés en SQL, avec la même politique que le tableau de bord.
 
 L'accès refusé d'une page redirige vers `/forbidden`, en français
 (réponse finale HTTP 200). Les API refusées répondent réellement HTTP 403.

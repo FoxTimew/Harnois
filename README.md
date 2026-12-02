@@ -206,11 +206,18 @@ La configuration Zod est évaluée au démarrage du serveur par `instrumentation
 Le build ne requiert aucune variable applicative ni base accessible. La génération
 Prisma utilise le `prisma.config.ts` validé, sans URL factice.
 
-Le stockage S3 de production sera choisi en phase 07. Les identifiants externes
+Depuis la phase 07, le stockage S3 de production utilise SeaweedFS privé. Les identifiants externes
 restent facultatifs tant que les fonctionnalités concernées ne sont pas présentes.
 Une configuration partielle Google, Microsoft ou S3 est refusée au démarrage.
 
 ## Dépendances et contribution
+
+La phase 08 ajoute le [tableau de bord et les assignations](docs/DASHBOARD.md),
+la [recherche globale](docs/SEARCH.md) et l’accueil personnel. Appliquer la migration
+`dashboard_global_search` avant de lancer cette version ; aucune dépendance,
+variable d’environnement ou extension PostgreSQL supplémentaire.
+Le [rapport de validation](docs/PHASE08-VALIDATION.md) rassemble mesures, tests
+et captures. Le script de charge est séparé du seed et limité à `harnois_test`.
 
 La phase 06 ajoute les [logiciels, abonnements, licences et comptes](docs/SOFTWARE.md),
 la revue des accès et la liste de contrôle au départ. Aucune nouvelle dépendance
