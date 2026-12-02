@@ -1,3 +1,5 @@
+import { listAttachments } from "@/server/services/attachments";
+import { AttachmentGallery } from "@/components/attachments/gallery";
 import Link from "next/link";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
@@ -32,6 +34,11 @@ export default async function Page({
     description: row.description,
     supplierId: row.supplierId,
   };
+  const logos = await listAttachments(
+    getDb(),
+    { userId: user.id, sessionId: session.id },
+    { kind: "software", parentId: id },
+  );
   return (
     <section>
       <PageHeading
@@ -39,7 +46,7 @@ export default async function Page({
         title={row.name}
         description={row.vendor ?? "Éditeur non renseigné"}
       >
-        <SoftwareInitials name={row.name} />
+        <SoftwareInitials name={row.name} logo={row.logo} />
         {row.financial && (
           <Link
             className={buttonVariants({ variant: "outline" })}
@@ -146,6 +153,14 @@ export default async function Page({
           Supprimer le logiciel inutilisé
         </MutationButton>
       )}
+      <div className="mt-6">
+        <AttachmentGallery
+          target={{ kind: "software", parentId: id }}
+          files={logos}
+          manage={row.financial}
+          title="Logo du logiciel"
+        />
+      </div>
     </section>
   );
 }

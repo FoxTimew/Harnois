@@ -1,3 +1,4 @@
+import { SoftwareInitials } from "./tables";
 import Link from "next/link";
 import type { listLicenses } from "@/server/services/licenses";
 import type { employeeAccounts } from "@/server/services/account-accesses";
@@ -26,7 +27,10 @@ export function LicenseCards({
       )}
       {rows.map((r) => (
         <article key={r.id} className="rounded-2xl border bg-card p-5">
-          <h3 className="font-semibold">{r.software.name}</h3>
+          <div className="flex items-center gap-3">
+            <SoftwareInitials name={r.software.name} logo={r.software.logo} />
+            <h3 className="font-semibold">{r.software.name}</h3>
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {r.planName}
             {r.employee
@@ -92,7 +96,13 @@ export function AccountCards({
       )}
       {rows.map((r) => (
         <article key={r.id} className="rounded-2xl border bg-card p-5">
-          <h3 className="font-semibold">{r.account.software.name}</h3>
+          <div className="flex items-center gap-3">
+            <SoftwareInitials
+              name={r.account.software.name}
+              logo={r.account.software.logo}
+            />
+            <h3 className="font-semibold">{r.account.software.name}</h3>
+          </div>
           <p className="mt-1 text-sm break-all">{r.account.identifier}</p>
           <p className="mt-3 text-sm text-muted-foreground">
             {r.role ?? "Rôle non renseigné"} ·{" "}

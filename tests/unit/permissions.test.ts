@@ -281,7 +281,14 @@ it.each(roles)(
     expect(nav.main.map((item) => item.id)).toEqual(
       role === "EMPLOYEE"
         ? []
-        : ["employees", "equipment", "software", "accounts", "references"],
+        : [
+            "employees",
+            "equipment",
+            "software",
+            "accounts",
+            ...(["ADMIN", "IT_MANAGER"].includes(role) ? ["invoices"] : []),
+            "references",
+          ],
     );
     expect(nav.adminLabel).toBe(
       role === "ADMIN" ? "Administration" : "Gestion",

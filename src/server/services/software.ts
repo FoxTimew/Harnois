@@ -18,6 +18,7 @@ const select = {
   website: true,
   description: true,
   supplierId: true,
+  logo: { select: { id: true, width: true, height: true } },
   updatedAt: true,
   supplier: { select: { id: true, name: true } },
   _count: { select: { plans: true, accounts: true } },
@@ -146,9 +147,12 @@ export async function mutateSoftware(
         const used = await tx.software.findUniqueOrThrow({
           where: { id: old.id },
           select: {
+            logo: { select: { id: true } },
             _count: { select: { plans: true, accounts: true, tickets: true } },
           },
         });
+        if (used.logo)
+          throw new ServiceError("REFERENCE_IN_USE", 409, { attachments: 1 });
         if (Object.values(used._count).some(Boolean))
           throw new ServiceError("REFERENCE_IN_USE", 409, used._count);
         await tx.software.delete({ where: { id: old.id } });

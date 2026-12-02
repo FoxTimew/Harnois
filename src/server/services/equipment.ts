@@ -529,7 +529,21 @@ export async function employeeEquipment(
       },
     },
   });
+  const photos = await db.attachment.findMany({
+    where: {
+      equipmentId: {
+        in: rows.filter((r) => !r.returnedAt).map((r) => r.equipment.id),
+      },
+    },
+    select: { id: true, equipmentId: true, width: true, height: true },
+    orderBy: { createdAt: "asc" },
+  });
   return rows.map((r) => ({
+    photos: r.returnedAt
+      ? []
+      : photos
+          .filter((p) => p.equipmentId === r.equipment.id)
+          .map(({ id, width, height }) => ({ id, width, height })),
     ...r,
     assignedAt: r.assignedAt.toISOString(),
     returnedAt: r.returnedAt?.toISOString() ?? null,

@@ -1,3 +1,5 @@
+import { invoiceLinks } from "@/server/services/invoices";
+import { InvoiceLinks } from "@/components/invoices/links";
 import Link from "next/link";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
@@ -32,6 +34,7 @@ export default async function Page({
       pageSize: 100,
     }),
     employees = await entitlementEmployeeOptions(getDb(), actor);
+  const invoices = await invoiceLinks(getDb(), actor, "subscription", id);
   const fields = subscriptionFieldsSchema.parse({
     planId: r.planId,
     organizationId: r.organizationId,
@@ -122,6 +125,9 @@ export default async function Page({
             Annuler immédiatement
           </MutationButton>
         )}
+      </div>
+      <div className="mb-6">
+        <InvoiceLinks result={invoices} kind="subscription" parentId={id} />
       </div>
       <h2 className="mb-4 text-xl font-semibold">Licences et historique</h2>
       <LicenseCards rows={licenses.rows} manage />

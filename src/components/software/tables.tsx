@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { DataTable, type DataColumn } from "@/components/data-table/data-table";
 import { TableFilters } from "@/components/data-table/filters";
 import { DownloadButton } from "@/components/equipment/download";
@@ -11,7 +12,24 @@ import type { listSoftware } from "@/server/services/software";
 import type { listSubscriptions } from "@/server/services/subscriptions";
 import type { listSoftwareAccounts } from "@/server/services/software-accounts";
 import { MutationButton } from "./mutation-button";
-export function SoftwareInitials({ name }: { name: string }) {
+export function SoftwareInitials({
+  name,
+  logo,
+}: {
+  name: string;
+  logo?: { id: string; width: number | null; height: number | null } | null;
+}) {
+  if (logo)
+    return (
+      <Image
+        unoptimized
+        src={`/api/attachments/${logo.id}`}
+        width={logo.width ?? 80}
+        height={logo.height ?? 80}
+        alt={`Logo ${name}`}
+        className="size-10 shrink-0 rounded-xl object-contain"
+      />
+    );
   return (
     <span
       aria-hidden
@@ -43,7 +61,7 @@ export function SoftwareTable({
           href={"/software/" + r.id}
           className="flex items-center gap-3 font-medium text-primary"
         >
-          <SoftwareInitials name={r.name} />
+          <SoftwareInitials name={r.name} logo={r.logo} />
           {r.name}
         </Link>
       ),

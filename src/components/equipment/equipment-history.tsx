@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type {
   equipmentDetail,
@@ -124,6 +125,21 @@ export function EmployeeEquipment({
                 >
                   {r.equipment.name}
                 </Link>
+                {r.photos.length > 0 && (
+                  <div className="mt-3 flex gap-2 overflow-x-auto">
+                    {r.photos.map((p) => (
+                      <Image
+                        unoptimized
+                        key={p.id}
+                        src={`/api/attachments/${p.id}`}
+                        width={p.width ?? 320}
+                        height={p.height ?? 240}
+                        alt={`Photo de ${r.equipment.name}`}
+                        className="h-28 w-36 shrink-0 rounded-lg bg-muted object-contain"
+                      />
+                    ))}
+                  </div>
+                )}
                 <p className="mt-3 text-sm">
                   {r.kind === "LOAN"
                     ? "Prêt · retour prévu " +
