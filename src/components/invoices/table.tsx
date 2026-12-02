@@ -84,6 +84,13 @@ export function InvoiceTable({
       <TableFilters
         query={result.query}
         fields={[
+          {
+            name: "excludeCancelled",
+            label: "Annulations",
+            options: [
+              { value: "true", label: "Exclure les factures annulées" },
+            ],
+          },
           { name: "from", label: "Émission depuis", type: "date" },
           { name: "to", label: "Émission jusqu’au", type: "date" },
           {

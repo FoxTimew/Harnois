@@ -28,7 +28,10 @@ test.beforeEach(async ({ page }) => {
   batch = "p07-" + randomUUID().slice(0, 8);
   supplierId = (
     await db.supplier.create({
-      data: { name: "Atlas Informatique · " + batch },
+      data: {
+        name: "Atlas Informatique · " + batch,
+        searchText: "atlas informatique · " + batch,
+      },
     })
   ).id;
   categoryId = (
@@ -74,6 +77,7 @@ test.beforeEach(async ({ page }) => {
     await db.software.create({
       data: {
         name: "Atelier Suite · " + batch,
+        searchText: "atelier suite · " + batch + " editeur demonstration",
         vendor: "Éditeur Démonstration",
         category: "Collaboration",
         description: "Un espace de travail partagé pour l’équipe.",
@@ -84,6 +88,7 @@ test.beforeEach(async ({ page }) => {
     await db.invoice.create({
       data: {
         number: "DEMO-2026-07 · " + batch,
+        searchText: "demo-2026-07 · " + batch,
         supplierId,
         issueDate: new Date("2026-01-15"),
         dueDate: new Date("2026-02-15"),

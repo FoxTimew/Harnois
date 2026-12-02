@@ -35,6 +35,9 @@ import { roleLabels } from "@/lib/auth-messages";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { GlobalSearch } from "@/components/search/global-search";
+import { homeForRole } from "@/lib/home";
+import { DashboardNavigationRefresh } from "@/components/dashboard/refresh";
 const icons = {
   dashboard: LayoutDashboard,
   people: Users,
@@ -98,6 +101,7 @@ export function AppShell({
     const link = (
       <Link
         href={item.href}
+        prefetch={false}
         aria-label={item.label}
         aria-current={active(item) ? "page" : undefined}
         className={cn(
@@ -140,6 +144,7 @@ export function AppShell({
   }
   return (
     <Tooltip.Provider delayDuration={200}>
+      <DashboardNavigationRefresh />
       <div
         className={cn(
           "min-h-screen md:grid",
@@ -155,12 +160,12 @@ export function AppShell({
           Aller au contenu
         </a>
         <aside
-          className="sticky top-0 hidden h-screen flex-col border-r bg-card p-5 md:flex"
+          className="sticky top-0 hidden h-screen flex-col overflow-y-auto border-r bg-card p-5 md:flex"
           aria-label="Barre latérale"
         >
           <Link
-            href="/profile"
-            aria-label="Harnois, mon profil"
+            href={homeForRole(user.role)}
+            aria-label="Harnois, accueil"
             className="mb-12 flex items-center gap-3 text-xl font-semibold tracking-tight"
           >
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
@@ -219,7 +224,7 @@ export function AppShell({
                     : (current?.label ?? "Mon espace")}
               </p>
             </div>
-            {/* Notification control reserved for phase 11. */}
+            <GlobalSearch />
             <DropdownMenu.Root>
               <DropdownMenu.Trigger asChild>
                 <Button

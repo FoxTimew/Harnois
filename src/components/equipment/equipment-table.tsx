@@ -119,6 +119,36 @@ export function EquipmentTable({
         ]}
         fields={[
           {
+            name: "organizationId",
+            label: "Organisation du détenteur",
+            options: options.organizations.map((r) => ({
+              value: r.id,
+              label: r.name,
+            })),
+          },
+          {
+            name: "lateLoan",
+            label: "Prêts",
+            options: [{ value: "true", label: "En retard" }],
+          },
+          {
+            name: "categoryExact",
+            label: "Portée de catégorie",
+            options: [{ value: "true", label: "Catégorie exacte" }],
+          },
+          ...(canExport
+            ? [
+                {
+                  name: "valuation",
+                  label: "Valorisation",
+                  options: [
+                    { value: "eligible", label: "Évaluable" },
+                    { value: "missing", label: "Non évaluable" },
+                  ],
+                },
+              ]
+            : []),
+          {
             name: "categoryId",
             label: "Catégorie et sous-catégories",
             options: options.categories.map((r) => ({
@@ -162,7 +192,7 @@ export function EquipmentTable({
             label: "Garantie",
             options: [
               { value: "expired", label: "Expirée" },
-              { value: "soon", label: "Moins de 60 jours" },
+              { value: "soon", label: "Sous 60 jours inclus · hors réformés" },
               { value: "none", label: "Non renseignée" },
             ],
           },

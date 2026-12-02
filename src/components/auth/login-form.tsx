@@ -52,7 +52,7 @@ export function LoginForm({
             const result = await authClient.signIn.email(values);
             if (result.error)
               return setMessage(authErrorMessage(result.error.code));
-            router.push("/profile/security");
+            router.push("/");
             router.refresh();
           } catch {
             setMessage(authErrorMessage());

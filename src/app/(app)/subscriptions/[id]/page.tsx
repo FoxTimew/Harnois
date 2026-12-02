@@ -18,6 +18,8 @@ import { subscriptionStatusLabels } from "@/lib/subscription-status";
 import { formatCost } from "@/lib/subscription-costs";
 import { displayCivilDate } from "@/lib/date-only";
 import { subscriptionFieldsSchema } from "@/lib/software-validation";
+import { operationalSubscriptionDetail } from "@/server/services/operational-subscriptions";
+import { OperationalSubscription } from "@/components/software/operational-subscriptions";
 export default async function Page({
   params,
 }: {
@@ -25,8 +27,30 @@ export default async function Page({
 }) {
   const { id } = await params,
     { user, session } = await requirePageUser("/subscriptions/" + id, {
-      permission: { action: "read", resource: "subscriptions" },
+      permission: {
+        action: "subscriptions:read-operational",
+        resource: "subscriptions",
+      },
     });
+  if (user.role === "TECHNICIAN") {
+    const row = await pageRecord(() =>
+      operationalSubscriptionDetail(
+        getDb(),
+        { userId: user.id, sessionId: session.id },
+        id,
+      ),
+    );
+    return (
+      <section>
+        <PageHeading
+          eyebrow="LOGICIELS / ABONNEMENT"
+          title={row.softwareName + " · " + row.planName}
+          description="Lecture opérationnelle de l’abonnement."
+        />
+        <OperationalSubscription row={row} />
+      </section>
+    );
+  }
   const actor = { userId: user.id, sessionId: session.id },
     r = await pageRecord(() => subscriptionDetail(getDb(), actor, id)),
     licenses = await listLicenses(getDb(), actor, {

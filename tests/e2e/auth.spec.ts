@@ -85,7 +85,8 @@ test("invitation, login, security and logout work without overflow", async ({
   await page.getByLabel("Adresse email").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page).toHaveURL(/\/profile\/security$/);
+  await expect(page).toHaveURL(/\/my-space$/);
+  await page.goto("/profile/security");
   await expect(
     page.getByRole("heading", { name: "Méthodes de connexion" }),
   ).toBeVisible();

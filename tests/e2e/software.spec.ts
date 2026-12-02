@@ -25,6 +25,7 @@ test.beforeEach(async () => {
   const software = await db.software.create({
     data: {
       name: "Atelier Suite " + batch,
+      searchText: "atelier suite editeur demonstration " + batch,
       vendor: "Éditeur Démonstration",
       category: "Collaboration",
       description:
@@ -81,6 +82,7 @@ test.beforeEach(async () => {
     data: {
       softwareId,
       identifier: "marketing@demonstration.invalid",
+      searchText: "marketing@demonstration.invalid",
       isShared: true,
       mfaEnabled: false,
       passwordManagerLocation: "Bitwarden › Démonstration › Collaboration",
@@ -231,7 +233,9 @@ test("ADMIN: catalog, subscription, bulk grant, review and departure checklist",
     page.locator("li:visible").filter({ hasText: /^Employé parti$/ }),
   ).toBeVisible();
   await expect(
-    page.getByText("Revue de plus de 90 jours ou absente", { exact: true }),
+    page
+      .locator("li:visible")
+      .filter({ hasText: /^Revue de plus de 90 jours ou absente$/ }),
   ).toHaveCount(0);
   await page.goto("/employees/" + employeeId + "/edit");
   await expect(

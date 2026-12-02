@@ -163,7 +163,18 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
       ).toHaveCount(0);
     await expect(
       nav.getByRole("link", { name: "Équipements", exact: true }),
-    ).toHaveCount(role === "EMPLOYEE" ? 0 : 1);
+    ).toHaveCount(
+      role !== "EMPLOYEE" && info.project.name === "desktop" ? 1 : 0,
+    );
+    if (role !== "EMPLOYEE" && info.project.name === "mobile") {
+      await page.getByRole("button", { name: "Plus", exact: true }).click();
+      await expect(
+        page
+          .getByRole("dialog")
+          .getByRole("link", { name: "Équipements", exact: true }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
     await expect(
       nav.getByRole("link", { name: "Factures", exact: true }),
     ).toHaveCount(
