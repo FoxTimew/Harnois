@@ -74,8 +74,8 @@ en français ; code, variables, branches et commits en anglais.
 - Migrations avec `prisma migrate dev --name <nom>` ; ne jamais modifier une migration mergée.
 - Les quatre index partiels sont déclarés dans le schéma (`partialIndexes`).
   Ne pas maintenir de SQL manuel séparé ; vérifier l'absence de dérive au second migrate dev.
-- Exception phase 07 validée : CHECK Attachment_exactly_one_parent_check dans la migration,
-  num_nonnulls(invoiceId, ticketId, equipmentId, softwareId) = 1. Préserver cette
+- Exception phase 07, étendue en phase 09 : CHECK Attachment_exactly_one_parent_check dans la migration,
+  num_nonnulls(invoiceId, ticketId, equipmentId, softwareId, ticketCommentId) = 1. Préserver cette
   contrainte SQL non représentable dans Prisma et vérifier l'absence de dérive.
 - Tests locaux uniquement sur `harnois_test`, via `.env.test`, jamais sur la base de développement.
   Chaque test nettoie ses propres données, notamment par rollback transactionnel.
