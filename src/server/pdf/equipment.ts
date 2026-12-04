@@ -1,6 +1,5 @@
 import "server-only";
-import path from "node:path";
-import PDFDocument from "pdfkit";
+import { document } from "./document";
 import QRCode from "qrcode";
 import type { z } from "zod";
 import { labelOptionsSchema, equipmentUrl } from "@/lib/equipment-qr";
@@ -8,31 +7,7 @@ import { displayCivilDate } from "@/lib/date-only";
 import { conditionLabels } from "@/lib/equipment-validation";
 import { pdfTypography } from "@/lib/pdf-typography";
 
-const regular = path.join(
-  process.cwd(),
-  "node_modules/@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff",
-);
-const bold = path.join(
-  process.cwd(),
-  "node_modules/@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff",
-);
 const mm = (v: number) => (v * 72) / 25.4;
-function document(options: PDFKit.PDFDocumentOptions) {
-  const doc = new PDFDocument({
-    ...options,
-    font: regular,
-    info: { Title: "Harnois", Creator: "Harnois" },
-  });
-  doc.registerFont("regular", regular);
-  doc.registerFont("bold", bold);
-  const chunks: Buffer[] = [];
-  const done = new Promise<Buffer>((resolve, reject) => {
-    doc.on("data", (c: Buffer) => chunks.push(c));
-    doc.on("end", () => resolve(Buffer.concat(chunks)));
-    doc.on("error", reject);
-  });
-  return { doc, done };
-}
 export type CertificateData = {
   kind: "handover" | "return";
   generatedAt: string;

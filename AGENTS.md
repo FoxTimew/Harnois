@@ -70,6 +70,16 @@ en français ; code, variables, branches et commits en anglais.
 
 ## Base de données
 
+- Ordre unique des verrous pour toute transaction métier : verrous applicatifs
+  `active-administrators` → `staff` → `inventory` si nécessaire ; puis lignes
+  User (identifiants triés) → référentiels → Employee → Checklist → Subscription
+  → SoftwareAccount → Equipment → lignes dépendantes et événements.
+  Acquérir l'ensemble des identifiants d'un niveau avant de passer au suivant.
+  Une réacquisition ne doit porter que sur un verrou déjà détenu. Les imports et
+  actions groupées préverrouillent leurs ensembles complets. Les transactions
+  d'authentification seules ne remontent jamais vers un verrou métier après User.
+  Détails, branches sans cycle et services concernés : `docs/CHECKLISTS.md`.
+
 - Schéma validé en amont ; toute modification doit être justifiée dans la PR.
 - Migrations avec `prisma migrate dev --name <nom>` ; ne jamais modifier une migration mergée.
 - Les quatre index partiels sont déclarés dans le schéma (`partialIndexes`).
@@ -78,6 +88,9 @@ en français ; code, variables, branches et commits en anglais.
   num_nonnulls(invoiceId, ticketId, equipmentId, softwareId, ticketCommentId) = 1. Préserver cette
   contrainte SQL non représentable dans Prisma et vérifier l'absence de dérive.
 - Tests locaux uniquement sur `harnois_test`, via `.env.test`, jamais sur la base de développement.
+  Phase 10 : deux index partiels de Checklist complètent les quatre historiques ;
+  conserver aussi `ChecklistItem_at_most_one_source_check` (au plus une source
+  License/AccountAccess). Les prédicats raw reprennent la forme normalisée PostgreSQL.
   Chaque test nettoie ses propres données, notamment par rollback transactionnel.
 - En CI, utiliser directement la base jetable fournie par DATABASE_URL, sans Docker.
 

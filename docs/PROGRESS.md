@@ -2,6 +2,24 @@
 
 ## Fait
 
+### Phase 10 — checklists
+
+- Modèles versionnés, snapshots au lancement, responsables, échéances civiles et
+  replanification explicite. Liste filtrable, Mes tâches, onglet employé et tuiles.
+- Huit actions via les services métier, vérification de l’état réel sans forçage,
+  journal durable, tâches éditeur uniques, clôture automatique et réouverture motivée.
+- Propositions explicites Actif/Parti réutilisant les règles de transition employé.
+- Migration checklist_workflows : deux index partiels et CHECK de source ; six
+  index partiels au total, CHECK Attachment à cinq parents conservé.
+- Seed create-only et scanner manuel idempotent ; PDF audité dans le standalone.
+- Aucune nouvelle dépendance, variable, modification de workflow ou du serveur.
+- Lint, typecheck, 937 tests Vitest et build réussis avec les quatre variables CI ;
+  80 parcours navigateur distincts validés dans l’image de production (dont deux
+  en mode none), soit 1 017 tests. Dix captures à 375/1280 px et PDF fictif de deux pages.
+- Second migrate dev sans différence ; six index partiels et deux CHECKs validés.
+  Résultats, limites et services corrigés dans [PHASE10-VALIDATION.md](PHASE10-VALIDATION.md).
+  État et durée de la CI dans la PR et le rapport de livraison.
+
 - Phase 09 implémentée depuis `main` (`0ae984b`) sur `feat/09-tickets`, après
   merge de la PR #10 explicitement autorisé par le propriétaire.
 - Auto-hébergement : résolution centrale des IP, mode `none` par défaut avec
@@ -298,6 +316,15 @@
 
 ## Décisions
 
+- Phase 10 : ONBOARDING/OFFBOARDING uniques par employé/type actif ; OTHER unique
+  par employé/modèle actif. L’historique clôturé ne se rouvre jamais automatiquement.
+- Verrous : administrateurs → staff → inventory si nécessaire → User triés →
+  référentiels → Employee → Checklist → Subscription → SoftwareAccount → Equipment
+  → dépendances/journal. Ensembles complets et triés avant le niveau suivant.
+  Les services corrigés et les branches d’authentification sont décrits dans CHECKLISTS.md.
+- Invitations de checklist : réservation en transaction, transport après commit ;
+  une erreur laisse la tâche en attente. Aucun appel de libération aux éditeurs.
+
 - Phase 09 : aucune nouvelle dépendance. `TRUSTED_PROXY_IP_HEADER=none`,
   `ASSET_TAG_PREFIX=HRN` par défaut. La confiance IP exige un accès à l’app
   exclusivement via le proxy ; X-Forwarded-For n’accepte que le dernier élément
@@ -465,6 +492,11 @@
 
 ## Points ouverts
 
+- Phase 10 : validation des envois Brevo réels, manipulation tactile sur téléphone
+  et lecteur d’écran à effectuer en exploitation. Aucune intervention sur le serveur.
+- Le verrou staff global est conservé pour la cohérence ; pas de gain de parallélisme
+  revendiqué. Si le volume l’exige, revoir ce périmètre avec des mesures et tests dédiés.
+
 - Phase 09 : appliquer au staging `TRUSTED_PROXY_IP_HEADER=x-real-ip` avec le
   modèle Nginx, et ses nouvelles routes d’envoi ticket/ticketComment ; vérifier
   l’inaccessibilité directe de l’app. Aucun accès ou changement serveur effectué.
@@ -570,6 +602,9 @@
 
 ## Plus tard
 
+- Phase 11 : consommer les événements checklist.item_assigned / checklist.item_overdue
+  et planifier le scanner ; cette phase n’installe ni cron ni service de notification.
+
 - Phase 11 : notifications à partir des événements durables de tickets, persistance
   des clôtures automatiques via la politique pure ; aucune notification en phase 09.
 
@@ -589,7 +624,6 @@
   projections de statut/revue et réduire le verrou global employés conservé pour
   la cohérence des départs, sans perdre les garanties transactionnelles.
 
-- Phase 10 : remplir l’onglet checklists restant de la fiche employé.
 - Si le volume du parc l'exige, paginer les sélecteurs et réduire le périmètre d'invalidation de l'aperçu
   CSV, en conservant les garanties de concurrence et de confirmation atomique.
 - Si le volume d'employés le justifie, réduire le périmètre de l'empreinte

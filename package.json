@@ -21,7 +21,9 @@
     "db:seed:demo": "node --conditions=react-server --import tsx prisma/seed-employees-demo.ts",
     "db:test:migrate": "node scripts/test-database.mjs",
     "auth:invite-admin": "node --conditions=react-server --import tsx scripts/invite-admin.ts",
-    "auth:reset-mfa": "node --conditions=react-server --import tsx scripts/reset-mfa.ts"
+    "auth:reset-mfa": "node --conditions=react-server --import tsx scripts/reset-mfa.ts",
+    "db:seed:checklists": "node --conditions=react-server --import tsx prisma/seed-checklists.ts",
+    "checklists:scan-overdue": "node --conditions=react-server --import tsx scripts/scan-checklist-overdue.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.15",

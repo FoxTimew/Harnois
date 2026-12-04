@@ -164,6 +164,27 @@ export function DashboardView({
           icon={Clock3}
         />
       </div>
+      <section className="mb-8" aria-label="Indicateurs des checklists">
+        <h2 className="mb-4 text-lg font-semibold">Arrivées et départs</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Metric
+            label="Checklists en retard"
+            value={d.checklists.lateChecklists}
+            detail="Au moins une tâche obligatoire échue"
+            scope={scoped + " · employés"}
+            href={link("/checklists", { late: "true" }, true)}
+            icon={Clock3}
+          />
+          <Metric
+            label="Tâches en retard"
+            value={d.checklists.lateTasks}
+            detail="Obligatoires et facultatives, checklists actives"
+            scope={scoped + " · employés"}
+            href={link("/checklists", { taskLate: "true" }, true)}
+            icon={Clock3}
+          />
+        </div>
+      </section>
       <section className="mb-8" aria-label="Indicateurs des tickets">
         <h2 className="mb-4 text-lg font-semibold">Tickets ouverts</h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">

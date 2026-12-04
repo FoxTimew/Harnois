@@ -27,7 +27,7 @@ import { emailSchema } from "@/lib/validation";
 import { recordId } from "@/lib/admin-validation";
 import { parseCivilDate, todayInParis, dateOnly } from "@/lib/date-only";
 import { actionMessage } from "@/lib/action-result";
-import { lockInventory } from "@/server/locks";
+import { lockInventory, lockEmployeeChecklists } from "@/server/locks";
 import {
   serviceAccess,
   lockUsers,
@@ -501,6 +501,15 @@ export async function confirmEquipmentImport(
           changes: { fields: ["name"] },
         });
       }
+      await lockEmployeeChecklists(
+        tx,
+        plan.changes.flatMap((c) => (c.employeeId ? [c.employeeId] : [])),
+      );
+      const existingIds = plan.changes
+        .flatMap((c) => (c.old ? [c.old.id] : []))
+        .sort();
+      for (const id of existingIds)
+        await tx.$queryRaw`SELECT id FROM "Equipment" WHERE id=${id} FOR UPDATE`;
       for (const change of plan.changes) {
         if (change.unchanged) continue;
         const { fields, old, needsAssignment } = change;

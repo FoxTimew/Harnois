@@ -90,7 +90,7 @@ export const navigation: NavigationItem[] = [
     label: "Checklists",
     href: "/checklists",
     icon: "checklist",
-    enabled: false,
+    enabled: true,
     permission: { action: "read", resource: "checklists" },
   },
 ];

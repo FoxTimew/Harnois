@@ -2,6 +2,21 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  CHECKLIST_LAUNCHED: "Checklist lancée",
+  CHECKLIST_STARTED: "Checklist démarrée",
+  CHECKLIST_CANCELLED: "Checklist annulée",
+  CHECKLIST_COMPLETED: "Checklist terminée",
+  CHECKLIST_REOPENED: "Checklist rouverte",
+  CHECKLIST_RESCHEDULED: "Checklist replanifiée",
+  CHECKLIST_ITEM_ASSIGNED: "Responsable de tâche modifié",
+  CHECKLIST_ITEM_CHECKED: "Tâche validée",
+  CHECKLIST_ITEM_UNCHECKED: "Tâche décochée",
+  CHECKLIST_ITEM_GENERATED: "Rappel éditeur ajouté",
+  CHECKLIST_ACTION_EXECUTED: "Action de checklist exécutée",
+  CHECKLIST_ITEM_OVERDUE: "Tâche en retard",
+  CHECKLIST_TEMPLATE_SAVED: "Modèle de checklist enregistré",
+  CHECKLIST_EXPORTED: "Checklist exportée",
+
   TICKET_CREATED: "Ticket créé",
   TICKET_COMMENTED: "Commentaire de ticket ajouté",
   TICKET_STATUS_CHANGED: "Statut de ticket modifié",

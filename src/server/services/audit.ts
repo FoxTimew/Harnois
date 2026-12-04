@@ -12,9 +12,11 @@ import {
   type Actor,
 } from "@/server/auth/service-access";
 import { ServiceError } from "./errors";
+import { checklistEventMetadata } from "@/lib/checklist-events";
 import { ticketEventSchemas } from "@/lib/ticket-events";
 
 const securityActions = [
+  "CHECKLIST_EXPORTED",
   "ASSIGNMENTS_EXPORTED",
   "INVOICES_EXPORTED",
   "SUBSCRIPTIONS_EXPORTED",
@@ -62,6 +64,20 @@ const securityActions = [
 ] as const;
 // Future domain services must register their actions explicitly. Unknown events are ADMIN-only.
 const businessActions = [
+  "CHECKLIST_LAUNCHED",
+  "CHECKLIST_STARTED",
+  "CHECKLIST_CANCELLED",
+  "CHECKLIST_COMPLETED",
+  "CHECKLIST_REOPENED",
+  "CHECKLIST_RESCHEDULED",
+  "CHECKLIST_ITEM_ASSIGNED",
+  "CHECKLIST_ITEM_CHECKED",
+  "CHECKLIST_ITEM_UNCHECKED",
+  "CHECKLIST_ITEM_GENERATED",
+  "CHECKLIST_ACTION_EXECUTED",
+  "CHECKLIST_ITEM_OVERDUE",
+  "CHECKLIST_TEMPLATE_SAVED",
+
   "TICKET_CREATED",
   "TICKET_COMMENTED",
   "TICKET_STATUS_CHANGED",
@@ -188,6 +204,21 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  CHECKLIST_LAUNCHED: checklistEventMetadata,
+  CHECKLIST_STARTED: checklistEventMetadata,
+  CHECKLIST_CANCELLED: checklistEventMetadata,
+  CHECKLIST_COMPLETED: checklistEventMetadata,
+  CHECKLIST_REOPENED: checklistEventMetadata,
+  CHECKLIST_RESCHEDULED: checklistEventMetadata,
+  CHECKLIST_ITEM_ASSIGNED: checklistEventMetadata,
+  CHECKLIST_ITEM_CHECKED: checklistEventMetadata,
+  CHECKLIST_ITEM_UNCHECKED: checklistEventMetadata,
+  CHECKLIST_ITEM_GENERATED: checklistEventMetadata,
+  CHECKLIST_ACTION_EXECUTED: checklistEventMetadata,
+  CHECKLIST_ITEM_OVERDUE: checklistEventMetadata,
+  CHECKLIST_TEMPLATE_SAVED: checklistEventMetadata,
+  CHECKLIST_EXPORTED: checklistEventMetadata,
+
   TICKET_CREATED: ticketEventSchemas.CREATED,
   TICKET_COMMENTED: ticketEventSchemas.COMMENTED,
   TICKET_STATUS_CHANGED: ticketEventSchemas.STATUS_CHANGED,
@@ -566,7 +597,9 @@ export function writeAudit(
       | "AccountAccess"
       | "Invoice"
       | "Attachment"
-      | "Ticket";
+      | "Ticket"
+      | "Checklist"
+      | "ChecklistTemplate";
     // Software domain entities never carry raw model snapshots in audit changes.
 
     entityId?: string;

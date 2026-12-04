@@ -250,6 +250,13 @@ les notes internes et leurs fichiers privés. Le [guide d’auto-hébergement](d
 décrit le proxy de confiance, les limites sans IP fiable et le préfixe du matériel.
 Le [rapport de phase 09](docs/PHASE09-VALIDATION.md) regroupe les tests et captures.
 
+La phase 10 ajoute les [checklists d’arrivée et de départ](docs/CHECKLISTS.md).
+Appliquer `checklist_workflows`, puis `npm run db:seed:checklists` pour créer les
+modèles par défaut sans modifier les modèles personnalisés. Le scanner manuel
+`npm run checklists:scan-overdue` enregistre les retards sans envoyer de notification.
+Aucune nouvelle dépendance, variable d’environnement ou configuration Nginx.
+Le [rapport de phase 10](docs/PHASE10-VALIDATION.md) rassemble les preuves et captures.
+
 Lire [AGENTS.md](AGENTS.md) et [docs/PROGRESS.md](docs/PROGRESS.md) avant chaque phase.
 Branche et PR par phase ; ne jamais pousser sur main, merger, modifier les paramètres
 du dépôt ou les workflows. Le déploiement est géré exclusivement par le propriétaire.
