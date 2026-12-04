@@ -1,4 +1,6 @@
 import "server-only";
+import { getServerEnv } from "@/server/env";
+import { generatedAssetTag } from "@/lib/asset-tag";
 import {
   Prisma,
   type PrismaClient,
@@ -146,7 +148,7 @@ export async function persistEquipment(
       );
       number = rows[0].number;
       if (fields.assetTag) break;
-      assetTag = "HRN-" + String(number).padStart(6, "0");
+      assetTag = generatedAssetTag(getServerEnv().ASSET_TAG_PREFIX, number);
     } while (
       await tx.equipment.findUnique({
         where: { assetTag: assetTag! },

@@ -1,4 +1,6 @@
 import { listAttachments } from "@/server/services/attachments";
+import { RelatedTickets } from "@/components/tickets/related";
+import type { SearchParams } from "@/lib/table-query";
 import { AttachmentGallery } from "@/components/attachments/gallery";
 import { invoiceLinks } from "@/server/services/invoices";
 import { InvoiceLinks } from "@/components/invoices/links";
@@ -22,8 +24,10 @@ import { displayCivilDate } from "@/lib/date-only";
 import { formatMoney } from "@/lib/format";
 export default async function EquipmentPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<SearchParams>;
 }) {
   const { id } = await params,
     { user, session } = await requirePageUser("/equipment/" + id),
@@ -36,6 +40,40 @@ export default async function EquipmentPage({
     if (e instanceof ServiceError && e.status === 403) redirect("/forbidden");
     throw e;
   }
+  const tab =
+    (await searchParams).tab === "tickets" ? "tickets" : "information";
+  const tabs = (
+    <nav
+      aria-label="Sections du matériel"
+      className="mb-6 flex gap-2 border-b pb-3"
+    >
+      {[
+        ["information", "Informations"],
+        ["tickets", "Tickets"],
+      ].map(([key, label]) => (
+        <Link
+          key={key}
+          href={`/equipment/${id}?tab=${key}`}
+          aria-current={tab === key ? "page" : undefined}
+          className={`rounded-lg px-4 py-2 text-sm ${tab === key ? "bg-primary text-primary-foreground" : "hover:bg-accent"}`}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+  if (tab === "tickets")
+    return (
+      <section className="max-w-6xl">
+        <PageHeading
+          eyebrow={"PARC / " + row.assetTag}
+          title={row.name}
+          description="Tickets liés à cet équipement, selon vos droits."
+        />
+        {tabs}
+        <RelatedTickets actor={actor} filters={{ equipmentId: id }} />
+      </section>
+    );
   const staff = user.role !== "EMPLOYEE",
     options = staff ? await equipmentOptions(getDb(), actor) : null;
   const photos = await listAttachments(getDb(), actor, {
@@ -91,6 +129,7 @@ export default async function EquipmentPage({
           </Link>
         )}
       </PageHeading>
+      {tabs}
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <EquipmentStatus status={row.status} />
         <EquipmentCondition condition={row.condition} />

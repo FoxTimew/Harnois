@@ -27,6 +27,7 @@ export function responseCookies(response: Response) {
 export function authFixture(
   providers?: BetterAuthOptions["socialProviders"],
   enableOAuth = false,
+  ipMode: "none" | "x-real-ip" | "x-forwarded-for" = "x-real-ip",
 ) {
   const original = getDb();
   const records = new Map<string, Set<string>>();
@@ -63,6 +64,7 @@ export function authFixture(
     BETTER_AUTH_SECRET: "harnois-integration-only-secret-32-characters",
     BETTER_AUTH_URL: "http://localhost:3000",
     ENCRYPTION_KEY: "ab".repeat(32),
+    TRUSTED_PROXY_IP_HEADER: ipMode,
     ...(enableOAuth
       ? {
           GOOGLE_CLIENT_ID: "harnois-test-google",
@@ -192,6 +194,15 @@ export function authFixture(
       await original.attachment.deleteMany({
         where: { id: { in: ids("Attachment") } },
       });
+      await original.ticketEvent.deleteMany({
+        where: { id: { in: ids("TicketEvent") } },
+      });
+      await original.ticketComment.deleteMany({
+        where: { id: { in: ids("TicketComment") } },
+      });
+      await original.ticket.deleteMany({
+        where: { id: { in: ids("Ticket") } },
+      });
       await original.storageCleanup.deleteMany({
         where: { id: { in: ids("StorageCleanup") } },
       });
@@ -254,10 +265,18 @@ export function authFixture(
             { key: { startsWith: `${ip}|` } },
             {
               key: {
-                in: [...emails].map(passwordRateKey).concat(
-                  ids("User").map((id) => privateRateKey("global-search", id)),
-                  privateRateKey("invitation-prepare", ip),
-                ),
+                in: [...emails]
+                  .flatMap((email) => [
+                    passwordRateKey(email),
+                    privateRateKey("/request-password-reset", email),
+                    privateRateKey("/send-verification-email", email),
+                  ])
+                  .concat(
+                    ids("User").map((id) =>
+                      privateRateKey("global-search", id),
+                    ),
+                    privateRateKey("invitation-prepare", ip),
+                  ),
               },
             },
           ],

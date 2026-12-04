@@ -31,6 +31,8 @@ import { validateFile } from "@/server/files/images";
 import { safeFileName } from "@/server/files/headers";
 import { writeAudit } from "./audit";
 import { ServiceError } from "./errors";
+import { ticketAccess } from "./tickets";
+import { effectiveTicketStatus } from "@/server/tickets/policy";
 
 type Database = PrismaClient | Prisma.TransactionClient;
 const whereParent = (
@@ -56,15 +58,22 @@ const dto = ({
 export type AttachmentDto = ReturnType<typeof dto>;
 export function attachmentParent(row: Attachment): AttachmentTarget {
   if (
-    [row.invoiceId, row.equipmentId, row.softwareId, row.ticketId].filter(
-      Boolean,
-    ).length !== 1
+    [
+      row.invoiceId,
+      row.equipmentId,
+      row.softwareId,
+      row.ticketId,
+      row.ticketCommentId,
+    ].filter(Boolean).length !== 1
   )
     throw new ServiceError("NOT_FOUND", 404);
   if (row.invoiceId) return { kind: "invoice", parentId: row.invoiceId };
   if (row.equipmentId) return { kind: "equipment", parentId: row.equipmentId };
   if (row.softwareId) return { kind: "software", parentId: row.softwareId };
-  throw new ServiceError("FORBIDDEN", 403); // Ticket files become available in phase 09.
+  if (row.ticketId) return { kind: "ticket", parentId: row.ticketId };
+  if (row.ticketCommentId)
+    return { kind: "ticketComment", parentId: row.ticketCommentId };
+  throw new ServiceError("NOT_FOUND", 404);
 }
 export async function attachmentAccess(
   db: Database,
@@ -99,6 +108,38 @@ export async function attachmentAccess(
       type: "equipment",
       ownerEmployeeId: equipment.assignments[0]?.employeeId,
     });
+  } else if (target.kind === "ticket" || target.kind === "ticketComment") {
+    const comment =
+      target.kind === "ticketComment"
+        ? await db.ticketComment.findUnique({
+            where: { id: target.parentId },
+            select: { ticketId: true, isInternal: true, authorId: true },
+          })
+        : null;
+    if (target.kind === "ticketComment" && !comment)
+      throw new ServiceError("NOT_FOUND", 404);
+    if (comment?.isInternal && user.role === "EMPLOYEE")
+      throw new ServiceError("NOT_FOUND", 404);
+    const { ticket } = await ticketAccess(
+      db,
+      actor,
+      comment?.ticketId ?? target.parentId,
+    );
+    if (mutate) {
+      assertPermission(user, "tickets:comment", {
+        type: "tickets",
+        ownerEmployeeId: ticket.requesterId,
+      });
+      if (comment && comment.authorId !== user.id)
+        throw new ServiceError("FORBIDDEN", 403);
+      const status = effectiveTicketStatus(ticket, new Date());
+      if (
+        !comment?.isInternal &&
+        (status === "CLOSED" ||
+          (status === "RESOLVED" && user.role === "EMPLOYEE"))
+      )
+        throw new ServiceError("TICKET_CLOSED", 409);
+    }
   } else {
     const software = await db.software.findUnique({
       where: { id: target.parentId },
@@ -147,9 +188,21 @@ async function lockParent(
     invoice: "Invoice",
     equipment: "Equipment",
     software: "Software",
+    ticket: "Ticket",
+    ticketComment: "Ticket",
   }[target.kind];
+  const parentId =
+    target.kind === "ticketComment"
+      ? (
+          await tx.ticketComment.findUnique({
+            where: { id: target.parentId },
+            select: { ticketId: true },
+          })
+        )?.ticketId
+      : target.parentId;
+  if (!parentId) throw new ServiceError("NOT_FOUND", 404);
   await tx.$queryRaw(
-    Prisma.sql`SELECT "id" FROM ${Prisma.raw(`"${table}"`)} WHERE "id" = ${target.parentId} FOR UPDATE`,
+    Prisma.sql`SELECT "id" FROM ${Prisma.raw(`"${table}"`)} WHERE "id" = ${parentId} FOR UPDATE`,
   );
   await attachmentAccess(tx, actor, target, true);
 }
@@ -246,7 +299,7 @@ export async function uploadAttachment(
     const file = await validateFile(
       join(directory, "source"),
       join(directory, "clean"),
-      target.kind !== "invoice",
+      target.kind === "equipment" || target.kind === "software",
       limit,
       signal,
     );
@@ -270,11 +323,33 @@ export async function uploadAttachment(
           { id: string }[]
         >`SELECT "id" FROM "StorageCleanup" WHERE "id" = ${lease.id} AND "notBefore" > NOW() FOR UPDATE`;
         if (!active.length) throw new ServiceError("UPLOAD_EXPIRED", 409);
+        const ticketId =
+          target.kind === "ticket"
+            ? target.parentId
+            : target.kind === "ticketComment"
+              ? (
+                  await tx.ticketComment.findUniqueOrThrow({
+                    where: { id: target.parentId },
+                    select: { ticketId: true },
+                  })
+                ).ticketId
+              : null;
         const existing = await tx.attachment.findMany({
-          where: whereParent(target),
-          select: { id: true, storageKey: true },
+          where: ticketId
+            ? { OR: [{ ticketId }, { ticketComment: { ticketId } }] }
+            : whereParent(target),
+          select: { id: true, storageKey: true, sizeBytes: true },
         });
         if (
+          ticketId &&
+          (existing.length >= 20 ||
+            existing.reduce((sum, item) => sum + item.sizeBytes, 0) +
+              file.sizeBytes >
+              100_000_000)
+        )
+          throw new ServiceError("TICKET_ATTACHMENT_LIMIT", 409);
+        if (
+          !ticketId &&
           target.kind !== "software" &&
           existing.length >= (target.kind === "invoice" ? 10 : 5)
         )
@@ -339,6 +414,8 @@ export async function deleteAttachment(
   const id = recordId.parse(input);
   const original = await readAttachment(db, actor, id);
   const target = attachmentParent(original);
+  if (target.kind === "ticket" || target.kind === "ticketComment")
+    throw new ServiceError("FORBIDDEN", 403); // Published ticket history is immutable.
   await db.$transaction(
     async (tx) => {
       await lockParent(tx, actor, target);

@@ -2,6 +2,11 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  TICKET_CREATED: "Ticket créé",
+  TICKET_COMMENTED: "Commentaire de ticket ajouté",
+  TICKET_STATUS_CHANGED: "Statut de ticket modifié",
+  TICKET_PRIORITY_CHANGED: "Priorité de ticket modifiée",
+  TICKET_ASSIGNED: "Assignation de ticket modifiée",
   ASSIGNMENTS_EXPORTED: "Export des assignations",
   INVOICES_EXPORTED: "Factures exportées",
   INVOICE_CREATED: "Facture créée",

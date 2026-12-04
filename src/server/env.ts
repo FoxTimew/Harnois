@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { emailSchema } from "@/lib/validation";
+import { assetTagPrefixSchema } from "@/lib/asset-tag";
 
 const optionalString = z.preprocess(
   (value) => (value === "" ? undefined : value),
@@ -18,6 +19,10 @@ const serverEnvSchema = z
     BETTER_AUTH_SECRET: z.string().min(32),
     BETTER_AUTH_URL: z.url().refine((value) => /^https?:\/\//.test(value)),
     ENCRYPTION_KEY: z.string().regex(/^[a-fA-F0-9]{64}$/),
+    ASSET_TAG_PREFIX: assetTagPrefixSchema.default("HRN"),
+    TRUSTED_PROXY_IP_HEADER: z
+      .enum(["none", "x-real-ip", "x-forwarded-for"])
+      .default("none"),
     GOOGLE_CLIENT_ID: optionalString,
     GOOGLE_CLIENT_SECRET: optionalString,
     MICROSOFT_CLIENT_ID: optionalString,

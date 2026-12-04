@@ -77,13 +77,16 @@ et seuil seulement. Aucune troncature. Une licence expirée non révoquée occup
 toujours un siège ; son coût récurrent courant vaut zéro.
 
 Le pool PostgreSQL est explicitement fixé à **10 connexions** dans `db.ts`
-(valeur auparavant implicite de pg-pool). Le tableau de bord effectue **7 lectures
-de données ADMIN/IT_MANAGER**, dont 6 agrégats/projections et le sélecteur
-d’organisations ; **5** pour TECHNICIAN. `boundedQueries` limite ces lectures à
+(valeur auparavant implicite de pg-pool). Depuis la phase 09, le tableau de bord effectue **8 lectures
+de données ADMIN/IT_MANAGER**, dont 7 agrégats/projections et le sélecteur
+d’organisations ; **6** pour TECHNICIAN. L’agrégat des tickets suit l’organisation
+du demandeur et compte OPEN, IN_PROGRESS et WAITING par priorité, ainsi que les
+échéances strictement dépassées. Il utilise le prédicat SQL de la politique des tickets.
+`boundedQueries` limite ces lectures à
 **2 simultanées**, en dessous de la moitié du pool. Les quatre lectures de
 contrôle du service sont séquentielles et précèdent les agrégats.
 
-Mesure de l’image de production : **27 commandes SQL** pour le GET HTML ADMIN,
+Mesure de phase 08 dans l’image de production (avant l’agrégat tickets) : **27 commandes SQL** pour le GET HTML ADMIN,
 **25** pour TECHNICIAN, contrôles du layout/de la page/du service inclus ; pic
 observé **2**. Le renouvellement de session déclenché par le navigateur est une
 requête HTTP séparée : 8 commandes SQL, parfois 9 avec entretien Better Auth.

@@ -116,7 +116,7 @@ le serveur. L'opérateur régénère la configuration avec ses chemins existants
 
 ```bash
 node scripts/render-nginx.mjs \
-  --url https://inventory.atlasv.io \
+  --url https://harnois.example.com \
   --upstream 127.0.0.1:3000 \
   --cert /chemin/fullchain.pem --key /chemin/privkey.pem \
   > /tmp/harnois.conf

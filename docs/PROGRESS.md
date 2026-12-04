@@ -2,6 +2,25 @@
 
 ## Fait
 
+- Phase 09 implémentée depuis `main` (`0ae984b`) sur `feat/09-tickets`, après
+  merge de la PR #10 explicitement autorisé par le propriétaire.
+- Auto-hébergement : résolution centrale des IP, mode `none` par défaut avec
+  avertissement de démarrage et bandeau ADMIN, compteurs anonymes adaptés,
+  préfixe d’inventaire configurable et inclus dans l’empreinte des imports.
+  Exemples Nginx/Caddy/Traefik dans [SELF-HOSTING.md](SELF-HOSTING.md).
+- Tickets : demandeur imposé côté serveur pour EMPLOYEE, état effectif unique,
+  cycles de résolution, délais continus, commentaires immuables, fichiers
+  internes privés, quotas sous verrou et événements durables sans notification.
+  Intégrations recherche, tableau de bord, fiches employé/équipement et Mon espace.
+- Migration `20261202152040_ticketing` : recherche normalisée, événements, index,
+  relation commentaire et CHECK à cinq parents. Second migrate dev sans dérive ;
+  les quatre index partiels restent intacts. Détails et preuves dans
+  [PHASE09-VALIDATION.md](PHASE09-VALIDATION.md).
+- Phase 09 vérifiée : lint, typecheck, 878 tests Vitest et build avec les seules
+  quatre variables CI ; 76 parcours Playwright dans l’image de production avec
+  SeaweedFS privé, dont deux contrôles complets du mode none. Total : 954 tests.
+  Douze captures fictives à 375/1280 px dans `docs/screenshots/phase09/`.
+
 - Phase 08 implémentée depuis `main` (`f7167c4`) sur `feat/08-dashboard`, après
   merge de la PR #9 explicitement autorisé par le propriétaire.
 - Accueils par rôle, tableau de bord sans finances pour TECHNICIAN, assignations
@@ -279,6 +298,20 @@
 
 ## Décisions
 
+- Phase 09 : aucune nouvelle dépendance. `TRUSTED_PROXY_IP_HEADER=none`,
+  `ASSET_TAG_PREFIX=HRN` par défaut. La confiance IP exige un accès à l’app
+  exclusivement via le proxy ; X-Forwarded-For n’accepte que le dernier élément
+  d’un unique proxy. Avec CDN/amont, rétablir l’adresse au proxy puis X-Real-IP.
+- Sans IP fiable : connexion 300/minute/endpoint, contre 10 avec IP fiable ;
+  limite par email inchangée à 10 tentatives/15 minutes. Valeurs complètes dans
+  SELF-HOSTING.md ; pas de `disableIpTracking`.
+- Tickets : 20 créations réussies par heure glissante ; 20 fichiers / 100 Mo
+  par ticket, notes internes comprises. Pas de suppression des fichiers publiés.
+  L’enregistrement du texte précède les envois ; une reprise ne recrée pas le texte.
+- Délais 4/24/72/168 heures continues, attente non suspensive, nouveau cycle à
+  la réouverture ; refus de contestation à exactement 168 heures. Politique pure
+  et prédicats de requête testés ensemble. Aucune clôture écrite lors d’une lecture.
+
 - Phase 08 : pool explicite de 10 connexions, deux requêtes d’agrégats simultanées
   au maximum par tableau de bord. Maintien des relectures d’authentification.
   Le GET HTML complet mesure 27 commandes SQL ADMIN, 25 TECHNICIAN ; pic observé 2.
@@ -432,6 +465,15 @@
 
 ## Points ouverts
 
+- Phase 09 : appliquer au staging `TRUSTED_PROXY_IP_HEADER=x-real-ip` avec le
+  modèle Nginx, et ses nouvelles routes d’envoi ticket/ticketComment ; vérifier
+  l’inaccessibilité directe de l’app. Aucun accès ou changement serveur effectué.
+- Exemples Nginx/Caddy/Traefik relus contre leurs documentations officielles,
+  mais pas déployés sur un réseau réel avec CDN/équilibreur. Tests automatisés
+  de la frontière de confiance applicative et du repli sans IP réalisés localement.
+- Phase 09 : Chromium à 375/1280 px ; pas de nouveau test sur téléphone physique,
+  Safari/Firefox, lecteur d’écran ou infrastructure HTTPS réelle.
+
 - Phase 08 : mesures locales Docker/PostgreSQL 17, pas un engagement de latence
   sur VMGIT ou sur le staging. Confirmer après déploiement avec les données et
   ressources réelles. Aucun changement de serveur ou de workflow effectué.
@@ -528,6 +570,9 @@
 
 ## Plus tard
 
+- Phase 11 : notifications à partir des événements durables de tickets, persistance
+  des clôtures automatiques via la politique pure ; aucune notification en phase 09.
+
 - Réévaluer projection/pagination des abonnements au-delà du seuil de 2 000,
   à partir de mesures réelles ; aucun index supplémentaire sans analyse préalable.
 - Réduire les lectures répétées d’authentification uniquement si cela préserve
@@ -544,14 +589,11 @@
   projections de statut/revue et réduire le verrou global employés conservé pour
   la cohérence des départs, sans perdre les garanties transactionnelles.
 
-- Phases suivantes : remplir les onglets métier restants de la fiche employé
-  (tickets, checklists).
+- Phase 10 : remplir l’onglet checklists restant de la fiche employé.
 - Si le volume du parc l'exige, paginer les sélecteurs et réduire le périmètre d'invalidation de l'aperçu
   CSV, en conservant les garanties de concurrence et de confirmation atomique.
 - Si le volume d'employés le justifie, réduire le périmètre de l'empreinte
   d'aperçu et paginer les sélecteurs ; conserver les garanties transactionnelles.
-- Phase 09 : fixer le demandeur du ticket depuis l'employé lié en serveur ;
-  définir commentaires et réouverture. Les capacités sont seulement déclarées ici.
 - Phase 11 : historique ADMIN des notifications via `notifications:read-all`,
   création des notifications exclusivement par les services.
 

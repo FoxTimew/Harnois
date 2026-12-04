@@ -12,6 +12,8 @@ services:
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:?APP_PORT required}:3000"
     environment:
+      TRUSTED_PROXY_IP_HEADER: ${TRUSTED_PROXY_IP_HEADER:-none}
+      ASSET_TAG_PREFIX: ${ASSET_TAG_PREFIX:-HRN}
       UPLOAD_TMP_DIR: /tmp/harnois-uploads
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL required}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET required}

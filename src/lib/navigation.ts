@@ -82,7 +82,7 @@ export const navigation: NavigationItem[] = [
     label: "Tickets",
     href: "/tickets",
     icon: "ticket",
-    enabled: false,
+    enabled: true,
     permission: { action: "read", resource: "tickets" },
   },
   {

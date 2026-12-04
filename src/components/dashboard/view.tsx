@@ -16,6 +16,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { DashboardChart } from "./chart";
 import { DashboardRefresh } from "./refresh";
 import type { getDashboard } from "@/server/services/dashboard";
+import {
+  ticketPriorityLabels,
+  ticketPriorities,
+} from "@/lib/ticket-validation";
 function Metric({
   label,
   value,
@@ -119,7 +123,7 @@ export function DashboardView({
         <p className="w-full text-xs text-muted-foreground">
           Le parc et les factures restent globaux. Les abonnements suivent leur
           organisation budgétaire ; les assignations et comptes suivent les
-          employés.
+          employés, les tickets suivent leur demandeur.
         </p>
       </form>
       <h2 className="mb-4 text-lg font-semibold">À suivre</h2>
@@ -160,6 +164,34 @@ export function DashboardView({
           icon={Clock3}
         />
       </div>
+      <section className="mb-8" aria-label="Indicateurs des tickets">
+        <h2 className="mb-4 text-lg font-semibold">Tickets ouverts</h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {[...ticketPriorities].reverse().map((priority) => (
+            <Metric
+              key={priority}
+              label={ticketPriorityLabels[priority]}
+              value={
+                d.tickets.priorities.find((p) => p.priority === priority)
+                  ?.count ?? 0
+              }
+              scope={scoped + " · demandeurs"}
+              href={link("/tickets", { open: "true", priority }, true)}
+            />
+          ))}
+          <Metric
+            label="Tickets en retard"
+            value={d.tickets.overdue}
+            icon={Clock3}
+            scope={scoped + " · demandeurs"}
+            href={link(
+              "/tickets",
+              { overdue: "true", sort: "dueAt", order: "asc" },
+              true,
+            )}
+          />
+        </div>
+      </section>
       {f && (
         <section className="mb-8">
           <h2 className="mb-4 text-lg font-semibold">Finances</h2>

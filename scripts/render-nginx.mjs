@@ -43,7 +43,7 @@ try {
   process.stdout.write(template);
 } catch {
   process.stderr.write(
-    "Usage : node scripts/render-nginx.mjs --url https://inventory.atlasv.io --upstream 127.0.0.1:3000 --cert /chemin/fullchain.pem --key /chemin/privkey.pem\n",
+    "Usage : node scripts/render-nginx.mjs --url https://harnois.example.com --upstream 127.0.0.1:3000 --cert /chemin/fullchain.pem --key /chemin/privkey.pem\n",
   );
   process.exitCode = 1;
 }

@@ -91,6 +91,14 @@ enum InvoiceStatus {
   CANCELLED
 }
 
+enum TicketEventType {
+  CREATED
+  COMMENTED
+  STATUS_CHANGED
+  PRIORITY_CHANGED
+  ASSIGNED
+}
+
 enum TicketType {
   INCIDENT // quelque chose ne marche pas
   REQUEST // demande de matériel / d'accès
@@ -185,6 +193,7 @@ model User {
   // Métier
   assignmentsMade    EquipmentAssignment[]
   ticketsAssigned    Ticket[]              @relation("TicketAssignee")
+  ticketEvents       TicketEvent[]
   ticketComments     TicketComment[]
   checklistsCreated  Checklist[]
   checklistItemsDone ChecklistItem[]
@@ -729,10 +738,14 @@ model Attachment {
   uploadedById String?
   uploadedBy   User?      @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
 
+  ticketCommentId String?
+  ticketComment   TicketComment? @relation(fields: [ticketCommentId], references: [id], onDelete: Restrict)
+
   createdAt DateTime @default(now())
 
   @@index([invoiceId])
   @@index([ticketId])
+  @@index([ticketCommentId])
   @@index([equipmentId])
 }
 
@@ -755,13 +768,15 @@ model StorageCleanup {
 // ---------------------------------------------------------------------
 
 model Ticket {
-  id          String         @id @default(cuid())
-  number      Int            @unique @default(autoincrement()) // n° lisible : #1042
-  title       String
-  description String
-  type        TicketType     @default(INCIDENT)
-  status      TicketStatus   @default(OPEN)
-  priority    TicketPriority @default(MEDIUM)
+  id             String         @id @default(cuid())
+  number         Int            @unique @default(autoincrement()) // n° lisible : #1042
+  title          String
+  searchText     String
+  cycleStartedAt DateTime
+  description    String
+  type           TicketType     @default(INCIDENT)
+  status         TicketStatus   @default(OPEN)
+  priority       TicketPriority @default(MEDIUM)
 
   requesterId String
   requester   Employee   @relation("TicketRequester", fields: [requesterId], references: [id], onDelete: Restrict)
@@ -776,6 +791,7 @@ model Ticket {
   resolvedAt DateTime?
   closedAt   DateTime?
 
+  events      TicketEvent[]
   comments    TicketComment[]
   attachments Attachment[]
 
@@ -785,20 +801,27 @@ model Ticket {
   @@index([status, priority])
   @@index([requesterId])
   @@index([assigneeId])
+  @@index([status, dueAt])
+  @@index([status, resolvedAt])
+  @@index([equipmentId])
+  @@index([softwareId])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 model TicketComment {
   id         String  @id @default(cuid())
   ticketId   String
-  ticket     Ticket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  ticket     Ticket  @relation(fields: [ticketId], references: [id], onDelete: Restrict)
   authorId   String?
   author     User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
   body       String
   isInternal Boolean @default(false) // note visible uniquement par l'équipe IT
 
-  createdAt DateTime @default(now())
+  attachments Attachment[]
+  event       TicketEvent?
+  createdAt   DateTime     @default(now())
 
-  @@index([ticketId])
+  @@index([ticketId, createdAt, id])
 }
 
 // ---------------------------------------------------------------------
@@ -928,4 +951,20 @@ model AuditLog {
   @@index([entityType, entityId])
   @@index([userId])
   @@index([createdAt])
+}
+
+model TicketEvent {
+  id        String          @id @default(cuid())
+  ticketId  String
+  ticket    Ticket          @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  actorId   String?
+  actor     User?           @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  type      TicketEventType
+  commentId String?         @unique
+  comment   TicketComment?  @relation(fields: [commentId], references: [id], onDelete: Restrict)
+  metadata  Json
+  createdAt DateTime        @default(now())
+
+  @@index([ticketId, createdAt, id])
+  @@index([actorId, type, createdAt])
 }

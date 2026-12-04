@@ -101,7 +101,7 @@ pas à son renouvellement. Déconnexion accessible dans l'espace personnel et l'
 ## Limites de débit
 
 RateLimit stocke les compteurs partagés entre instances (pas de mémoire par processus).
-Better Auth lit uniquement `X-Real-IP`. Limites par IP : connexion email/social
+Better Auth utilise la résolution IP centrale configurée par `TRUSTED_PROXY_IP_HEADER` (voir SELF-HOSTING.md). Limites par IP : connexion email/social
 10/min, inscription 5/10 min, préparation d'invitation 5/10 min, envoi de vérification
 et demande de réinitialisation 3/15 min, validation des liens 10/10 min,
 callbacks 20/min. Limite générale 120/min. Création d'invitation ADMIN : 10/min.
@@ -128,12 +128,12 @@ du dernier déploiement**, après construction de l'image migrate et migration :
 
 ```sh
 docker compose -p harnois-staging -f compose.prod.yml \
-  --env-file /opt/harnois-ci/env/staging.env \
+  --env-file /chemin/installation.env \
   run --rm --entrypoint npm migrate run auth:invite-admin -- --email admin@example.org
 ```
 
 En production, remplacer le projet par `harnois-production` et le fichier par
-`/opt/harnois-ci/env/production.env`. Garder le même nom de projet que le déploiement
+`/chemin/production.env`. Garder le même nom de projet que le déploiement
 pour rejoindre son réseau et sa base. La commande affiche volontairement le lien
 confidentiel à l'opérateur ; ne pas l'exécuter dans un job CI ni archiver sa sortie.
 Elle refuse dès qu'un ADMIN existe, même désactivé. Aucun mot de passe par défaut.
@@ -153,14 +153,14 @@ Déclarer exactement ces callbacks chez les fournisseurs :
 
 - Google local : `http://localhost:3000/api/auth/callback/google`.
 - Microsoft local : `http://localhost:3000/api/auth/callback/microsoft`.
-- Google staging : `https://inventory.atlasv.io/api/auth/callback/google`.
-- Microsoft staging : `https://inventory.atlasv.io/api/auth/callback/microsoft`.
+- Google staging : `https://harnois.example.com/api/auth/callback/google`.
+- Microsoft staging : `https://harnois.example.com/api/auth/callback/microsoft`.
 
 Les boutons utilisent l'origine courante, aucun secret OAuth n'est public.
 
 ## Nginx, HTTPS et changement d'adresse
 
-Le DNS local peut faire pointer `inventory.atlasv.io` vers `192.168.1.63`.
+Le DNS local peut faire pointer `harnois.example.com` vers `192.0.2.63`.
 Le navigateur utilise le nom HTTPS, même en LAN. Fournir un certificat reconnu
 par les postes ; le serveur a besoin de sorties vers Google, Microsoft et le SMTP.
 L'accès aux pages reste limité au réseau local par l'infrastructure.
@@ -174,10 +174,10 @@ le navigateur. Le modèle Nginx l'écrase avec `$remote_addr` et fixe Host/Proto
 Générer une configuration à relire (aucune installation ni recharge automatique) :
 
 ```sh
-node scripts/render-nginx.mjs --url https://inventory.atlasv.io \
+node scripts/render-nginx.mjs --url https://harnois.example.com \
   --upstream 127.0.0.1:3000 \
-  --cert /etc/letsencrypt/live/inventory.atlasv.io/fullchain.pem \
-  --key /etc/letsencrypt/live/inventory.atlasv.io/privkey.pem > harnois.conf
+  --cert /etc/letsencrypt/live/harnois.example.com/fullchain.pem \
+  --key /etc/letsencrypt/live/harnois.example.com/privkey.pem > harnois.conf
 ```
 
 Le fichier s'inclut dans le contexte `http` de Nginx. Après relecture, l'opérateur
@@ -330,7 +330,7 @@ En staging, sous **harnois-deploy**, depuis le dossier de travail du déploiemen
 
 ```sh
 docker compose -p harnois-staging -f compose.prod.yml \
-  --env-file /opt/harnois-ci/env/staging.env \
+  --env-file /chemin/installation.env \
   run --rm --entrypoint npm migrate run auth:reset-mfa -- --email admin@example.org
 ```
 
@@ -371,7 +371,7 @@ virtuels ; une seconde clé physique n'a pas été testée.
 
 ### Téléphone par QR code et changement de domaine
 
-Sur `https://inventory.atlasv.io`, accessible au PC et au téléphone avec un certificat
+Sur `https://harnois.example.com`, accessible au PC et au téléphone avec un certificat
 reconnu, choisir un téléphone/autre appareil dans la fenêtre WebAuthn du navigateur.
 Scanner son QR code avec Android/iPhone, autoriser la demande système, déverrouiller
 le téléphone puis terminer l'enregistrement. Bluetooth/proximité peuvent être exigés

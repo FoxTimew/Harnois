@@ -8,7 +8,7 @@ export async function createDashboardScenario(
   email: () => string,
 ) {
   const org = await db.organization.create({
-      data: { name: prefix + " Atlas" },
+      data: { name: prefix + " Organisation fictive" },
     }),
     otherOrg = await db.organization.create({
       data: { name: prefix + " Boréal" },

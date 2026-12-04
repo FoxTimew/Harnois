@@ -1,12 +1,19 @@
 # Permissions de Harnois
 
-Matrice de phase 03, complétée jusqu’à la phase 08. Source exécutable : `src/server/auth/permissions.ts`.
+Matrice de phase 03, complétée jusqu’à la phase 09. Source exécutable : `src/server/auth/permissions.ts`.
 `can(user, action, resource)` est réservé au serveur ; un utilisateur inactif,
 une action inconnue ou une ressource inconnue sont refusés.
 
 R = lire, C = créer, U = modifier, A = archiver. « Propre » signifie que
 l'identifiant employé vient de la relation en base, jamais de la requête.
 « Destinataire » utilise l'identifiant utilisateur de la notification en base.
+
+Phase 09 : les capacités tickets deviennent effectives, sans nouvelle capacité.
+Les services restreignent les transitions et commentaires selon [TICKETS.md](TICKETS.md).
+L’équipe IT peut créer pour un employé non parti sans être elle-même liée à un
+employé. EMPLOYEE doit être lié ; le demandeur est fixé côté serveur.
+Les notes internes et leurs fichiers sont invisibles à EMPLOYEE, même par URL.
+Archiver un ticket signifie le clôturer selon la machine à états, jamais le supprimer.
 
 | Ressource     | ADMIN          | IT_MANAGER                       | TECHNICIAN     | EMPLOYEE                     |
 | ------------- | -------------- | -------------------------------- | -------------- | ---------------------------- |

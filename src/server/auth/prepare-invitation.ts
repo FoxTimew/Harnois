@@ -10,6 +10,7 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import type { ServerEnv } from "@/server/env";
 import { findInvitationByToken } from "@/server/services/invitations";
 import { consumeRateLimit, privateRateKey } from "./rate-limit";
+import { clientIp } from "./client-ip";
 import {
   flowCookieOptions,
   invitationCookieName,
@@ -50,14 +51,12 @@ export async function prepareInvitation(
         );
     }
   }
+  const ip = clientIp(request.headers, env.TRUSTED_PROXY_IP_HEADER);
   if (
     !(await consumeRateLimit(
       db,
-      privateRateKey(
-        "invitation-prepare",
-        request.headers.get("x-real-ip") ?? "unknown",
-      ),
-      5,
+      privateRateKey("invitation-prepare", ip ?? "unknown"),
+      ip ? 5 : 100,
       600,
     ))
   )

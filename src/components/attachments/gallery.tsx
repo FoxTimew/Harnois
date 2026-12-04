@@ -24,7 +24,8 @@ export function AttachmentGallery({
     [message, setMessage] = useState("");
   const router = useRouter(),
     logo = target.kind === "software",
-    images = target.kind !== "invoice";
+    ticket = target.kind === "ticket" || target.kind === "ticketComment",
+    images = target.kind === "software" || target.kind === "equipment";
   async function send(operation: () => Promise<Response>) {
     setBusy(true);
     setMessage("");
@@ -46,15 +47,20 @@ export function AttachmentGallery({
         <div>
           <h2 className="text-lg font-semibold">{title}</h2>
           <p className="mt-1 text-xs text-muted-foreground">
-            {logo
-              ? "Un logo · JPEG, PNG ou WEBP · 512 Ko maximum"
-              : images
-                ? "5 photos maximum · JPEG, PNG ou WEBP · 10 Mo par photo"
-                : "10 fichiers maximum · PDF, JPEG, PNG ou WEBP · 10 Mo par fichier"}
+            {ticket
+              ? "PDF, JPEG, PNG ou WEBP · 10 Mo par fichier · quota commun au ticket : 20 fichiers / 100 Mo"
+              : logo
+                ? "Un logo · JPEG, PNG ou WEBP · 512 Ko maximum"
+                : images
+                  ? "5 photos maximum · JPEG, PNG ou WEBP · 10 Mo par photo"
+                  : "10 fichiers maximum · PDF, JPEG, PNG ou WEBP · 10 Mo par fichier"}
           </p>
         </div>
         <span className="rounded-full bg-muted px-3 py-1 text-xs">
-          {files.length} / {logo ? 1 : images ? 5 : 10}
+          {files.length}
+          {ticket
+            ? " fichier(s) visible(s)"
+            : " / " + (logo ? 1 : images ? 5 : 10)}
         </span>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -97,7 +103,7 @@ export function AttachmentGallery({
                   ? " · Télécharger le PDF"
                   : ""}
               </p>
-              {manage && (
+              {manage && !ticket && (
                 <Button
                   variant="ghost"
                   className="mt-2 text-danger"

@@ -288,7 +288,7 @@ it.each(roles)(
     const nav = visibleNavigation(user(role));
     expect(nav.main.map((item) => item.id)).toEqual(
       role === "EMPLOYEE"
-        ? ["my-space"]
+        ? ["my-space", "tickets"]
         : [
             "dashboard",
             "assignments",
@@ -298,6 +298,7 @@ it.each(roles)(
             "software",
             "accounts",
             ...(["ADMIN", "IT_MANAGER"].includes(role) ? ["invoices"] : []),
+            "tickets",
             "references",
           ],
     );

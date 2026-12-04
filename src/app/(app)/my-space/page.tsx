@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedTickets } from "@/components/tickets/related";
 import { connection } from "next/server";
 import { Monitor, Layers, KeyRound, ArrowUpRight } from "lucide-react";
 import { requirePageUser } from "@/server/auth/require-page-user";
@@ -57,6 +58,11 @@ export default async function Page({
         title="Mon espace"
         description={`Bonjour ${user.name}. Retrouvez le matériel et les accès qui vous sont confiés.`}
       >
+        {d.linked && (
+          <Link className={buttonVariants()} href="/tickets/new">
+            Nouveau ticket
+          </Link>
+        )}
         <Link
           className={buttonVariants({ variant: "outline" })}
           href="/profile/security"
@@ -201,6 +207,12 @@ export default async function Page({
                 Voir mes accès et leur historique →
               </Link>
             </section>
+          </div>
+          <div className="mt-6">
+            <RelatedTickets
+              actor={{ userId: user.id, sessionId: session.id }}
+              filters={{ mine: "true" }}
+            />
           </div>
         </>
       )}
