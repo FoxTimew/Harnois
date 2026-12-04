@@ -17,6 +17,7 @@ export async function lockStaff(tx: Prisma.TransactionClient) {
 export async function lockEmployeeChecklists(
   tx: Prisma.TransactionClient,
   employeeIds: string[],
+  additionalChecklistIds: string[] = [],
 ) {
   const ids = [...new Set(employeeIds)].sort();
   if (!ids.length) return;
@@ -24,7 +25,7 @@ export async function lockEmployeeChecklists(
     Prisma.sql`SELECT id FROM "Employee" WHERE id IN (${Prisma.join(ids)}) ORDER BY id FOR UPDATE`,
   );
   await tx.$queryRaw(
-    Prisma.sql`SELECT id FROM "Checklist" WHERE "employeeId" IN (${Prisma.join(ids)}) AND status IN ('PENDING','IN_PROGRESS') ORDER BY id FOR UPDATE`,
+    Prisma.sql`SELECT id FROM "Checklist" WHERE "employeeId" IN (${Prisma.join(ids)}) AND (status IN ('PENDING','IN_PROGRESS') OR id IN (${Prisma.join(additionalChecklistIds.length ? additionalChecklistIds : [""])})) ORDER BY id FOR UPDATE`,
   );
 }
 

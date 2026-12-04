@@ -356,8 +356,6 @@ export async function mutateChecklist(
     actor,
     await checklistEmployee(db, data.id),
     async (tx) => {
-      // Closed rows are not covered by the active-set lock; acquire before any domain rows.
-      await tx.$queryRaw`SELECT id FROM "Checklist" WHERE id=${data.id} FOR UPDATE`;
       const row = await tx.checklist.findUnique({
         where: { id: data.id },
         include: { items: true },
@@ -471,6 +469,8 @@ export async function mutateChecklist(
       }
       return { id: row.id };
     },
+    [],
+    [data.id],
   );
 }
 export async function checklistDetail(

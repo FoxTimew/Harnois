@@ -13,6 +13,7 @@ export async function checklistTransaction<T>(
   employeeId: string,
   work: (tx: Prisma.TransactionClient) => Promise<T>,
   extraUsers: string[] = [],
+  extraChecklists: string[] = [],
 ) {
   try {
     return await db.$transaction(
@@ -31,14 +32,26 @@ export async function checklistTransaction<T>(
           action: "update",
           resource: "checklists",
         });
-        await lockEmployeeChecklists(tx, [employeeId]);
+        await lockEmployeeChecklists(tx, [employeeId], extraChecklists);
         return work(tx);
       },
       { timeout: 30000 },
     );
   } catch (e) {
-    if (e instanceof Error && "code" in e && e.code === "P2002")
-      throw new ServiceError("ACTIVE_CHECKLIST_EXISTS", 409);
+    if (e instanceof Error && "code" in e && e.code === "P2002") {
+      const target =
+        "meta" in e &&
+        e.meta &&
+        typeof e.meta === "object" &&
+        "target" in e.meta
+          ? e.meta.target
+          : null;
+      if (
+        (Array.isArray(target) && target.includes("employeeId")) ||
+        (typeof target === "string" && target.startsWith("Checklist_active_"))
+      )
+        throw new ServiceError("ACTIVE_CHECKLIST_EXISTS", 409);
+    }
     throw e;
   }
 }
