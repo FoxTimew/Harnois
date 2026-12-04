@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pdfkit", "sharp", "file-type"],
   outputFileTracingIncludes: {
     "/api/attachments/upload/*": ["./node_modules/strtok3/**/*"],
+    "/api/checklists/*": [
+      "./node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff",
+      "./node_modules/pdfkit/js/data/**/*",
+      "./node_modules/pdfkit/js/standard-fonts/**/*",
+    ],
     "/api/equipment/*": [
       "./node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff",
       "./node_modules/pdfkit/js/data/**/*",
@@ -23,6 +28,8 @@ const nextConfig: NextConfig = {
   logging: { incomingRequests: false, fetches: { fullUrl: false } },
   async headers() {
     return [
+      "/checklists/:path*",
+      "/api/checklists/:path*",
       "/dashboard",
       "/my-space",
       "/assignments",

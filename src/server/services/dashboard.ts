@@ -1,4 +1,5 @@
 import "server-only";
+import { checklistMetrics, type ChecklistMetrics } from "./checklist-list";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import { todayInParis, addCivilDays } from "@/lib/date-only";
 import { dashboardQuerySchema } from "@/lib/dashboard-validation";
@@ -112,6 +113,8 @@ export async function getDashboard(
   SELECT jsonb_build_object('priorities',(SELECT jsonb_agg(priorities) FROM priorities),
     'overdue',(SELECT count(*) FROM active WHERE "dueAt"<${now})) AS data`),
   );
+  const checklistIndex = tasks.length;
+  tasks.push(() => checklistMetrics(db, organizationId, today, now));
   const result = await boundedQueries(tasks);
   const subscriptions = result[3] as Awaited<
     ReturnType<typeof subscriptionOverview>
@@ -125,6 +128,7 @@ export async function getDashboard(
     review: result[2] as ReviewMetrics,
     subscriptions,
     tickets: result[ticketIndex] as TicketMetrics,
+    checklists: result[checklistIndex] as ChecklistMetrics,
     ...(financial
       ? {
           financial: {

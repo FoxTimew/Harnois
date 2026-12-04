@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { softwareAction } from "@/app/(app)/software/actions";
 import {
@@ -48,6 +49,23 @@ export function DepartureChecklist({
       <p className="mt-2 text-sm text-muted-foreground">
         Ils ne bloquent pas le départ. Harnois ne réalise aucune action chez les
         fournisseurs.
+      </p>
+      <p className="mt-3 text-sm">
+        <Link
+          className="text-primary underline"
+          href={`/checklists?employeeId=${employeeId}&type=OFFBOARDING`}
+        >
+          Ouvrir la checklist de départ
+        </Link>{" "}
+        ·{" "}
+        <Link
+          className="text-primary underline"
+          href={`/checklists/new?employeeId=${employeeId}&type=OFFBOARDING`}
+        >
+          Lancer une checklist
+        </Link>
+        . Lancez-la avant les retraits pour conserver les rappels chez
+        l’éditeur.
       </p>
       <div className="my-4 grid gap-4 sm:grid-cols-2">
         <div>
@@ -104,10 +122,7 @@ export function DepartureChecklist({
           <ul className="my-3 space-y-2">
             {removed.map((name) => (
               <li key={name}>
-                <label className="flex items-start gap-2 text-sm">
-                  <input className="mt-1" type="checkbox" />
-                  {name}
-                </label>
+                <span className="text-sm">{name}</span>
               </li>
             ))}
           </ul>

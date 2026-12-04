@@ -5,7 +5,8 @@ import { employeeAccounts } from "@/server/services/account-accesses";
 import { LicenseCards, AccountCards } from "@/components/software/entitlements";
 import { employeeEquipment } from "@/server/services/equipment";
 import { EmployeeEquipment } from "@/components/equipment/equipment-history";
-import { notFound } from "next/navigation";
+import { RelatedChecklists } from "@/components/checklists/related";
+import { redirect, notFound } from "next/navigation";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
 import {
@@ -57,6 +58,7 @@ export default async function EmployeePage({
   const edit = user.role === "ADMIN" || user.role === "IT_MANAGER";
   const requested = (await searchParams).tab;
   const tab = tabs.find(([key]) => key === requested)?.[0] ?? "information";
+  if (tab === "checklists" && user.role === "EMPLOYEE") redirect("/forbidden");
   const accountLink =
     user.role === "ADMIN" && tab === "information"
       ? {
@@ -117,6 +119,27 @@ export default async function EmployeePage({
           </Link>
         )}
       </PageHeading>
+      {user.role !== "EMPLOYEE" &&
+        ["ONBOARDING", "OFFBOARDING"].includes(row.status) && (
+          <p className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
+            {row.status === "ONBOARDING"
+              ? "Arrivée à préparer."
+              : "Départ à préparer."}{" "}
+            <Link
+              className="text-primary underline"
+              href={`/checklists/new?employeeId=${id}&type=${row.status === "ONBOARDING" ? "ONBOARDING" : "OFFBOARDING"}`}
+            >
+              Lancer une checklist
+            </Link>{" "}
+            ·{" "}
+            <Link
+              className="text-primary underline"
+              href={`/checklists?employeeId=${id}`}
+            >
+              Ouvrir les checklists actives
+            </Link>
+          </p>
+        )}
       {edit && row.status === "LEFT" && row.user?.isActive && (
         <p
           role="status"
@@ -132,16 +155,18 @@ export default async function EmployeePage({
         aria-label="Sections de la fiche"
         className="mb-6 flex gap-2 overflow-x-auto border-b pb-3"
       >
-        {tabs.map(([key, label]) => (
-          <Link
-            key={key}
-            aria-current={tab === key ? "page" : undefined}
-            href={`/employees/${id}?tab=${key}`}
-            className={`shrink-0 rounded-lg px-4 py-2 text-sm ${tab === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
-          >
-            {label}
-          </Link>
-        ))}
+        {tabs
+          .filter(([key]) => key !== "checklists" || user.role !== "EMPLOYEE")
+          .map(([key, label]) => (
+            <Link
+              key={key}
+              aria-current={tab === key ? "page" : undefined}
+              href={`/employees/${id}?tab=${key}`}
+              className={`shrink-0 rounded-lg px-4 py-2 text-sm ${tab === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
+            >
+              {label}
+            </Link>
+          ))}
       </nav>
       {tab === "information" ? (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -208,6 +233,8 @@ export default async function EmployeePage({
         />
       ) : tab === "tickets" ? (
         <RelatedTickets actor={actor} filters={{ requesterId: id }} />
+      ) : tab === "checklists" ? (
+        <RelatedChecklists actor={actor} employeeId={id} />
       ) : tab === "history" ? (
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="mb-5 text-lg font-semibold">Historique de la fiche</h2>
