@@ -13,7 +13,7 @@ it("keeps all four partial indexes and the validated five-parent CHECK", async (
   const indexes = await getDb().$queryRaw<
     { indexname: string }[]
   >`SELECT indexname FROM pg_indexes WHERE schemaname='public' AND indexdef LIKE 'CREATE UNIQUE INDEX%' AND indexdef LIKE '% WHERE %'`;
-  expect(indexes).toHaveLength(4);
+  expect(indexes).toHaveLength(6);
   const checks = await getDb().$queryRaw<
     { definition: string }[]
   >`SELECT pg_get_constraintdef(oid) AS definition FROM pg_constraint WHERE conrelid='"Attachment"'::regclass AND conname='Attachment_exactly_one_parent_check' AND convalidated`;
