@@ -16,6 +16,7 @@ export const resources = [
   "invoices",
   "tickets",
   "checklists",
+  "checklistTemplates",
   "notifications",
   "users",
   "invitations",
@@ -60,6 +61,13 @@ export function can(
   const owns = Boolean(
     user.employeeId && target.ownerEmployeeId === user.employeeId,
   );
+  if (["checklists:reopen", "checklists:reschedule"].includes(action))
+    return type === "checklists" && (admin || manager);
+  if (action === "checklists:export") return type === "checklists" && !employee;
+  if (type === "checklistTemplates")
+    return (
+      (actions as readonly string[]).includes(action) && (admin || manager)
+    );
   if (action === "dashboard:read") return type === "dashboard" && !employee;
   if (action === "assignments:overview")
     return type === "assignments" && !employee;
