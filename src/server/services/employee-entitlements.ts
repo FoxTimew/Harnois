@@ -1,4 +1,5 @@
 import "server-only";
+import { lockEmployeeChecklists } from "@/server/locks";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { departureEntitlementsSchema } from "@/lib/software-validation";
 import { serviceAccess, type Actor } from "@/server/auth/service-access";
@@ -18,6 +19,7 @@ export async function revokeEmployeeEntitlements(
     actor,
     { action: "archive", resource: "licenses" },
     async (tx) => {
+      await lockEmployeeChecklists(tx, [data.employeeId]);
       if (data.kind !== "licenses")
         await serviceAccess(tx, actor, {
           action: "archive",

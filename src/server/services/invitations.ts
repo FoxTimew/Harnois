@@ -1,4 +1,5 @@
 import "server-only";
+import { lockStaff } from "@/server/locks";
 import { createHash, randomBytes } from "node:crypto";
 import type { PrismaClient, Prisma } from "@/generated/prisma/client";
 import {
@@ -25,7 +26,7 @@ async function assertAdmin(tx: Prisma.TransactionClient, id: string) {
     throw new ServiceError("FORBIDDEN", 403);
   return actor;
 }
-async function insertInvitation(
+export async function insertInvitation(
   tx: Prisma.TransactionClient,
   input: unknown,
   invitedById?: string,
@@ -95,6 +96,7 @@ export async function createInvitation(
 ) {
   const data = invitationSchema.parse(input);
   return db.$transaction(async (tx) => {
+    await lockStaff(tx);
     await lockUsers(tx, [actorId]);
     if (sessionId) await serviceAccess(tx, { userId: actorId, sessionId });
     await assertAdmin(tx, actorId);
@@ -121,6 +123,7 @@ export async function revokeInvitation(
   sessionId?: string,
 ) {
   return db.$transaction(async (tx) => {
+    await lockStaff(tx);
     await lockUsers(tx, [actorId]);
     if (sessionId) await serviceAccess(tx, { userId: actorId, sessionId });
     const actor = await assertAdmin(tx, actorId);
