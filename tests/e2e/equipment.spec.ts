@@ -1,3 +1,4 @@
+import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
@@ -179,10 +180,7 @@ async function signIn(page: Page, role: UserRole) {
       })
     ).ok(),
   ).toBe(true);
-  await db.session.updateMany({
-    where: { userId: user.id },
-    data: { mfaVerifiedAt: new Date(), mfaMethod: "TOTP" },
-  });
+  await verifyBrowserFixtureSession(db, user.id);
 }
 async function capture(page: Page, name: string, project: string) {
   await page.evaluate(() => window.scrollTo(0, 0));

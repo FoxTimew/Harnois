@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowDown, ArrowUp, GripVertical, Plus, Trash2 } from "lucide-react";
@@ -20,6 +20,7 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
   const router = useRouter(),
     [message, setMessage] = useState(""),
     [announcement, setAnnouncement] = useState(""),
+    [reordering, setReordering] = useState(false),
     drag = useRef<number | null>(null);
   const form = useForm<Fields, unknown, z.output<typeof templateSchema>>({
     resolver: zodResolver(templateSchema),
@@ -46,6 +47,7 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
     name: "items",
     keyName: "fieldId",
   });
+  const currentItems = useWatch({ control: form.control, name: "items" });
   function reorder(from: number, to: number) {
     if (from === to || to < 0 || to >= fields.length) return;
     move(from, to);
@@ -108,6 +110,15 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
       </section>
       <div>
         <h2 className="text-lg font-semibold">Ordre des tâches</h2>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-3"
+          onClick={() => setReordering(!reordering)}
+          aria-pressed={reordering}
+        >
+          {reordering ? "Modifier les champs" : "Réordonner les tâches"}
+        </Button>
         <p className="mt-2 text-sm text-muted-foreground">
           Déplacez la poignée ou utilisez Monter / Descendre au clavier ou au
           toucher. Les checklists déjà lancées conservent leur copie.
@@ -122,7 +133,10 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
             key={field.fieldId}
             data-testid="template-item"
             className="rounded-2xl border bg-card p-4 sm:p-6"
-            onDragOver={(e) => e.preventDefault()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "move";
+            }}
             onDrop={(e) => {
               e.preventDefault();
               if (drag.current !== null) reorder(drag.current, index);
@@ -135,6 +149,7 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
                 draggable
                 onDragStart={(e) => {
                   drag.current = index;
+                  e.dataTransfer.effectAllowed = "move";
                   e.dataTransfer.setData("text/plain", String(index));
                 }}
                 onDragEnd={() => {
@@ -143,10 +158,10 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
                 aria-label={`Déplacer la tâche ${index + 1}`}
                 className="cursor-grab rounded-lg border p-2"
               >
-                <GripVertical className="size-4" />
+                <GripVertical className="pointer-events-none size-4" />
               </button>
-              <span className="mr-auto text-sm font-medium">
-                Tâche {index + 1}
+              <span className="mr-auto min-w-0 flex-1 text-sm font-medium break-words">
+                {index + 1}. {currentItems[index]?.label || "Sans libellé"}
               </span>
               <Button
                 type="button"
@@ -178,7 +193,9 @@ export function TemplateEditor({ initial }: { initial?: Fields }) {
                 <Trash2 className="size-4" />
               </Button>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div
+              className={reordering ? "hidden" : "grid gap-4 sm:grid-cols-2"}
+            >
               <label className="text-sm sm:col-span-2">
                 Libellé
                 <input

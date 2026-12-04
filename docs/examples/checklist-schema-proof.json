@@ -1,0 +1,40 @@
+{
+  "indexes": [
+    {
+      "indexname": "AccountAccess_active_account_employee_key",
+      "indexdef": "CREATE UNIQUE INDEX \"AccountAccess_active_account_employee_key\" ON public.\"AccountAccess\" USING btree (\"accountId\", \"employeeId\") WHERE (\"revokedAt\" IS NULL)"
+    },
+    {
+      "indexname": "Checklist_active_employee_type_key",
+      "indexdef": "CREATE UNIQUE INDEX \"Checklist_active_employee_type_key\" ON public.\"Checklist\" USING btree (\"employeeId\", type) WHERE ((type = ANY (ARRAY['ONBOARDING'::\"ChecklistType\", 'OFFBOARDING'::\"ChecklistType\"])) AND (status = ANY (ARRAY['PENDING'::\"ChecklistStatus\", 'IN_PROGRESS'::\"ChecklistStatus\"])))"
+    },
+    {
+      "indexname": "Checklist_active_other_template_key",
+      "indexdef": "CREATE UNIQUE INDEX \"Checklist_active_other_template_key\" ON public.\"Checklist\" USING btree (\"employeeId\", \"templateId\") WHERE ((type = 'OTHER'::\"ChecklistType\") AND (status = ANY (ARRAY['PENDING'::\"ChecklistStatus\", 'IN_PROGRESS'::\"ChecklistStatus\"])))"
+    },
+    {
+      "indexname": "EquipmentAssignment_active_equipment_key",
+      "indexdef": "CREATE UNIQUE INDEX \"EquipmentAssignment_active_equipment_key\" ON public.\"EquipmentAssignment\" USING btree (\"equipmentId\") WHERE (\"returnedAt\" IS NULL)"
+    },
+    {
+      "indexname": "Invitation_pending_email_key",
+      "indexdef": "CREATE UNIQUE INDEX \"Invitation_pending_email_key\" ON public.\"Invitation\" USING btree (email) WHERE ((\"acceptedAt\" IS NULL) AND (\"revokedAt\" IS NULL))"
+    },
+    {
+      "indexname": "License_active_subscription_employee_key",
+      "indexdef": "CREATE UNIQUE INDEX \"License_active_subscription_employee_key\" ON public.\"License\" USING btree (\"subscriptionId\", \"employeeId\") WHERE (\"revokedAt\" IS NULL)"
+    }
+  ],
+  "checks": [
+    {
+      "conname": "Attachment_exactly_one_parent_check",
+      "convalidated": true,
+      "definition": "CHECK ((num_nonnulls(\"invoiceId\", \"ticketId\", \"equipmentId\", \"softwareId\", \"ticketCommentId\") = 1))"
+    },
+    {
+      "conname": "ChecklistItem_at_most_one_source_check",
+      "convalidated": true,
+      "definition": "CHECK ((num_nonnulls(\"sourceLicenseId\", \"sourceAccessId\") <= 1))"
+    }
+  ]
+}

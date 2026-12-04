@@ -50,7 +50,7 @@ export async function checklistAction(
     const { user, session } = await requireUser({
       headers: await headers(),
       permission: {
-        action: operation === "template" ? "update" : "update",
+        action: "update",
         resource:
           operation === "template" ? "checklistTemplates" : "checklists",
       },

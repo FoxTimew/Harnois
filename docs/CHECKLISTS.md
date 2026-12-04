@@ -6,6 +6,10 @@ Les tâches reprennent les droits de leur domaine : un technicien manipule le
 matériel et les tâches manuelles ; ADMIN/IT_MANAGER manipulent licences, accès
 et invitations ; seul ADMIN désactive Harnois après preuve récente.
 
+Pour déplacer les tâches d’un modèle, « Réordonner les tâches » replie les champs
+et laisse les libellés, poignées et boutons Monter/Descendre visibles. Le clavier
+et le toucher utilisent ces boutons ; « Modifier les champs » revient à l’édition.
+
 ## Verrous et concurrence
 
 Ordre des acquisitions nouvelles dans une transaction métier :

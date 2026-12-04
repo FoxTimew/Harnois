@@ -23,12 +23,13 @@ export default async function Page({
     if (e instanceof ServiceError && e.status === 404) notFound();
     throw e;
   }
+  const mfa = await new MfaService().status(actor);
   return (
     <ChecklistView
-      key={`${data.id}:${data.version}`}
+      key={`${data.id}:${data.version}:${mfa.recent}`}
       data={data}
       options={await checklistActionOptions(getDb(), actor)}
-      initialMfa={await new MfaService().status(actor)}
+      initialMfa={mfa}
     />
   );
 }

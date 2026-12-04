@@ -92,7 +92,7 @@ export function evidenceFor(
 ): Evidence {
   const parsed = evidenceSchema.safeParse(previous);
   const evidence = parsed.success ? parsed.data : {};
-  if (evidence.ids?.length || action === "INVITE_EMPLOYEE") return evidence;
+  if (action === "INVITE_EMPLOYEE") return evidence;
   const ids =
     action === "ASSIGN_EQUIPMENT"
       ? state.assignments.map((a) => a.id)

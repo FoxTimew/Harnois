@@ -52,8 +52,11 @@ function useAction() {
     setPending(true);
     try {
       const result = await checklistAction(kind, input);
-      if (result.error) setError(actionMessage(result.error));
-      else {
+      if (result.error) {
+        setError(actionMessage(result.error));
+        toast.error(actionMessage(result.error));
+        router.refresh();
+      } else {
         toast.success(result.success);
         router.refresh();
       }

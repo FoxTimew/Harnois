@@ -28,6 +28,7 @@ import { checklistEvent } from "@/server/checklists/events";
 import {
   checklistTransaction,
   assertVersion,
+  assertActiveChecklistScope,
 } from "@/server/checklists/transaction";
 import { ServiceError } from "./errors";
 
@@ -86,6 +87,11 @@ export async function launchChecklist(
         role: { in: ["ADMIN", "IT_MANAGER", "TECHNICIAN"] },
       },
       select: { id: true, role: true },
+    });
+    await assertActiveChecklistScope(tx, {
+      employeeId: employee.id,
+      type: template.type,
+      templateId: template.id,
     });
     const checklist = await tx.checklist.create({
       data: {
@@ -372,6 +378,7 @@ export async function mutateChecklist(
         );
         if (row.status !== "DONE" || !item)
           throw new ServiceError("INVALID_STATUS_TRANSITION", 409);
+        await assertActiveChecklistScope(tx, row);
         await tx.checklistItem.update({
           where: { id: item.id },
           data: {

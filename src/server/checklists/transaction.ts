@@ -62,3 +62,26 @@ export function assertVersion(
   if (!row || row.version !== version)
     throw new ServiceError("STALE_RECORD", 409);
 }
+
+/** The shared staff/employee lock makes this check atomic with the write; indexes remain the DB guarantee. */
+export async function assertActiveChecklistScope(
+  tx: Prisma.TransactionClient,
+  row: {
+    employeeId: string;
+    type: "ONBOARDING" | "OFFBOARDING" | "OTHER";
+    templateId: string | null;
+    id?: string;
+  },
+) {
+  const existing = await tx.checklist.findFirst({
+    where: {
+      employeeId: row.employeeId,
+      type: row.type,
+      status: { in: ["PENDING", "IN_PROGRESS"] },
+      ...(row.type === "OTHER" ? { templateId: row.templateId } : {}),
+      ...(row.id ? { id: { not: row.id } } : {}),
+    },
+    select: { id: true },
+  });
+  if (existing) throw new ServiceError("ACTIVE_CHECKLIST_EXISTS", 409);
+}

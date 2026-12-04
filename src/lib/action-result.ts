@@ -138,6 +138,10 @@ export function actionMessage(code: string, details?: Record<string, number>) {
       "Le fichier CSV est invalide. Vérifiez ses colonnes et son encodage.",
     FORBIDDEN: "Vous n’avez pas les droits nécessaires.",
     UNAUTHENTICATED: "Votre session a expiré. Reconnectez-vous.",
+    EMAIL_DELIVERY_FAILED:
+      "L’invitation est enregistrée, mais son envoi a échoué. La tâche reste à faire ; réessayez l’envoi.",
+    EMAIL_TRANSPORT_UNAVAILABLE:
+      "L’envoi d’emails n’est pas configuré. Contactez un administrateur.",
     REAUTHENTICATION_REQUIRED:
       "Confirmez à nouveau votre identité avant de continuer.",
     SELF_CHANGE_FORBIDDEN:
