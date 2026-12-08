@@ -385,37 +385,34 @@ it("rejects false completion, shows changed reality and retains historical DONE"
     discrepancy: true,
   });
 });
-it("commits invitations before email, leaves failures pending and never exposes a token", async () => {
+it("commits queued invitations and keeps the checklist pending without exposing tokens", async () => {
   const s = await checklistFixture(f, { actions: ["INVITE_EMPLOYEE", null] }),
     [item] = await items(s.checklist.id);
-  await expect(
-    executeChecklistAction(
-      f.db,
-      s.actor,
-      { id: item.id, version: 1, confirmed: true },
-      async () => {
-        expect(
-          await f.db.invitation.count({ where: { employeeId: s.employee.id } }),
-        ).toBe(1);
-        throw new Error("Transport unavailable");
-      },
-    ),
-  ).rejects.toThrow("Transport unavailable");
-  expect(
-    (await f.db.checklistItem.findUniqueOrThrow({ where: { id: item.id } }))
-      .isDone,
-  ).toBe(false);
-  const result = await executeChecklistAction(
-    f.db,
-    s.actor,
-    { id: item.id, version: 2, confirmed: true },
-    async () => {},
-  );
+  const result = await executeChecklistAction(f.db, s.actor, {
+    id: item.id,
+    version: 1,
+    confirmed: true,
+  });
   expect(Object.keys(result)).toEqual(["id"]);
   expect(
     (await f.db.checklistItem.findUniqueOrThrow({ where: { id: item.id } }))
       .isDone,
-  ).toBe(true);
+  ).toBe(false);
+  expect(
+    await f.db.notification.findFirst({
+      where: { recipient: s.employee.email, event: "INVITATION" },
+    }),
+  ).toMatchObject({
+    status: "FAILED",
+    error: "SMTP_NOT_CONFIGURED",
+    attempts: 0,
+  });
+  const second = await executeChecklistAction(f.db, s.actor, {
+    id: item.id,
+    version: 2,
+    confirmed: true,
+  });
+  expect(Object.keys(second)).toEqual(["id"]);
   expect(
     await f.db.invitation.count({
       where: { employeeId: s.employee.id, revokedAt: { not: null } },

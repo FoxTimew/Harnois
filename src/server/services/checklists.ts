@@ -189,7 +189,7 @@ export async function assertItemActionAccess(
 /** Evaluate ALL required tasks against current state, including stale action evidence. */
 export async function completeChecklistIfReady(
   tx: Prisma.TransactionClient,
-  actor: Actor,
+  actor: Pick<Actor, "userId">,
   id: string,
   confirmOptional: boolean,
 ) {
@@ -228,7 +228,7 @@ export async function completeChecklistIfReady(
 }
 export async function startChecklistIfNeeded(
   tx: Prisma.TransactionClient,
-  actor: Actor,
+  actor: Pick<Actor, "userId">,
   id: string,
 ) {
   const updated = await tx.checklist.updateMany({

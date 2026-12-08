@@ -5,7 +5,8 @@ import {
   type ChecklistEventMetadata,
 } from "@/lib/checklist-events";
 import { writeAudit } from "@/server/services/audit";
-/** Durable domain events; phase 11 will consume the named assignment/overdue events. */
+import { checklistNotifications } from "@/server/notifications/events";
+/** Domain event and notification are committed in the same transaction. */
 export async function checklistEvent(
   tx: Prisma.TransactionClient,
   input: {
@@ -34,7 +35,10 @@ export async function checklistEvent(
     }))
   )
     return;
-  await tx.checklistEvent.create({ data: { ...input, metadata } });
+  const event = await tx.checklistEvent.create({
+    data: { ...input, metadata },
+  });
+  await checklistNotifications(tx, event);
   if (input.type !== "ITEM_COMMENTED")
     await writeAudit(tx, {
       action: `CHECKLIST_${input.type}`,

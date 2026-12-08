@@ -146,7 +146,7 @@ describe("authentication security boundaries", () => {
       (await f.send("/unlink-account", { accountId: "any" }, cookie)).status,
     ).toBe(403);
   });
-  it("starts with only four variables and refuses missing SMTP without leaking account existence", async () => {
+  it("starts with only four variables and durably fails email without leaking account existence", async () => {
     const auth = createAuth({ db: f.db, env: f.env });
     const user = await f.user();
     for (const email of [user.email, f.email()]) {
@@ -154,9 +154,17 @@ describe("authentication security boundaries", () => {
         f.request("/request-password-reset", { email }),
         auth,
       );
-      expect(result.status).toBe(503);
-      expect((await result.json()).code).toBe("EMAIL_TRANSPORT_UNAVAILABLE");
+      expect(result.status).toBe(200);
     }
+    expect(
+      await f.db.notification.findFirst({
+        where: { userId: user.id, event: "PASSWORD_RESET" },
+      }),
+    ).toMatchObject({
+      status: "FAILED",
+      error: "SMTP_NOT_CONFIGURED",
+      attempts: 0,
+    });
   });
   it("does not log emails, passwords or invitation tokens on failed creation", async () => {
     const output: unknown[][] = [];

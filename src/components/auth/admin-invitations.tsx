@@ -55,11 +55,13 @@ export function AdminInvitations({
               if (result.error) setMessage(authErrorMessage(result.error));
               else {
                 setSuccess(true);
-                setMessage("Invitation envoyée. Le lien est valable 7 jours.");
+                setMessage(
+                  "Invitation créée ; envoi programmé. Le lien est valable 7 jours.",
+                );
                 reset();
               }
             } catch {
-              setMessage("L’invitation n’a pas pu être envoyée. Réessayez.");
+              setMessage("L’invitation n’a pas pu être créée. Réessayez.");
             }
           }),
         )}
@@ -125,7 +127,7 @@ export function AdminInvitations({
         </p>
         <FormMessage success={success}>{message}</FormMessage>
         <Button className="w-full" disabled={pending || isSubmitting}>
-          Envoyer l’invitation
+          Créer l’invitation
         </Button>
       </form>
       <section>

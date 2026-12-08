@@ -197,7 +197,11 @@ describe("MFA services and HTTP gates on real PostgreSQL", () => {
       f.env.ENCRYPTION_KEY,
     ])
       expect(audit).not.toContain(value);
-    expect(f.messages.at(-1)?.template).toBe("security");
+    expect(
+      await f.db.notification.count({
+        where: { userId: actor.userId, event: "FACTOR_ADDED" },
+      }),
+    ).toBe(2);
   });
   it("rejects replayed/out-of-window TOTP and serializes simultaneous verification", async () => {
     const { actor } = await identity("ADMIN");
@@ -593,30 +597,28 @@ describe("MFA services and HTTP gates on real PostgreSQL", () => {
       code: "UNAUTHENTICATED",
     });
   });
-  it("commits before notification and records mail failure without undoing the action", async () => {
+  it("queues security in the factor transaction and records missing SMTP without undoing it", async () => {
     const { actor } = await identity("ADMIN");
-    const failingMail = new MfaService({
-      db: f.db,
-      env: f.env,
-      now: () => now,
-      mail: async () => {
-        expect(
-          await f.db.totpFactor.count({
-            where: { userId: actor.userId, confirmedAt: { not: null } },
-          }),
-        ).toBe(1);
-        throw new Error("private SMTP details");
-      },
-    });
-    const { secret } = await failingMail.startTotp(actor, {});
-    await expect(
-      failingMail.confirmTotp(actor, { code: await token(secret) }),
-    ).resolves.toMatchObject({ verified: true });
+    const { secret } = await service.startTotp(actor, {});
+    await service.confirmTotp(actor, { code: await token(secret) });
     expect(
-      await f.db.auditLog.count({
-        where: { userId: actor.userId, action: "MFA_NOTIFICATION_FAILED" },
+      await f.db.totpFactor.count({
+        where: { userId: actor.userId, confirmedAt: { not: null } },
       }),
     ).toBe(1);
+    expect(
+      await f.db.notification.findFirst({
+        where: {
+          userId: actor.userId,
+          channel: "EMAIL",
+          event: "FACTOR_ADDED",
+        },
+      }),
+    ).toMatchObject({
+      status: "FAILED",
+      error: "SMTP_NOT_CONFIGURED",
+      attempts: 0,
+    });
   });
   it("exposes only explicit MFA endpoints, rejects CSRF and keeps sensitive responses uncached", async () => {
     const { actor, user, session } = await identity("ADMIN");

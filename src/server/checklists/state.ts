@@ -8,6 +8,8 @@ export const evidenceSchema = z
     ids: z.array(z.string()).optional(),
     invitationId: z.string().optional(),
     mailAccepted: z.boolean().optional(),
+    queuedVersion: z.number().int().optional(),
+    confirmOptional: z.boolean().optional(),
     at: z.iso.datetime().optional(),
   })
   .strict();
@@ -154,7 +156,10 @@ export function realActionState(
           ? "Compte Harnois actif"
           : ok
             ? "Invitation valide ; envoi accepté"
-            : "Aucun compte actif ou envoi d’invitation valide confirmé",
+            : evidence.invitationId &&
+                state.invitationIds.includes(evidence.invitationId)
+              ? "Envoi programmé ; en attente de confirmation du worker"
+              : "Aucun compte actif ou envoi d’invitation valide confirmé",
       };
     }
     case "ASSIGN_EQUIPMENT":

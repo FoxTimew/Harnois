@@ -1,7 +1,6 @@
 import "server-only";
 import { assertPermission } from "@/server/auth/permissions";
 import { createHash } from "node:crypto";
-import { isIP } from "node:net";
 import { generateSecret, generateURI, verify as verifyTotp } from "otplib";
 import QRCode from "qrcode";
 import { verifyPassword } from "better-auth/crypto";
@@ -46,7 +45,8 @@ import {
 import { encryptSecret, decryptSecret } from "@/server/crypto";
 import { getDb } from "@/server/db";
 import { getServerEnv, type ServerEnv } from "@/server/env";
-import { sendEmail, type EmailSender } from "@/server/mail";
+import type { EmailSender } from "@/server/mail";
+import { queueSecurity } from "@/server/notifications/events";
 import type { SecurityNotice } from "@/server/mail/templates";
 import { writeAudit } from "./audit";
 import { ServiceError } from "./errors";
@@ -84,7 +84,6 @@ export function webAuthnUserId(userId: string) {
 export class MfaService {
   readonly db: PrismaClient;
   readonly env: ServerEnv;
-  private readonly mail: EmailSender;
   private readonly clock: () => Date;
   constructor(
     dependencies: {
@@ -96,8 +95,6 @@ export class MfaService {
   ) {
     this.db = dependencies.db ?? getDb();
     this.env = dependencies.env ?? getServerEnv();
-    this.mail =
-      dependencies.mail ?? ((message) => sendEmail(message, this.env));
     this.clock = dependencies.now ?? (() => new Date());
   }
   private async lock(tx: Tx, userIds: string[]) {
@@ -120,39 +117,21 @@ export class MfaService {
           now,
         );
         assertMfaAccess(context, access);
-        return operation(tx, context, now);
+        const result = await operation(tx, context, now);
+        if ("data" in result && result.notification)
+          await queueSecurity(
+            tx,
+            result.notification.userId,
+            result.notification.event,
+            now,
+            this.env,
+          );
+        return result;
       },
       { timeout: 15_000 },
     );
     if ("error" in result) throw result.error;
-    if (result.notification) await this.notify(result.notification, actor.ip);
     return result.data;
-  }
-  private async notify(notification: Notification, ip?: string) {
-    try {
-      await this.mail({
-        to: notification.email,
-        template: "security",
-        url: `${this.env.BETTER_AUTH_URL}/profile/security`,
-        notice: {
-          event: notification.event,
-          at: this.clock().toISOString(),
-          ip:
-            ip === "local-cli"
-              ? "opération locale, non applicable"
-              : ip && isIP(ip)
-                ? ip
-                : "indisponible",
-        },
-      });
-    } catch {
-      await writeAudit(this.db, {
-        action: "MFA_NOTIFICATION_FAILED",
-        userId: notification.userId,
-        entityType: "Mfa",
-        entityId: notification.userId,
-      });
-    }
   }
   private notice(
     context: MfaContext,
@@ -826,7 +805,7 @@ export class MfaService {
   }
   async resetByAdmin(actor: MfaActor, input: unknown) {
     const { email } = resetMfaSchema.parse(input);
-    const notification = await this.db.$transaction(async (tx) => {
+    await this.db.$transaction(async (tx) => {
       const target = await tx.user.findUnique({ where: { email } });
       if (!target) throw new ServiceError("USER_NOT_FOUND", 404);
       if (target.id === actor.userId)
@@ -841,30 +820,20 @@ export class MfaService {
       assertMfaAccess(context, { fresh: true });
       assertPermission(context.user, "users:reset-mfa", "users");
       await this.reset(tx, target.id, actor.userId);
-      return {
-        userId: target.id,
-        email: target.email,
-        event: "mfa-reset" as const,
-      };
+      await queueSecurity(tx, target.id, "mfa-reset", this.clock(), this.env);
     });
-    await this.notify(notification, actor.ip);
     return { reset: true };
   }
   /** Local operator only; never expose this method in an HTTP dispatch table. */
   async resetFromCli(emailInput: unknown) {
     const email = emailSchema.parse(emailInput);
-    const notification = await this.db.$transaction(async (tx) => {
+    await this.db.$transaction(async (tx) => {
       const target = await tx.user.findUnique({ where: { email } });
       if (!target) throw new ServiceError("USER_NOT_FOUND", 404);
       await this.lock(tx, [target.id]);
       await this.reset(tx, target.id);
-      return {
-        userId: target.id,
-        email: target.email,
-        event: "mfa-reset" as const,
-      };
+      await queueSecurity(tx, target.id, "mfa-reset", this.clock(), this.env);
     });
-    await this.notify(notification, "local-cli");
     return { reset: true };
   }
 }

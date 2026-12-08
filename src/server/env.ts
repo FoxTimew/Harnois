@@ -35,6 +35,14 @@ const serverEnvSchema = z
     ),
     BREVO_EMAIL_FROM_NAME: optionalString,
     BREVO_SMS_SENDER: optionalString,
+    SMS_PROVIDER: z.enum(["none", "brevo"]).default("none"),
+    NOTIFICATION_RETENTION_DAYS: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(3650)
+      .default(90),
+    WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(4).default(2),
     SMTP_HOST: optionalString,
     SMTP_PORT: z.preprocess(
       (value) => (value === "" ? undefined : value),
@@ -85,6 +93,15 @@ const serverEnvSchema = z
     POSTGRES_PORT: port.optional(),
   })
   .superRefine((env, ctx) => {
+    if (env.SMS_PROVIDER === "brevo") {
+      for (const key of ["BREVO_API_KEY", "BREVO_SMS_SENDER"] as const)
+        if (!env[key])
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: "Incomplete SMS configuration",
+          });
+    }
     if (!z.url().safeParse(env.BETTER_AUTH_URL).success) return;
     const authUrl = new URL(env.BETTER_AUTH_URL);
     if (

@@ -2,21 +2,10 @@ import "server-only";
 import type { PrismaClient, Prisma } from "@/generated/prisma/client";
 import { executeChecklistSchema } from "@/lib/checklist-validation";
 import { serviceAccess, type Actor } from "@/server/auth/service-access";
-import {
-  assertMailConfigured,
-  sendEmail,
-  type EmailSender,
-} from "@/server/mail";
-import { getServerEnv } from "@/server/env";
 import { consumeRateLimit, privateRateKey } from "@/server/auth/rate-limit";
 import { checklistTransaction, assertVersion } from "./transaction";
 import { checklistActive } from "./policy";
-import {
-  employeeActionState,
-  realActionState,
-  type Evidence,
-  evidenceSchema,
-} from "./state";
+import { employeeActionState, realActionState, type Evidence } from "./state";
 import { checklistEvent } from "./events";
 import {
   checklistEmployee,
@@ -40,9 +29,9 @@ import { mutateUserInTransaction } from "@/server/services/users";
 import { insertInvitation } from "@/server/services/invitations";
 import { ServiceError } from "@/server/services/errors";
 
-async function markActionDone(
+export async function markActionDone(
   tx: Prisma.TransactionClient,
-  actor: Actor,
+  actor: Pick<Actor, "userId">,
   itemId: string,
   evidence: Evidence,
   confirmOptional: boolean,
@@ -90,7 +79,6 @@ export async function executeChecklistAction(
   db: PrismaClient,
   actor: Actor,
   input: unknown,
-  mail?: EmailSender,
 ) {
   const data = executeChecklistSchema.parse(input);
   await serviceAccess(db, actor, { action: "update", resource: "checklists" });
@@ -197,7 +185,6 @@ export async function executeChecklistAction(
           });
           if (employee.status === "LEFT")
             throw new ServiceError("EMPLOYEE_UNAVAILABLE", 409);
-          if (!mail) assertMailConfigured(getServerEnv());
           if (
             !(await consumeRateLimit(
               tx,
@@ -232,6 +219,8 @@ export async function executeChecklistAction(
               actionEvidence: {
                 invitationId: sent.invitation.id,
                 mailAccepted: false,
+                queuedVersion: item.version + 1,
+                confirmOptional: data.confirmOptional,
                 at: evidence.at!,
               },
             },
@@ -254,35 +243,6 @@ export async function executeChecklistAction(
       return { id: item.checklistId, mail: null };
     },
   );
-  if (pending.mail) {
-    // Neither token nor address is returned to the browser or written to an event/log.
-    await (mail ?? sendEmail)({
-      to: pending.mail.email,
-      template: "invitation",
-      url: `${getServerEnv().BETTER_AUTH_URL}/invitation/${pending.mail.token}`,
-    });
-    await checklistTransaction(db, actor, employeeId, async (tx) => {
-      const item = await tx.checklistItem.findUniqueOrThrow({
-        where: { id: data.id },
-        include: { checklist: true },
-      });
-      const evidence = evidenceSchema.safeParse(item.actionEvidence);
-      if (
-        !checklistActive(item.checklist.status) ||
-        !evidence.success ||
-        evidence.data.invitationId !== pending.mail!.invitationId
-      )
-        return;
-      await assertItemActionAccess(tx, actor, item);
-      await markActionDone(
-        tx,
-        actor,
-        item.id,
-        { ...evidence.data, mailAccepted: true },
-        data.confirmOptional,
-      );
-    });
-  }
   return { id: pending.id };
 }
 
