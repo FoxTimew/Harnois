@@ -11,7 +11,10 @@ services:
       - /tmp/harnois-uploads:size=100663296,uid=1000,gid=1000,mode=0700,noexec,nosuid
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:?APP_PORT required}:3000"
-    environment:
+    environment: &app-environment
+      SMS_PROVIDER: ${SMS_PROVIDER:-none}
+      NOTIFICATION_RETENTION_DAYS: ${NOTIFICATION_RETENTION_DAYS:-90}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
       TRUSTED_PROXY_IP_HEADER: ${TRUSTED_PROXY_IP_HEADER:-none}
       ASSET_TAG_PREFIX: ${ASSET_TAG_PREFIX:-HRN}
       UPLOAD_TMP_DIR: /tmp/harnois-uploads
@@ -51,6 +54,27 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+
+  worker:
+    build:
+      context: .
+      target: runtime
+    # Direct child of init: SIGTERM must reach Node, without npm's shell wrapper.
+    command: ["node", ".next/worker/worker.mjs"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    networks: [default, storage]
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+      s3-bucket:
+        condition: service_completed_successfully
+    healthcheck:
+      disable: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
 
   db:
     image: postgres:17.10-bookworm@sha256:9b18b78397054fce88a9552e9d5a3ad5bb7fd258c5b3cc1c5028e46373d6ea8f

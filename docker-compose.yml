@@ -14,7 +14,10 @@ services:
       - .:/app
       - app-modules:/app/node_modules
       - app-next:/app/.next
-    environment:
+    environment: &app-environment
+      SMS_PROVIDER: ${SMS_PROVIDER:-none}
+      NOTIFICATION_RETENTION_DAYS: ${NOTIFICATION_RETENTION_DAYS:-90}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
       TRUSTED_PROXY_IP_HEADER: ${TRUSTED_PROXY_IP_HEADER:-none}
       ASSET_TAG_PREFIX: ${ASSET_TAG_PREFIX:-HRN}
       UPLOAD_TMP_DIR: /tmp/harnois-uploads
@@ -45,6 +48,30 @@ services:
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-}
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      s3-bucket:
+        condition: service_completed_successfully
+
+  worker:
+    build:
+      context: .
+      target: development
+    command:
+      [
+        "sh",
+        "-c",
+        "node node_modules/prisma/build/index.js generate && exec node --conditions=react-server --import tsx src/server/worker/index.ts",
+      ]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    networks: [default, storage]
+    environment: *app-environment
+    volumes:
+      - .:/app
+      - app-modules:/app/node_modules
     depends_on:
       db:
         condition: service_healthy
