@@ -2,6 +2,9 @@
 
 Données fictives, Chromium dans l'image applicative de production. Chaque vue
 existe avec le suffixe `mobile` (375 px) et `desktop` (1280 px).
+Les panneaux ouverts sont capturés dans la fenêtre visible ; les autres vues sont
+déroulées sur toute la page. Sur ces captures longues, la barre mobile fixe apparaît
+une fois à la hauteur de la fenêtre initiale (812 px), comme l'enregistre Chromium.
 
 - [Cloche mobile](bell-mobile.png) · [bureau](bell-desktop.png)
 - [Notifications mobile](notifications-mobile.png) · [bureau](notifications-desktop.png)

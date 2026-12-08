@@ -86,6 +86,10 @@ async function notification(
   });
 }
 async function shot(page: Page, name: string) {
+  await page.evaluate(() =>
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" }),
+  );
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect
     .poll(() =>
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -93,7 +97,7 @@ async function shot(page: Page, name: string) {
     .toBe(true);
   await page.screenshot({
     path: `docs/screenshots/phase11/${name}-${test.info().project.name}.png`,
-    fullPage: true,
+    fullPage: !["bell", "retry-confirmation"].includes(name),
   });
 }
 test("bell, preferences, admin history and protected retry", async ({
