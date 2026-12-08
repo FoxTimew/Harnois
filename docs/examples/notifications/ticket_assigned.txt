@@ -1,0 +1,10 @@
+Harnois
+
+Ticket attribué
+Ticket #3
+Type : Demande
+Priorité : Haute
+Date : 8 déc. 2026, 14:14
+
+Ouvrir : http://localhost:3042/tickets/cmxeq181q0002gcu2f3wv4nrl
+Préférences : http://localhost:3042/profile/notifications

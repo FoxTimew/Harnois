@@ -1,3 +1,5 @@
+import { waitForBrowserMfaClock } from "../fixtures/browser-session";
+import { cleanupBrowserNotifications } from "../fixtures/browser-notifications";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { test, expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
@@ -59,6 +61,7 @@ test.afterEach(async () => {
       ],
     },
   });
+  await cleanupBrowserNotifications(db, [userId]);
   await db.user.delete({ where: { id: userId } });
 });
 test.afterAll(async () => {
@@ -144,6 +147,7 @@ test("forced WebAuthn setup, login verification, second key and removal", async 
     path: `docs/screenshots/phase02/security-${info.project.name}.png`,
     fullPage: true,
   });
+  await waitForBrowserMfaClock(db, userId);
   await cdp.send("WebAuthn.removeVirtualAuthenticator", { authenticatorId });
   await cdp.send("WebAuthn.addVirtualAuthenticator", {
     options: {
@@ -245,10 +249,13 @@ test("TOTP setup, recovery login, low-code warning and regeneration", async ({
       (
         await page.request.post("/api/mfa/recovery/verify", {
           data: { code },
-          headers: { origin: "http://localhost:3041" },
+          headers: {
+            origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+          },
         })
       ).ok(),
     ).toBe(true);
+  await waitForBrowserMfaClock(db, userId);
   await page.reload();
   await expect(page.getByText("3 code(s) disponible(s).")).toBeVisible();
   await expect(page.getByText(/Il vous reste peu de codes/)).toBeVisible();
@@ -261,7 +268,9 @@ test("TOTP setup, recovery login, low-code warning and regeneration", async ({
   ).toHaveCount(10);
   const oldCode = await page.request.post("/api/mfa/recovery/verify", {
     data: { code: codes[9] },
-    headers: { origin: "http://localhost:3041" },
+    headers: {
+      origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+    },
   });
   expect(oldCode.status()).toBe(400);
   await noOverflow(page);
@@ -282,7 +291,9 @@ test("promotion blocks public pages and Server Actions at the next request", asy
     (
       await page.request.post("/api/auth/change-password", {
         data: { currentPassword: password, newPassword: password },
-        headers: { origin: "http://localhost:3041" },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+        },
       })
     ).status(),
   ).toBe(403);

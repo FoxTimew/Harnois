@@ -2,6 +2,7 @@ name: harnois
 
 services:
   app:
+    image: &application-image ${COMPOSE_PROJECT_NAME:-harnois}-app
     build:
       context: .
       target: development
@@ -55,6 +56,7 @@ services:
         condition: service_completed_successfully
 
   worker:
+    image: *application-image
     build:
       context: .
       target: development

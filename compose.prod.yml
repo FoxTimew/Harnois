@@ -2,6 +2,7 @@ name: harnois-production
 
 services:
   app:
+    image: &application-image ${COMPOSE_PROJECT_NAME:-harnois-production}-app
     build:
       context: .
       target: runtime
@@ -56,6 +57,7 @@ services:
       - ALL
 
   worker:
+    image: *application-image
     build:
       context: .
       target: runtime

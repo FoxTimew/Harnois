@@ -11,3 +11,6 @@ next-env.d.ts
 test-results
 playwright-report
 coverage
+
+# Preserve the actual HTML received by Mailpit.
+docs/examples/notifications/*.html

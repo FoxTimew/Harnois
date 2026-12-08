@@ -1,0 +1,8 @@
+{
+  "smtpDataObserved": true,
+  "stopElapsedMs": 7944,
+  "notificationStatus": "SENT",
+  "attempts": 1,
+  "heartbeat": "STOPPED",
+  "stoppedLogged": true
+}

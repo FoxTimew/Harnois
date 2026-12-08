@@ -1,3 +1,4 @@
+import { cleanupBrowserNotifications } from "../fixtures/browser-notifications";
 import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -9,7 +10,7 @@ const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
   log: [],
 });
-const origin = "http://localhost:3041",
+const origin = process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
   password = "Checklist-browser-password-42";
 let employeeId: string,
   templateId: string,
@@ -438,6 +439,7 @@ test.afterEach(async () => {
   await db.subscription.deleteMany({ where: { id: subscriptionId } });
   await db.softwarePlan.deleteMany({ where: { id: planId } });
   await db.software.deleteMany({ where: { id: softwareId } });
+  await cleanupBrowserNotifications(db, userIds);
   await db.user.deleteMany({ where: { id: { in: userIds } } });
   await db.employee.deleteMany({ where: { id: employeeId } });
   users.clear();
