@@ -66,7 +66,9 @@ export function createS3Storage(config: {
     },
     async delete(key) {
       try {
-        await client.send(new DeleteObjectCommand(target(key)));
+        await client.send(new DeleteObjectCommand(target(key)), {
+          abortSignal: AbortSignal.timeout(15000),
+        });
       } catch {
         throw new ServiceError("STORAGE_UNAVAILABLE", 503);
       }
