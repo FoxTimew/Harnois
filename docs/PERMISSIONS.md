@@ -1,6 +1,6 @@
 # Permissions de Harnois
 
-Matrice de phase 03, complétée jusqu’à la phase 09. Source exécutable : `src/server/auth/permissions.ts`.
+Matrice de phase 03, complétée jusqu’à la phase 10. Source exécutable : `src/server/auth/permissions.ts`.
 `can(user, action, resource)` est réservé au serveur ; un utilisateur inactif,
 une action inconnue ou une ressource inconnue sont refusés.
 
@@ -15,27 +15,39 @@ employé. EMPLOYEE doit être lié ; le demandeur est fixé côté serveur.
 Les notes internes et leurs fichiers sont invisibles à EMPLOYEE, même par URL.
 Archiver un ticket signifie le clôturer selon la machine à états, jamais le supprimer.
 
-| Ressource     | ADMIN          | IT_MANAGER                       | TECHNICIAN     | EMPLOYEE                     |
-| ------------- | -------------- | -------------------------------- | -------------- | ---------------------------- |
-| categories    | R C U A        | R C U A                          | R              | —                            |
-| suppliers     | R C U A        | R C U A                          | R              | —                            |
-| organizations | R C U A        | R C U A                          | R              | —                            |
-| employees     | R C U A        | R C U A                          | R              | R propre                     |
-| equipment     | R C U A        | R C U A                          | R C U A        | R propre                     |
-| assignments   | R C U A        | R C U A                          | R C U A        | R propre                     |
-| software      | R C U A        | R C U A                          | R              | —                            |
-| subscriptions | R C U A        | R C U A                          | R opérationnel | —                            |
-| licenses      | R C U A        | R C U A                          | R              | R propre                     |
-| accounts      | R C U A        | R C U A                          | R              | R propre                     |
-| invoices      | R C U A        | R C U A                          | —              | —                            |
-| tickets       | R C U A        | R C U A                          | R C U A        | R propre, C avec employé lié |
-| checklists    | R C U A        | R C U A                          | R C U A        | —                            |
-| notifications | R destinataire | R destinataire                   | R destinataire | R destinataire               |
-| users         | R U A          | —                                | —              | —                            |
-| invitations   | R C A          | R C A pour TECHNICIAN / EMPLOYEE | —              | —                            |
-| audit         | R, export      | R, export métier                 | —              | —                            |
+| Ressource          | ADMIN          | IT_MANAGER                       | TECHNICIAN     | EMPLOYEE                     |
+| ------------------ | -------------- | -------------------------------- | -------------- | ---------------------------- |
+| categories         | R C U A        | R C U A                          | R              | —                            |
+| suppliers          | R C U A        | R C U A                          | R              | —                            |
+| organizations      | R C U A        | R C U A                          | R              | —                            |
+| employees          | R C U A        | R C U A                          | R              | R propre                     |
+| equipment          | R C U A        | R C U A                          | R C U A        | R propre                     |
+| assignments        | R C U A        | R C U A                          | R C U A        | R propre                     |
+| software           | R C U A        | R C U A                          | R              | —                            |
+| subscriptions      | R C U A        | R C U A                          | R opérationnel | —                            |
+| licenses           | R C U A        | R C U A                          | R              | R propre                     |
+| accounts           | R C U A        | R C U A                          | R              | R propre                     |
+| invoices           | R C U A        | R C U A                          | —              | —                            |
+| tickets            | R C U A        | R C U A                          | R C U A        | R propre, C avec employé lié |
+| checklists         | R C U A        | R C U A                          | R C U A        | —                            |
+| checklistTemplates | R C U A        | R C U A                          | —              | —                            |
+| notifications      | R destinataire | R destinataire                   | R destinataire | R destinataire               |
+| users              | R U A          | —                                | —              | —                            |
+| invitations        | R C A          | R C A pour TECHNICIAN / EMPLOYEE | —              | —                            |
+| audit              | R, export      | R, export métier                 | —              | —                            |
 
 ## Capacités particulières
+
+- Phase 10 : `checklists:export` autorise toute l’équipe IT ; `checklists:reopen`
+  et `checklists:reschedule` autorisent ADMIN/IT_MANAGER. Les actions liées gardent
+  les droits de leur domaine, y compris preuve récente pour désactiver Harnois.
+- TECHNICIAN peut consulter les choix minimaux de modèles actifs pour lancer une
+  checklist, sans lire ou modifier l’éditeur de modèles. Il voit les échéances et
+  la date de référence dans les checklists uniquement.
+- L’activation/le départ proposés après DONE exigent `employees:update` et les
+  validateurs de phase 04 ; la désactivation associée exige ADMIN et preuve récente.
+- Matrice exhaustive actuelle : 288 combinaisons (4 rôles × 18 ressources × 4 actions),
+  plus 12 cas des trois capacités checklist, avec inactivité et mauvaise ressource.
 
 - Phase 08 : `dashboard:read`, `assignments:overview` et
   `subscriptions:read-operational` autorisent ADMIN, IT_MANAGER et TECHNICIAN.

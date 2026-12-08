@@ -24,12 +24,14 @@ const expected = {
     "RCUA",
     "RCUA",
     "RCUA",
+    "RCUA",
     "R",
     "RUA",
     "RCA",
     "R",
   ],
   IT_MANAGER: [
+    "RCUA",
     "RCUA",
     "RCUA",
     "RCUA",
@@ -62,6 +64,7 @@ const expected = {
     "",
     "RCUA",
     "RCUA",
+    "",
     "R",
     "",
     "",
@@ -81,6 +84,7 @@ const expected = {
     "",
     "RC",
     "",
+    "",
     "R",
     "",
     "",
@@ -92,6 +96,23 @@ const user = (role: PermissionUser["role"]): PermissionUser => ({
   employeeId: "employee",
   isActive: true,
   role,
+});
+it.each(
+  roles.flatMap((role) =>
+    ["checklists:export", "checklists:reopen", "checklists:reschedule"].map(
+      (action) => [role, action] as const,
+    ),
+  ),
+)("%s checklist capability %s", (role, action) => {
+  const allowed =
+    action === "checklists:export"
+      ? role !== "EMPLOYEE"
+      : role === "ADMIN" || role === "IT_MANAGER";
+  expect(can(user(role), action, "checklists")).toBe(allowed);
+  expect(can({ ...user(role), isActive: false }, action, "checklists")).toBe(
+    false,
+  );
+  expect(can(user(role), action, "employees")).toBe(false);
 });
 it.each(
   roles.flatMap((role) =>
@@ -299,6 +320,7 @@ it.each(roles)(
             "accounts",
             ...(["ADMIN", "IT_MANAGER"].includes(role) ? ["invoices"] : []),
             "tickets",
+            "checklists",
             "references",
           ],
     );

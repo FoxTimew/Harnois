@@ -1,3 +1,4 @@
+import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { test, expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
@@ -58,10 +59,7 @@ async function signIn(page: Page, role: UserRole) {
     data: { email, password },
   });
   expect(response.ok()).toBe(true);
-  await db.session.updateMany({
-    where: { userId },
-    data: { mfaVerifiedAt: new Date(), mfaMethod: "TOTP" },
-  });
+  await verifyBrowserFixtureSession(db, userId);
   await Promise.all([
     page.waitForResponse(
       (response) =>
@@ -185,7 +183,9 @@ for (const role of ["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const) {
     );
     await expect(
       nav.getByRole("link", { name: "Checklists", exact: true }),
-    ).toHaveCount(0);
+    ).toHaveCount(
+      info.project.name === "desktop" && role !== "EMPLOYEE" ? 1 : 0,
+    );
     await expect(
       nav.getByRole("link", { name: "Tickets", exact: true }),
     ).toHaveCount(

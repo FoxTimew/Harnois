@@ -1,4 +1,6 @@
 import "server-only";
+import { lockEmployeeChecklists } from "@/server/locks";
+import { generateProviderTask } from "@/server/checklists/generated-tasks";
 import { randomUUID } from "node:crypto";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import {
@@ -187,39 +189,49 @@ export async function grantLicenses(
     db,
     actor,
     { action: "create", resource: "licenses" },
-    async (tx) => {
-      await tx.$queryRaw`SELECT "id" FROM "Subscription" WHERE "id"=${data.subscriptionId} FOR UPDATE`;
-      const s = await tx.subscription.findUnique({
-        where: { id: data.subscriptionId },
-      });
-      if (!s) throw new ServiceError("NOT_FOUND", 404);
-      if (!subscriptionIndicators(s).usable)
-        throw new ServiceError("SUBSCRIPTION_INACTIVE", 409);
-      await eligibleEmployees(tx, data.employeeIds);
-      const used = await tx.license.count({
-        where: { subscriptionId: s.id, revokedAt: null },
-      });
-      if (used + data.employeeIds.length > s.seats)
-        throw new ServiceError("CAPACITY_EXCEEDED", 409);
-      const ids: string[] = [];
-      for (const employeeId of [...data.employeeIds].sort()) {
-        const row = await tx.license.create({
-          data: { id: randomUUID(), subscriptionId: s.id, employeeId },
-          select: { id: true },
-        });
-        ids.push(row.id);
-        await writeAudit(tx, {
-          action: "LICENSE_GRANTED",
-          userId: actor.userId,
-          entityType: "License",
-          entityId: row.id,
-          changes: { employeeId, parentId: s.id },
-        });
-      }
-      return { ids };
-    },
+    (tx) => grantLicensesInTransaction(tx, actor, data),
   );
 }
+export async function grantLicensesInTransaction(
+  tx: Prisma.TransactionClient,
+  actor: Actor,
+  input: unknown,
+) {
+  const data = licenseGrantSchema.parse(input);
+  await serviceAccess(tx, actor, { action: "create", resource: "licenses" });
+  await lockEmployeeChecklists(tx, data.employeeIds);
+
+  await tx.$queryRaw`SELECT "id" FROM "Subscription" WHERE "id"=${data.subscriptionId} FOR UPDATE`;
+  const s = await tx.subscription.findUnique({
+    where: { id: data.subscriptionId },
+  });
+  if (!s) throw new ServiceError("NOT_FOUND", 404);
+  if (!subscriptionIndicators(s).usable)
+    throw new ServiceError("SUBSCRIPTION_INACTIVE", 409);
+  await eligibleEmployees(tx, data.employeeIds);
+  const used = await tx.license.count({
+    where: { subscriptionId: s.id, revokedAt: null },
+  });
+  if (used + data.employeeIds.length > s.seats)
+    throw new ServiceError("CAPACITY_EXCEEDED", 409);
+  const ids: string[] = [];
+  for (const employeeId of [...data.employeeIds].sort()) {
+    const row = await tx.license.create({
+      data: { id: randomUUID(), subscriptionId: s.id, employeeId },
+      select: { id: true },
+    });
+    ids.push(row.id);
+    await writeAudit(tx, {
+      action: "LICENSE_GRANTED",
+      userId: actor.userId,
+      entityType: "License",
+      entityId: row.id,
+      changes: { employeeId, parentId: s.id },
+    });
+  }
+  return { ids };
+}
+
 export async function revokeLicenseRows(
   tx: Prisma.TransactionClient,
   actor: Actor,
@@ -227,11 +239,27 @@ export async function revokeLicenseRows(
 ) {
   const data = await tx.license.findMany({
     where: { AND: [where, { revokedAt: null }] },
-    select: { id: true, employeeId: true, subscriptionId: true },
+    select: {
+      id: true,
+      employeeId: true,
+      subscriptionId: true,
+      subscription: {
+        select: { plan: { select: { software: { select: { name: true } } } } },
+      },
+    },
   });
+  await lockEmployeeChecklists(
+    tx,
+    data.map((row) => row.employeeId),
+  );
   for (const id of [...new Set(data.map((l) => l.subscriptionId))].sort())
     await tx.$queryRaw`SELECT "id" FROM "Subscription" WHERE "id"=${id} FOR UPDATE`;
   for (const row of data) {
+    await generateProviderTask(tx, actor, {
+      employeeId: row.employeeId,
+      licenseId: row.id,
+      software: row.subscription.plan.software.name,
+    });
     await tx.license.update({
       where: { id: row.id },
       data: { revokedAt: new Date() },

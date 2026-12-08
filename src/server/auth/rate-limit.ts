@@ -10,7 +10,7 @@ export function passwordRateKey(email: string) {
 
 /** Fixed windows; conditional UPSERT makes a slot reservation atomic across processes. */
 export async function consumeRateLimit(
-  db: PrismaClient,
+  db: Pick<PrismaClient, "$queryRaw">,
   key: string,
   maximum: number,
   windowSeconds: number,

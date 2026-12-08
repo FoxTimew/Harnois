@@ -1,3 +1,4 @@
+import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -104,11 +105,7 @@ async function signIn(page: Page, role: UserRole, other = false) {
       })
     ).ok(),
   ).toBe(true);
-  if (role !== "EMPLOYEE")
-    await db.session.updateMany({
-      where: { userId: user.id },
-      data: { mfaVerifiedAt: new Date(), mfaMethod: "TOTP" },
-    });
+  if (role !== "EMPLOYEE") await verifyBrowserFixtureSession(db, user.id);
   return user;
 }
 async function shot(page: Page, name: string, project: string) {

@@ -6,7 +6,7 @@ import {
   loanDateSchema,
 } from "@/lib/assignment-validation";
 import { todayInParis } from "@/lib/date-only";
-import { lockInventory } from "@/server/locks";
+import { lockInventory, lockEmployeeChecklists } from "@/server/locks";
 import {
   serviceAccess,
   lockUsers,
@@ -21,6 +21,7 @@ export async function assignEquipmentInTransaction(
 ) {
   const data = assignmentSchema.parse(input);
   await serviceAccess(tx, actor, { action: "create", resource: "assignments" });
+  await lockEmployeeChecklists(tx, [data.employeeId]);
   await tx.$queryRawUnsafe(
     'SELECT "id" FROM "Equipment" WHERE "id"=$1 FOR UPDATE',
     data.equipmentId,
@@ -107,64 +108,68 @@ export async function closeAssignment(
     async (tx) => {
       await lockInventory(tx);
       await lockUsers(tx, [actor.userId]);
-      await serviceAccess(tx, actor, {
-        action: "update",
-        resource: "assignments",
-      });
-      const row = await tx.equipmentAssignment.findUnique({
-        where: { id: data.assignmentId },
-      });
-      if (!row || row.returnedAt)
-        throw new ServiceError("ASSIGNMENT_CLOSED", 409);
-      await tx.$queryRawUnsafe(
-        'SELECT "id" FROM "Equipment" WHERE "id"=$1 FOR UPDATE',
-        row.equipmentId,
-      );
-      if (data.operation === "lost" && !data.notes)
-        throw new ServiceError("REASON_REQUIRED");
-      if (data.operation === "return" && !data.conditionIn)
-        throw new ServiceError("RETURN_CONDITION_REQUIRED");
-      await tx.equipmentAssignment.update({
-        where: { id: row.id },
-        data: {
-          returnedAt: new Date(),
-          closureReason: data.operation === "lost" ? "LOST" : "RETURNED",
-          conditionIn: data.operation === "return" ? data.conditionIn : null,
-          returnNotes: data.notes || null,
-        },
-      });
-      await tx.equipment.update({
-        where: { id: row.equipmentId },
-        data: {
-          status:
-            data.operation === "lost"
-              ? "LOST"
-              : data.conditionIn === "DAMAGED"
-                ? "IN_REPAIR"
-                : "IN_STOCK",
-          ...(data.operation === "return"
-            ? { condition: data.conditionIn }
-            : {}),
-        },
-      });
-      await writeAudit(tx, {
-        action:
-          data.operation === "lost" ? "ASSIGNMENT_LOST" : "ASSIGNMENT_RETURNED",
-        userId: actor.userId,
-        entityType: "Assignment",
-        entityId: row.id,
-        changes: {
-          equipmentId: row.equipmentId,
-          employeeId: row.employeeId,
-          ...(data.operation === "return"
-            ? { condition: data.conditionIn }
-            : {}),
-        },
-      });
-      return { id: row.id };
+      return closeAssignmentInTransaction(tx, actor, data);
     },
     { timeout: 20000 },
   );
+}
+export async function closeAssignmentInTransaction(
+  tx: Prisma.TransactionClient,
+  actor: Actor,
+  input: unknown,
+) {
+  const data = returnSchema.parse(input);
+  await serviceAccess(tx, actor, {
+    action: "update",
+    resource: "assignments",
+  });
+  const row = await tx.equipmentAssignment.findUnique({
+    where: { id: data.assignmentId },
+  });
+  if (!row || row.returnedAt) throw new ServiceError("ASSIGNMENT_CLOSED", 409);
+  await lockEmployeeChecklists(tx, [row.employeeId]);
+  await tx.$queryRawUnsafe(
+    'SELECT "id" FROM "Equipment" WHERE "id"=$1 FOR UPDATE',
+    row.equipmentId,
+  );
+  if (data.operation === "lost" && !data.notes)
+    throw new ServiceError("REASON_REQUIRED");
+  if (data.operation === "return" && !data.conditionIn)
+    throw new ServiceError("RETURN_CONDITION_REQUIRED");
+  await tx.equipmentAssignment.update({
+    where: { id: row.id },
+    data: {
+      returnedAt: new Date(),
+      closureReason: data.operation === "lost" ? "LOST" : "RETURNED",
+      conditionIn: data.operation === "return" ? data.conditionIn : null,
+      returnNotes: data.notes || null,
+    },
+  });
+  await tx.equipment.update({
+    where: { id: row.equipmentId },
+    data: {
+      status:
+        data.operation === "lost"
+          ? "LOST"
+          : data.conditionIn === "DAMAGED"
+            ? "IN_REPAIR"
+            : "IN_STOCK",
+      ...(data.operation === "return" ? { condition: data.conditionIn } : {}),
+    },
+  });
+  await writeAudit(tx, {
+    action:
+      data.operation === "lost" ? "ASSIGNMENT_LOST" : "ASSIGNMENT_RETURNED",
+    userId: actor.userId,
+    entityType: "Assignment",
+    entityId: row.id,
+    changes: {
+      equipmentId: row.equipmentId,
+      employeeId: row.employeeId,
+      ...(data.operation === "return" ? { condition: data.conditionIn } : {}),
+    },
+  });
+  return { id: row.id };
 }
 export async function changeLoanDate(
   db: PrismaClient,

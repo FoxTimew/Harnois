@@ -209,6 +209,21 @@ export function authFixture(
       await original.invoice.deleteMany({
         where: { id: { in: ids("Invoice") } },
       });
+      await original.checklistEvent.deleteMany({
+        where: { checklistId: { in: ids("Checklist") } },
+      });
+      await original.checklistItem.deleteMany({
+        where: { checklistId: { in: ids("Checklist") } },
+      });
+      await original.checklist.deleteMany({
+        where: { id: { in: ids("Checklist") } },
+      });
+      await original.checklistTemplateItem.deleteMany({
+        where: { templateId: { in: ids("ChecklistTemplate") } },
+      });
+      await original.checklistTemplate.deleteMany({
+        where: { id: { in: ids("ChecklistTemplate") } },
+      });
       await original.equipmentAssignment.deleteMany({
         where: { id: { in: ids("EquipmentAssignment") } },
       });

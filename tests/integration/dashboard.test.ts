@@ -24,7 +24,7 @@ it.each(["2026-03-28", "2026-10-24"])(
 it("keeps all four partial uniqueness indexes and the attachment parent CHECK", async () => {
   const rows = await getDb().$queryRaw<{ indexname: string }[]>`
     SELECT indexname FROM pg_indexes WHERE schemaname='public' AND indexdef LIKE 'CREATE UNIQUE INDEX%' AND indexdef LIKE '% WHERE %'`;
-  expect(rows).toHaveLength(4);
+  expect(rows).toHaveLength(6);
   const checks = await getDb().$queryRaw<{ definition: string }[]>`
     SELECT pg_get_constraintdef(oid) AS definition FROM pg_constraint
     WHERE conrelid='"Attachment"'::regclass AND conname='Attachment_exactly_one_parent_check' AND convalidated`;

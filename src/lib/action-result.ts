@@ -40,6 +40,18 @@ export function actionMessage(code: string, details?: Record<string, number>) {
     );
   }
   const messages: Record<string, string> = {
+    ACTIVE_CHECKLIST_EXISTS:
+      "Une checklist active occupe déjà ce périmètre. Ouvrez-la depuis la liste.",
+    ACTION_INCOMPLETE:
+      "L’état réel est incomplet. Terminez les actions avant de valider.",
+    CHECKLIST_CLOSED:
+      "Cette checklist est clôturée. Une réouverture explicite est nécessaire.",
+    CHECKLIST_REQUIRED_ITEM:
+      "Ajoutez au moins une tâche active obligatoire au modèle.",
+    ASSIGNEE_FORBIDDEN:
+      "Ce responsable ou rôle ne peut pas exécuter cette action.",
+    OPTIONAL_TASKS_REMAIN:
+      "Des tâches facultatives restent à faire. Confirmez leur maintien avant la clôture.",
     SEARCH_RETRY:
       "Recherche trop large ou momentanément indisponible. Précisez votre recherche et réessayez.",
     RATE_LIMITED:
@@ -126,6 +138,10 @@ export function actionMessage(code: string, details?: Record<string, number>) {
       "Le fichier CSV est invalide. Vérifiez ses colonnes et son encodage.",
     FORBIDDEN: "Vous n’avez pas les droits nécessaires.",
     UNAUTHENTICATED: "Votre session a expiré. Reconnectez-vous.",
+    EMAIL_DELIVERY_FAILED:
+      "L’invitation est enregistrée, mais son envoi a échoué. La tâche reste à faire ; réessayez l’envoi.",
+    EMAIL_TRANSPORT_UNAVAILABLE:
+      "L’envoi d’emails n’est pas configuré. Contactez un administrateur.",
     REAUTHENTICATION_REQUIRED:
       "Confirmez à nouveau votre identité avant de continuer.",
     SELF_CHANGE_FORBIDDEN:

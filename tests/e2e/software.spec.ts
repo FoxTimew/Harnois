@@ -1,3 +1,4 @@
+import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
@@ -140,11 +141,7 @@ async function signIn(page: Page, role: UserRole) {
       })
     ).ok(),
   ).toBe(true);
-  if (role !== "EMPLOYEE")
-    await db.session.updateMany({
-      where: { userId: user.id },
-      data: { mfaVerifiedAt: new Date(), mfaMethod: "TOTP" },
-    });
+  if (role !== "EMPLOYEE") await verifyBrowserFixtureSession(db, user.id);
   return user;
 }
 async function capture(page: Page, name: string, project: string) {
@@ -257,7 +254,9 @@ test("ADMIN: catalog, subscription, bulk grant, review and departure checklist",
     }),
   ).toBeVisible();
   await expect(
-    page.getByLabel(/Accès · .*updated-after-page-load@demonstration.invalid/),
+    page.getByRole("listitem").filter({
+      hasText: /Accès · .*updated-after-page-load@demonstration.invalid/,
+    }),
   ).toBeVisible();
   await expect(
     page.getByText(
