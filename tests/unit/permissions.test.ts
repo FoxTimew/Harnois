@@ -330,11 +330,39 @@ it.each(roles)(
     expect(nav.personal.some((item) => item.id === "my-employee")).toBe(true);
     expect(nav.admin.map((item) => item.id)).toEqual(
       role === "ADMIN"
-        ? ["users", "invitations", "mfa", "audit"]
+        ? ["notifications-admin", "users", "invitations", "mfa", "audit"]
         : role === "IT_MANAGER"
           ? ["invitations", "audit"]
           : [],
     );
     expect(JSON.stringify(nav)).not.toContain("/admin/ui");
+  },
+);
+
+it.each(["ADMIN", "IT_MANAGER", "TECHNICIAN", "EMPLOYEE"] as const)(
+  "%s notification capabilities preserve recipient scope",
+  (role) => {
+    const u = user(role);
+    for (const action of [
+      "notifications:mark-read",
+      "notifications:preferences",
+    ]) {
+      expect(
+        can(u, action, { type: "notifications", recipientUserId: u.id }),
+      ).toBe(true);
+      expect(
+        can(u, action, { type: "notifications", recipientUserId: "other" }),
+      ).toBe(false);
+      expect(
+        can({ ...u, isActive: false }, action, {
+          type: "notifications",
+          recipientUserId: u.id,
+        }),
+      ).toBe(false);
+    }
+    expect(can(u, "notifications:retry", "notifications")).toBe(
+      role === "ADMIN",
+    );
+    expect(can(u, "notifications:retry", "users")).toBe(false);
   },
 );

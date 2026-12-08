@@ -100,6 +100,10 @@ export function can(
     return type === "financials" && (admin || manager);
   if (action === "licenses:reveal-key")
     return type === "licenses" && (admin || manager);
+  if (["notifications:mark-read", "notifications:preferences"].includes(action))
+    return type === "notifications" && target.recipientUserId === user.id;
+  if (action === "notifications:retry")
+    return type === "notifications" && admin;
   if (action === "notifications:read-all")
     return type === "notifications" && admin;
   if (action === "tickets:comment")
