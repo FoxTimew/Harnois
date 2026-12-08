@@ -11,7 +11,7 @@
 - Planification Paris, lots et curseurs atomiques, rattrapage journalier limité au
   jour courant pour le récapitulatif, empreintes persistantes après purge.
 - Cloche, lecture personnelle, préférences et administration avec santé/bandeaux.
-- 986 tests Vitest verts et 20 parcours navigateur distincts ; contrôles types/lint/build
+- 987 tests Vitest verts et 20 parcours navigateur distincts ; contrôles types/lint/build
   réussis. Exemples Mailpit réels,
   mesures mémoire, captures 375/1280 px et vérifications Compose dans
   [PHASE11-VALIDATION.md](PHASE11-VALIDATION.md).

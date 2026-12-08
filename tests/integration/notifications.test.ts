@@ -27,6 +27,7 @@ import { createTicket, changeTicketPriority } from "@/server/services/tickets";
 import { ticketEmployee, ticketFields } from "../fixtures/tickets";
 import type { Storage } from "@/server/storage";
 import { effectiveSubscriptionStatus } from "@/lib/subscription-status";
+import { getServerEnv } from "@/server/env";
 let f: AuthFixture;
 const tasks = new Set<string>();
 beforeEach(() => {
@@ -39,8 +40,7 @@ afterEach(async () => {
   await f.cleanup();
 });
 const env = () => ({
-  ...f.env,
-  BETTER_AUTH_URL: process.env.BETTER_AUTH_URL!,
+  ...getServerEnv(),
   SMTP_HOST: "localhost",
   SMTP_PORT: 1025,
   SMTP_FROM: "fixture@example.invalid",
@@ -438,6 +438,35 @@ it("checklist invitations remain pending until accepted by the worker", async ()
     (await f.db.checklistItem.findUniqueOrThrow({ where: { id: item.id } }))
       .isDone,
   ).toBe(true);
+});
+it("rejects an invitation when the worker encryption key differs from the application key", async () => {
+  const { actor } = await checklistIdentity(f);
+  const { invitation } = await createInvitation(
+    f.db,
+    actor.userId,
+    { email: f.email(), role: "EMPLOYEE" },
+    actor.sessionId,
+  );
+  await f.db.notification.updateMany({
+    where: { entityId: invitation.id },
+    data: { status: "PENDING" },
+  });
+  const workerEnv = env(),
+    t = transport(),
+    n = await claim();
+  await dispatchNotification(f.db, n, {
+    env: {
+      ...workerEnv,
+      ENCRYPTION_KEY: workerEnv.ENCRYPTION_KEY.replace(/^./, (c) =>
+        c === "0" ? "1" : "0",
+      ),
+    },
+    transport: t,
+  });
+  expect(t.email).not.toHaveBeenCalled();
+  expect(
+    await f.db.notification.findUniqueOrThrow({ where: { id: n.id } }),
+  ).toMatchObject({ status: "FAILED", error: "INVALID_TEMPLATE", attempts: 0 });
 });
 it("denies history and retry to non ADMIN and never returns another recipient's notification", async () => {
   const a = await checklistIdentity(f, "EMPLOYEE"),

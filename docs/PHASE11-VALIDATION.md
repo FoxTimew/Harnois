@@ -8,12 +8,11 @@ aucun serveur ou workflow modifié. CI et lien de PR : rapport de livraison et P
 
 - Lint, TypeScript strict et build : réussis. Build Linux dans Docker sans secrets
   externes ; suite Vitest avec seulement les quatre variables applicatives CI.
-- Vitest : **986 tests, 43 fichiers**, tous verts (227,42 s dans cette exécution
-  locale avec d'autres contrôles en cours). Dont **23 nouveaux tests d'intégration**,
+- Vitest : **987 tests, 43 fichiers**, tous verts. Dont **24 nouveaux tests d'intégration**,
   **22 tests unitaires** notifications/horaires/gabarits, **4 cas de permissions**.
 - Chromium : quatre nouveaux parcours (deux scénarios à 375 et 1280 px), tous verts.
   Régressions complémentaires authentification, MFA et checklists : 16 parcours
-  distincts. Total : **1 006 tests/parcours distincts** (986 Vitest + 20 navigateur).
+  distincts. Total : **1 007 tests/parcours distincts** (987 Vitest + 20 navigateur).
 
 Les onze attentes du prompt :
 
@@ -51,6 +50,14 @@ par rapport à clock_timestamp() dans l'environnement Docker local. Le refus ét
 conforme à la politique. Les fixtures attendent désormais un âge positif d'au moins
 une seconde avant l'action sensible suivante, sans modifier la preuve ni la politique
 applicative. Les horloges du staging restent à contrôler lors de son déploiement.
+
+La première CI complète a révélé deux échecs de fixture : les invitations étaient
+chiffrées avec la configuration du processus, mais le faux worker utilisait la clé
+fixe de la fixture d'authentification. Reproduction locale avec une autre clé fictive,
+puis correction du helper pour partager la configuration applicative. Les 24 tests
+de notifications passent avec cette configuration différente ; un cas négatif
+supplémentaire confirme qu'une clé worker incorrecte refuse l'envoi sans tentative.
+Le code applicatif et les contrôles cryptographiques n'ont pas été assouplis.
 
 ## Migration
 
