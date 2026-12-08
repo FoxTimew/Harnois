@@ -223,3 +223,14 @@ services employés : voir [PHASE04-VALIDATION.md](PHASE04-VALIDATION.md).
 La phase 05 ajoute les catégories et fournisseurs à la matrice et vingt cas
 pour les capacités import, export, documents, étiquettes et scan des équipements :
 voir [PHASE05-VALIDATION.md](PHASE05-VALIDATION.md).
+
+## Notifications (phase 11)
+
+- Tous les rôles : lecture et marquage de leurs notifications in-app visibles,
+  préférences personnelles (`notifications:mark-read`, `notifications:preferences`).
+- ADMIN seul : `notifications:read-all` pour l'historique et la santé,
+  `notifications:retry` avec preuve récente et confirmation de doublon.
+- Aucun rôle ne crée de notification depuis le navigateur. Les services créent
+  la file dans leur transaction ; le worker effectue les envois.
+- Les événements de sécurité sont obligatoires. Les droits actuels sur les tickets,
+  checklists et finances sont revérifiés avant lecture et avant envoi différé.

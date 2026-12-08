@@ -70,6 +70,9 @@ en français ; code, variables, branches et commits en anglais.
 
 ## Base de données
 
+- Le verrou global du scheduler, lorsqu’il est nécessaire, précède tous les verrous
+  métier. Réservation Notification isolée ; réseau hors transaction. Finalisation
+  d’invitation : verrous métier avant la ligne Notification.
 - Ordre unique des verrous pour toute transaction métier : verrous applicatifs
   `active-administrators` → `staff` → `inventory` si nécessaire ; puis lignes
   User (identifiants triés) → référentiels → Employee → Checklist → Subscription
@@ -118,11 +121,17 @@ en français ; code, variables, branches et commits en anglais.
 - Opérations MFA sous verrou utilisateur ; challenges et codes à usage unique.
   Cinq échecs toutes méthodes confondues en 15 minutes bloquent pendant 15 minutes.
   Les échecs, compteurs et consommations doivent être commités avant de répondre en erreur.
-- Notifications MFA après commit ; échec d'envoi audité sans annuler l'action.
+- Notifications : file durable écrite dans la transaction métier ; envoi réseau uniquement
+  par le worker après commit. Notifications MFA obligatoires, prioritaires ; échec audité
+  sans annuler l’action. Aucun appel SMTP/SMS dans une requête HTTP.
   Suppression technique des facteurs/codes lors d'une réinitialisation autorisée,
   avec audit durable et révocation de toutes les sessions.
 - Secrets TOTP et clés de licence chiffrés en AES-256-GCM avec ENCRYPTION_KEY.
   ENCRYPTION_KEY : 32 octets encodés en 64 caractères hexadécimaux ; codes de secours hachés.
+- Exception de livraison phase 11 : URL d’authentification chiffrée dans
+  NotificationSecret, jamais dans Notification, audit ou logs ; déchiffrement worker
+  uniquement, suppression après envoi/annulation/expiration. Le callback officiel
+  Better Auth crée la file après son jeton ; ne jamais modifier son adaptateur.
 - Aucun mot de passe de logiciel tiers stocké dans l'application.
 - Jamais de données personnelles, jetons ou secrets dans les logs.
 - Ne jamais lire un fichier `.env` réel ; documenter les variables dans `.env.example`.
