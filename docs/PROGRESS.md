@@ -638,24 +638,16 @@
 - Phase 11 : mesurer la croissance du registre anti-doublon et des notifications
   non lues/échouées ; aucune purge automatique de ces données sans politique validée.
 
-- Phase 11 : consommer les événements checklist.item_assigned / checklist.item_overdue
-  et planifier le scanner ; cette phase n’installe ni cron ni service de notification.
-
-- Phase 11 : notifications à partir des événements durables de tickets, persistance
-  des clôtures automatiques via la politique pure ; aucune notification en phase 09.
-
 - Réévaluer projection/pagination des abonnements au-delà du seuil de 2 000,
   à partir de mesures réelles ; aucun index supplémentaire sans analyse préalable.
 - Réduire les lectures répétées d’authentification uniquement si cela préserve
   la réévaluation des droits et de la MFA à chaque requête ; pas de cache transversal.
 
-- Phase 11 : reprise bornée de StorageCleanup sous verrou, avec contrôle du bail
-  expiré et des références ; métriques/alertes sur les échecs de nettoyage.
+- Compléter les métriques et alertes d'exploitation sur les échecs de nettoyage
+  du stockage ; la reprise bornée de StorageCleanup est livrée en phase 11.
 - Phase 12 : sauvegarde et restauration cohérentes PostgreSQL + volume s3-data.
 - Avoirs et antivirus des PDF si le périmètre métier l'exige ultérieurement.
 
-- Phase 11 : persistance planifiée des expirations et rappels de renouvellement,
-  en réutilisant la politique pure de phase 06.
 - Si le catalogue devient volumineux : paginer les sélecteurs, optimiser les
   projections de statut/revue et réduire le verrou global employés conservé pour
   la cohérence des départs, sans perdre les garanties transactionnelles.
@@ -664,12 +656,8 @@
   CSV, en conservant les garanties de concurrence et de confirmation atomique.
 - Si le volume d'employés le justifie, réduire le périmètre de l'empreinte
   d'aperçu et paginer les sélecteurs ; conserver les garanties transactionnelles.
-- Phase 11 : historique ADMIN des notifications via `notifications:read-all`,
-  création des notifications exclusivement par les services.
-
-- Purge bornée des compteurs RateLimit expirés avec les tâches d'entretien.
-- Phase 11 : remplacer le SMTP direct par une file d'envoi avec reprise des échecs.
-- Rotation des clés de chiffrement et entretien borné des challenges MFA expirés
-  à concevoir dans les phases d'exploitation ; conserver le format versionné.
+- Rotation des clés de chiffrement à concevoir dans les phases d'exploitation ;
+  conserver le format versionné. La purge des données techniques expirées est
+  livrée en phase 11.
 - Phases métier : invariants transactionnels décrits dans AGENTS.md.
 - Phase 12 : PWA et service worker.
