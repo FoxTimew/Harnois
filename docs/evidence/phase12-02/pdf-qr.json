@@ -1,0 +1,17 @@
+{
+  "expected": [
+    "http://localhost:3041/equipment/cmxga3fng0005ewu2s84vsac7",
+    "http://localhost:3041/equipment/cmxga3fnt0007ewu2pt0eo2ko",
+    "http://localhost:3041/equipment/cmxga3fo90009ewu2zgl5dcre",
+    "http://localhost:3041/equipment/cmxga3foj000bewu27oc0vf4w",
+    "http://localhost:3041/equipment/cmxga3foq000dewu2qctg3tgm"
+  ],
+  "decoded": [
+    "http://localhost:3041/equipment/cmxga3fng0005ewu2s84vsac7",
+    "http://localhost:3041/equipment/cmxga3fnt0007ewu2pt0eo2ko",
+    "http://localhost:3041/equipment/cmxga3fo90009ewu2zgl5dcre",
+    "http://localhost:3041/equipment/cmxga3foj000bewu27oc0vf4w",
+    "http://localhost:3041/equipment/cmxga3foq000dewu2qctg3tgm"
+  ],
+  "match": true
+}
