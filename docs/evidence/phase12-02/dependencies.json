@@ -1,0 +1,983 @@
+[
+  {
+    "path": "node_modules/@aws-sdk/checksums",
+    "name": "@aws-sdk/checksums",
+    "from": "3.1002.4",
+    "version": "3.1002.7",
+    "publishedAt": "2026-11-24T19:44:13.904Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/client-s3",
+    "name": "@aws-sdk/client-s3",
+    "from": "3.1165.0",
+    "version": "3.1177.0",
+    "publishedAt": "2026-11-24T19:47:25.447Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/core",
+    "name": "@aws-sdk/core",
+    "from": "3.980.2",
+    "version": "3.981.2",
+    "publishedAt": "2026-11-24T19:43:54.685Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-env",
+    "name": "@aws-sdk/credential-provider-env",
+    "from": "3.972.83",
+    "version": "3.972.86",
+    "publishedAt": "2026-11-24T19:44:42.921Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-http",
+    "name": "@aws-sdk/credential-provider-http",
+    "from": "3.972.85",
+    "version": "3.972.88",
+    "publishedAt": "2026-11-24T19:44:18.696Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-ini",
+    "name": "@aws-sdk/credential-provider-ini",
+    "from": "3.973.28",
+    "version": "3.973.32",
+    "publishedAt": "2026-11-24T19:45:21.215Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-login",
+    "name": "@aws-sdk/credential-provider-login",
+    "from": "3.972.90",
+    "version": "3.972.94",
+    "publishedAt": "2026-11-24T19:45:19.842Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-node",
+    "name": "@aws-sdk/credential-provider-node",
+    "from": "3.972.95",
+    "version": "3.972.99",
+    "publishedAt": "2026-11-24T19:45:20.115Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-process",
+    "name": "@aws-sdk/credential-provider-process",
+    "from": "3.972.83",
+    "version": "3.972.86",
+    "publishedAt": "2026-11-24T19:45:19.913Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-sso",
+    "name": "@aws-sdk/credential-provider-sso",
+    "from": "3.973.27",
+    "version": "3.973.30",
+    "publishedAt": "2026-11-24T19:44:19.745Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/credential-provider-web-identity",
+    "name": "@aws-sdk/credential-provider-web-identity",
+    "from": "3.972.89",
+    "version": "3.972.92",
+    "publishedAt": "2026-11-24T19:43:58.578Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/middleware-sdk-s3",
+    "name": "@aws-sdk/middleware-sdk-s3",
+    "from": "3.972.88",
+    "version": "3.972.92",
+    "publishedAt": "2026-11-24T19:44:30.383Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/nested-clients",
+    "name": "@aws-sdk/nested-clients",
+    "from": "3.998.2",
+    "version": "3.998.5",
+    "publishedAt": "2026-11-24T19:44:13.445Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@aws-sdk/token-providers",
+    "name": "@aws-sdk/token-providers",
+    "from": "3.1165.0",
+    "version": "3.1177.0",
+    "publishedAt": "2026-11-24T19:44:00.011Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/core",
+    "name": "@better-auth/core",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:15:39.383Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/drizzle-adapter",
+    "name": "@better-auth/drizzle-adapter",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:14:38.114Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/kysely-adapter",
+    "name": "@better-auth/kysely-adapter",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:10:45.119Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/memory-adapter",
+    "name": "@better-auth/memory-adapter",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:15:44.683Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/mongo-adapter",
+    "name": "@better-auth/mongo-adapter",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:11:11.642Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/prisma-adapter",
+    "name": "@better-auth/prisma-adapter",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:12:42.922Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@better-auth/telemetry",
+    "name": "@better-auth/telemetry",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:12:48.026Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@eslint/config-array",
+    "name": "@eslint/config-array",
+    "from": "0.23.5",
+    "version": "0.23.6",
+    "publishedAt": "2026-11-13T20:14:49.383Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@hookform/resolvers",
+    "name": "@hookform/resolvers",
+    "from": "5.9.2",
+    "version": "7.0.9",
+    "publishedAt": "2026-11-24T08:45:26.761Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@isaacs/nonrecursive-glob-match",
+    "name": "@isaacs/nonrecursive-glob-match",
+    "from": null,
+    "version": "1.1.0",
+    "publishedAt": "2026-11-05T21:38:25.286Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@playwright/test",
+    "name": "@playwright/test",
+    "from": "1.64.1",
+    "version": "1.65.1",
+    "publishedAt": "2026-11-13T21:12:37.610Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@prisma/config/node_modules/effect",
+    "name": "effect",
+    "from": null,
+    "version": "3.20.0",
+    "publishedAt": "2026-03-16T20:18:56.049Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@smithy/core",
+    "name": "@smithy/core",
+    "from": "3.39.0",
+    "version": "3.41.1",
+    "publishedAt": "2026-11-23T17:05:17.602Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/node",
+    "name": "@tailwindcss/node",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:16:08.726Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide",
+    "name": "@tailwindcss/oxide",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:23:52.116Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-android-arm64",
+    "name": "@tailwindcss/oxide-android-arm64",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:14:49.351Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-darwin-arm64",
+    "name": "@tailwindcss/oxide-darwin-arm64",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:17.072Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-darwin-x64",
+    "name": "@tailwindcss/oxide-darwin-x64",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:00.929Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-freebsd-x64",
+    "name": "@tailwindcss/oxide-freebsd-x64",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:26.008Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-linux-arm-gnueabihf",
+    "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:51.559Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-linux-arm64-gnu",
+    "name": "@tailwindcss/oxide-linux-arm64-gnu",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:18:26.445Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-linux-arm64-musl",
+    "name": "@tailwindcss/oxide-linux-arm64-musl",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:17.691Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-linux-x64-gnu",
+    "name": "@tailwindcss/oxide-linux-x64-gnu",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:16:03.219Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-linux-x64-musl",
+    "name": "@tailwindcss/oxide-linux-x64-musl",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:25.788Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-wasm32-wasi",
+    "name": "@tailwindcss/oxide-wasm32-wasi",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:16:38.139Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core",
+    "name": "@emnapi/core",
+    "from": "1.11.1",
+    "version": "1.11.3",
+    "publishedAt": "2026-07-25T07:00:26.679Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime",
+    "name": "@emnapi/runtime",
+    "from": "1.11.1",
+    "version": "1.11.3",
+    "publishedAt": "2026-07-25T07:00:08.497Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads",
+    "name": "@emnapi/wasi-threads",
+    "from": "1.2.2",
+    "version": "1.2.3",
+    "publishedAt": "2026-07-25T06:53:39.713Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
+    "name": "@napi-rs/wasm-runtime",
+    "from": "1.1.4",
+    "version": "1.2.2",
+    "publishedAt": "2026-07-31T08:21:54.543Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util",
+    "name": "@tybys/wasm-util",
+    "from": "0.10.2",
+    "version": "0.10.3",
+    "publishedAt": "2026-06-23T07:27:56.813Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-win32-arm64-msvc",
+    "name": "@tailwindcss/oxide-win32-arm64-msvc",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:51.037Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/oxide-win32-x64-msvc",
+    "name": "@tailwindcss/oxide-win32-x64-msvc",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:15:55.117Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@tailwindcss/postcss",
+    "name": "@tailwindcss/postcss",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:17:07.736Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@types/react",
+    "name": "@types/react",
+    "from": "19.3.0",
+    "version": "19.3.1",
+    "publishedAt": "2026-11-24T19:05:12.656Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/eslint-plugin",
+    "name": "@typescript-eslint/eslint-plugin",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:50.909Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore",
+    "name": "ignore",
+    "from": "7.0.13",
+    "version": "7.0.16",
+    "publishedAt": "2026-11-17T05:56:55.170Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/parser",
+    "name": "@typescript-eslint/parser",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:10:05.237Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/project-service",
+    "name": "@typescript-eslint/project-service",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:42.057Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/scope-manager",
+    "name": "@typescript-eslint/scope-manager",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:04.837Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/tsconfig-utils",
+    "name": "@typescript-eslint/tsconfig-utils",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:07:06.684Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/type-utils",
+    "name": "@typescript-eslint/type-utils",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:07:08.809Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/types",
+    "name": "@typescript-eslint/types",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:11.017Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/typescript-estree",
+    "name": "@typescript-eslint/typescript-estree",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:19.757Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+    "name": "semver",
+    "from": "7.8.5",
+    "version": "7.8.6",
+    "publishedAt": "2026-11-02T17:05:43.359Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/utils",
+    "name": "@typescript-eslint/utils",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:12.252Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@typescript-eslint/visitor-keys",
+    "name": "@typescript-eslint/visitor-keys",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:42.596Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@vercel/nft",
+    "name": "@vercel/nft",
+    "from": "1.11.1",
+    "version": "1.11.12",
+    "publishedAt": "2026-11-23T05:07:35.045Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@vitest/mocker",
+    "name": "@vitest/mocker",
+    "from": "5.0.5",
+    "version": "5.1.1",
+    "publishedAt": "2026-11-18T07:36:11.814Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/@vitest/spy",
+    "name": "@vitest/spy",
+    "from": "5.0.5",
+    "version": "5.1.1",
+    "publishedAt": "2026-11-18T07:37:08.589Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/better-auth",
+    "name": "better-auth",
+    "from": "1.7.15",
+    "version": "1.7.28",
+    "publishedAt": "2026-11-24T15:16:40.837Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/better-call",
+    "name": "better-call",
+    "from": "1.4.4",
+    "version": "1.4.6",
+    "publishedAt": "2026-11-18T15:18:17.569Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/bowser",
+    "name": "bowser",
+    "from": "2.15.0",
+    "version": "2.15.1",
+    "publishedAt": "2026-11-21T20:46:12.588Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/brace-expansion",
+    "name": "brace-expansion",
+    "from": "5.0.12",
+    "version": "5.1.0",
+    "publishedAt": "2026-11-23T15:56:32.039Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/brotli",
+    "name": "brotli",
+    "from": "1.3.3",
+    "version": "2.1.0",
+    "publishedAt": "2026-10-10T18:14:56.953Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/dfa",
+    "name": "dfa",
+    "from": "1.2.0",
+    "version": "2.0.0",
+    "publishedAt": "2026-10-25T00:01:50.050Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/dotenv",
+    "name": "dotenv",
+    "from": "18.0.8",
+    "version": "18.0.10",
+    "publishedAt": "2026-11-09T00:53:33.379Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/enhanced-resolve",
+    "name": "enhanced-resolve",
+    "from": "5.26.0",
+    "version": "5.27.0",
+    "publishedAt": "2026-11-12T15:35:34.751Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/eslint",
+    "name": "eslint",
+    "from": "10.13.0",
+    "version": "10.15.0",
+    "publishedAt": "2026-11-13T21:33:34.115Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/fontkit",
+    "name": "fontkit",
+    "from": "2.0.4",
+    "version": "3.0.0",
+    "publishedAt": "2026-11-11T23:34:15.395Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/glob",
+    "name": "glob",
+    "from": "13.0.7",
+    "version": "14.0.6",
+    "publishedAt": "2026-11-12T12:02:26.469Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/globals",
+    "name": "globals",
+    "from": "17.13.0",
+    "version": "17.14.0",
+    "publishedAt": "2026-11-01T11:01:01.622Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/libphonenumber-js",
+    "name": "libphonenumber-js",
+    "from": "1.13.15",
+    "version": "1.13.17",
+    "publishedAt": "2026-11-19T09:13:57.659Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss",
+    "name": "lightningcss",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:11:09.509Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-android-arm64",
+    "name": "lightningcss-android-arm64",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:36.404Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-darwin-arm64",
+    "name": "lightningcss-darwin-arm64",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:38.380Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-darwin-x64",
+    "name": "lightningcss-darwin-x64",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:40.758Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-freebsd-x64",
+    "name": "lightningcss-freebsd-x64",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:43.067Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-linux-arm-gnueabihf",
+    "name": "lightningcss-linux-arm-gnueabihf",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:45.198Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-linux-arm64-gnu",
+    "name": "lightningcss-linux-arm64-gnu",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:47.355Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-linux-arm64-musl",
+    "name": "lightningcss-linux-arm64-musl",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:49.830Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-linux-x64-gnu",
+    "name": "lightningcss-linux-x64-gnu",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:52.507Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-linux-x64-musl",
+    "name": "lightningcss-linux-x64-musl",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:54.935Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-win32-arm64-msvc",
+    "name": "lightningcss-win32-arm64-msvc",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:57.219Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lightningcss-win32-x64-msvc",
+    "name": "lightningcss-win32-x64-msvc",
+    "from": "1.32.0",
+    "version": "1.33.0",
+    "publishedAt": "2026-07-20T05:10:59.727Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/linebreak",
+    "name": "linebreak",
+    "from": "1.1.0",
+    "version": "2.0.0",
+    "publishedAt": "2026-11-03T02:32:12.657Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/lucide-react",
+    "name": "lucide-react",
+    "from": "1.61.0",
+    "version": "1.79.0",
+    "publishedAt": "2026-11-24T06:12:06.077Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/magic-string",
+    "name": "magic-string",
+    "from": "0.30.21",
+    "version": "1.4.5",
+    "publishedAt": "2026-10-27T05:36:50.800Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/minimatch",
+    "name": "minimatch",
+    "from": "10.2.6",
+    "version": "11.0.9",
+    "publishedAt": "2026-11-16T21:52:08.927Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/nodemailer",
+    "name": "nodemailer",
+    "from": "10.3.1",
+    "version": "10.6.1",
+    "publishedAt": "2026-11-20T09:28:43.685Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/path-scurry",
+    "name": "path-scurry",
+    "from": "2.0.2",
+    "version": "3.0.0",
+    "publishedAt": "2026-10-27T21:14:48.842Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/pdfkit",
+    "name": "pdfkit",
+    "from": "0.20.2",
+    "version": "0.21.0",
+    "publishedAt": "2026-11-20T03:58:22.664Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/playwright",
+    "name": "playwright",
+    "from": "1.64.1",
+    "version": "1.65.1",
+    "publishedAt": "2026-11-13T21:15:10.738Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/playwright-core",
+    "name": "playwright-core",
+    "from": "1.64.1",
+    "version": "1.65.1",
+    "publishedAt": "2026-11-13T21:36:08.743Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/png-js",
+    "name": "png-js",
+    "from": "2.0.0",
+    "version": "3.0.0",
+    "publishedAt": "2026-11-11T23:29:55.868Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/postcss",
+    "name": "postcss",
+    "from": "8.5.31",
+    "version": "8.5.33",
+    "publishedAt": "2026-11-13T22:46:13.565Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/prettier",
+    "name": "prettier",
+    "from": "3.9.10",
+    "version": "3.10.1",
+    "publishedAt": "2026-11-12T07:06:22.298Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/react-hook-form",
+    "name": "react-hook-form",
+    "from": "7.90.0",
+    "version": "7.92.0",
+    "publishedAt": "2026-11-11T10:45:48.202Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/tailwind-merge",
+    "name": "tailwind-merge",
+    "from": "3.7.0",
+    "version": "3.7.1",
+    "publishedAt": "2026-11-19T23:08:45.734Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/tailwindcss",
+    "name": "tailwindcss",
+    "from": "4.3.3",
+    "version": "4.3.5",
+    "publishedAt": "2026-11-06T15:16:02.164Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/tapable",
+    "name": "tapable",
+    "from": "2.3.3",
+    "version": "2.3.4",
+    "publishedAt": "2026-11-13T15:55:31.665Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/tinybench",
+    "name": "tinybench",
+    "from": "6.2.2",
+    "version": "6.2.5",
+    "publishedAt": "2026-11-23T13:53:22.117Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/typescript-eslint",
+    "name": "typescript-eslint",
+    "from": "8.72.0",
+    "version": "8.74.0",
+    "publishedAt": "2026-11-23T17:06:58.945Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/unicode-properties",
+    "name": "unicode-properties",
+    "from": "1.4.1",
+    "version": "2.0.2",
+    "publishedAt": "2026-11-08T15:14:26.636Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/unicode-trie",
+    "name": "unicode-trie",
+    "from": "2.0.0",
+    "version": "3.0.0",
+    "publishedAt": "2026-10-09T21:17:16.519Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "path": "node_modules/vitest",
+    "name": "vitest",
+    "from": "5.0.5",
+    "version": "5.1.1",
+    "publishedAt": "2026-11-18T07:35:25.218Z",
+    "stable": true,
+    "beforeCutoff": true
+  }
+]

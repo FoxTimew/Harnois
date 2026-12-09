@@ -108,9 +108,40 @@ doivent pas accepter de commandes ou d'arguments non fiables.
   app, worker et migrate exécutent Node directement, sans lancer npm ni extraire
   d'archive utilisateur. Suivre aussi cette copie lors des mises à jour de l'image
   Node/npm ; ne pas annoncer l'absence de tar dans l'image complète.
-- **glob/minimatch et consommateurs ESLint/TypeScript ESLint** : traitement prévu
-  dans la PR 2, par montées coordonnées. Ne pas imposer une majeure transitive
-  à des consommateurs qui ne la déclarent pas compatible.
+- **glob/minimatch et consommateurs ESLint/TypeScript ESLint** : montées coordonnées
+  dans la PR 2 : glob 14.0.6 et minimatch 11.0.9, acceptés par les nouveaux
+  consommateurs, sans override de majeure. Les alertes modérées précédentes
+  disparaissent. Il reste l'avis faible
+  [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) :
+  pollution du cache partagé par des options contenant une clé `__proto__`.
+  Le correctif 11.0.10 est postérieur au 25 novembre ; ne pas élargir la date
+  limite validée. La version 11.0.5 réintroduit plusieurs avis plus graves et
+  n'est pas une solution de repli. Aucun objet d'options issu d'une requête
+  utilisateur n'est transmis à minimatch dans le chemin Harnois identifié.
+  La copie 11.0.9 du verrou appartient à l'outillage et n'est pas tracée sous
+  `/app/node_modules` dans le standalone. L'image de base contient toutefois
+  une autre copie, **minimatch 10.1.1 dans npm global** : elle n'est pas couverte
+  par l'audit du verrou Harnois et restera à réévaluer avec le retrait de npm en PR 3.
+
+## Résultat de la montée de dépendances, phase 12 PR 2
+
+L'audit du verrou le 9 décembre 2026 passe de **14 entrées** (4 élevées,
+10 modérées) à **5 entrées** (4 élevées, 1 faible), sans entrée critique.
+Les quatre entrées élevées correspondent à Effect, ses consommateurs
+`@prisma/config` et `prisma`, et tar. Aucun override de ces paquets n'est ajouté.
+Ce décompte concerne les paquets signalés par npm, pas cinq failles indépendantes.
+
+L'override cross-spawn 7.1.1 est conservé. Son composant intégré à Next garde
+l'empreinte documentée ci-dessus. L'inspection des images confirme toujours tar
+7.5.4 et minimatch 10.1.1 dans npm global, ainsi que tar compilé de Next non
+versionné. La suppression
+de npm, npx et corepack dans l'image finale app/worker appartient à la PR 3 :
+elle devra contrôler les commandes Compose, le healthcheck et la documentation,
+mesurer la taille et refaire l'audit. L'image migrate conservera npm pour les
+commandes d'administration. Aucun de ces retraits n'est effectué dans la PR 2.
+
+Versions, dates, contrôles et limitations :
+[PHASE12-02-VALIDATION.md](PHASE12-02-VALIDATION.md).
 
 ## Vérification reproductible
 

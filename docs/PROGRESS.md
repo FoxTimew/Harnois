@@ -2,6 +2,18 @@
 
 ## Fait
 
+### Phase 12 — PR 2 : dépendances
+
+- 22 dépendances directes aux versions validées ; date npm au 25 novembre 2026.
+  109 entrées nouvelles/modifiées contrôlées, aucune préversion supplémentaire.
+- 995 tests Vitest, dont 8 régressions du résolveur Zod ; 26 parcours Playwright
+  sur le standalone à 375/1280 px ; lint, typecheck et build verts.
+- Trois PDF de production régénérés et leurs six pages inspectées ; cinq QR
+  décodés. Les 14 modèles d’email sont reçus dans Mailpit via le worker.
+- Audit npm : 14 → 5 entrées (4 élevées, 1 faible), sans override Effect/tar.
+  Schéma inchangé, six index partiels et deux CHECK conservés.
+- Rapport et preuves : [PHASE12-02-VALIDATION.md](PHASE12-02-VALIDATION.md).
+
 ### Phase 12 — PR 1 : correctif cross-spawn
 
 - Override npm global `cross-spawn@7.1.1`, avec exception de date autorisée par le
@@ -350,6 +362,14 @@
 - Phase 12 livrée en sept PR successives, avec arrêt après chaque CI et rapport,
   sans merge par l'agent. PR 1 uniquement : correction des copies npm de cross-spawn,
   sans modification de la copie Next et sans test Windows demandé.
+- PR 1 (#14) passée en revue puis mergée le 9 décembre 2026 sur autorisation
+  explicite du propriétaire ; PR 2 depuis main 196f4c6, arrêt après son rapport.
+- Ajout validé pour PR 3 `feat/12-security` : retirer npm, npx et corepack de
+  l'étape finale app/worker, conserver npm dans migrate pour toutes les commandes
+  d'administration documentées. Vérifier les commandes Compose, le healthcheck et
+  la documentation ; mesurer la différence de taille et refaire l'audit des images,
+  avec preuve de l'absence de npm et de sa copie globale de tar dans app/worker.
+  Ce retrait n'appartient pas à la PR 2.
 - Ajustements validés pour les PR suivantes : restic remplace age pour les
   sauvegardes cohérentes, à 4 h 15 Europe/Paris sur l'hôte ; rétention
   `forget --keep-daily 30 --prune`, dépôts hors serveur SFTP ou S3 configurables.
@@ -546,10 +566,12 @@
 - Phase 12 PR 1 : la copie compilée de cross-spawn dans Next reste présente et
   non corrigée ; exposition Windows écartée pour les conteneurs Linux. Ne pas
   retirer ce suivi sur la seule disparition de l'alerte npm. Voir SECURITY.md.
-- Les autres montées et avis de l'audit restent dans la PR 2 ; aucune résolution
+- Les montées de la PR 2 sont livrées ; Effect/tar et l’avis faible minimatch
+  restent suivis dans SECURITY.md. Aucune résolution
   forcée d'Effect ou de tar. Aucun changement de serveur ou de workflow en PR 1.
 - Inspection élargie de phase 12 PR 1 : npm fourni par l'image Node 24.13.1
-  contient aussi tar 7.5.4, hors du verrou Harnois et de son audit npm. Les points
+  contient aussi tar 7.5.4, hors du verrou Harnois et de son audit npm ; la PR 2
+  relève également minimatch 10.1.1 dans ce npm global. Les points
   d'entrée utilisent Node directement ; suivre cette copie avec l'image de base,
   ainsi que la copie compilée Next non versionnée. Détails dans SECURITY.md.
 
