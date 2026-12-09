@@ -1,7 +1,7 @@
 import { waitForBrowserMfaClock } from "../fixtures/browser-session";
 import { cleanupBrowserNotifications } from "../fixtures/browser-notifications";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { generate } from "otplib";
 import { PrismaPg } from "@prisma/adapter-pg";

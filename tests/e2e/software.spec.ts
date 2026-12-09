@@ -1,7 +1,7 @@
 import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type UserRole } from "../../src/generated/prisma/client";
@@ -137,7 +137,10 @@ async function signIn(page: Page, role: UserRole) {
     (
       await page.request.post("/api/auth/sign-in/email", {
         data: { email, password },
-        headers: { origin: "http://localhost:3041", "x-real-ip": ip },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+          "x-real-ip": ip,
+        },
       })
     ).ok(),
   ).toBe(true);
@@ -291,7 +294,7 @@ test("ADMIN: encrypted key, explicit reveal, expiry, visibility and protected HT
   const encrypted = (
     await db.license.findUniqueOrThrow({ where: { id: licenseId } })
   ).licenseKey!;
-  expect(encrypted).toMatch(/^v1:/);
+  expect(encrypted).toMatch(/^v2:primary:/);
   expect(encrypted).not.toContain("FICTIVE-ONLY");
   const bad = await page.request.post(`/api/licenses/${licenseId}/reveal-key`, {
     headers: { origin: "https://evil.invalid" },
@@ -330,7 +333,11 @@ test("ADMIN: encrypted key, explicit reveal, expiry, visibility and protected HT
   });
   const stale = await page.request.post(
     `/api/licenses/${licenseId}/reveal-key`,
-    { headers: { origin: "http://localhost:3041" } },
+    {
+      headers: {
+        origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+      },
+    },
   );
   expect(stale.status()).toBe(403);
   expect(await stale.text()).not.toContain("FICTIVE-ONLY");
@@ -446,7 +453,9 @@ test("TECHNICIAN: read access without finances, mutation UI or key endpoint", as
   expect(
     (
       await page.request.post(`/api/licenses/${licenseId}/reveal-key`, {
-        headers: { origin: "http://localhost:3041" },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+        },
       })
     ).status(),
   ).toBe(403);

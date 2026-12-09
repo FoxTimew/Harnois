@@ -1,7 +1,7 @@
 import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type UserRole } from "../../src/generated/prisma/client";
@@ -109,7 +109,10 @@ async function signIn(page: Page, role: UserRole) {
     (
       await page.request.post("/api/auth/sign-in/email", {
         data: { email, password },
-        headers: { origin: "http://localhost:3041", "x-real-ip": ip },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+          "x-real-ip": ip,
+        },
       })
     ).ok(),
   ).toBe(true);
@@ -271,7 +274,9 @@ test("refreshes after browser back and enforces search HTTP/session boundaries",
   await page.goBack();
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(overdue).toContainText("0 facture(s)");
-  const headers = { origin: "http://localhost:3041" };
+  const headers = {
+    origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+  };
   expect((await page.request.get("/api/search")).status()).toBe(405);
   expect(
     (

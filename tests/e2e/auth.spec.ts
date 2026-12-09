@@ -1,6 +1,6 @@
 import { cleanupBrowserNotifications } from "../fixtures/browser-notifications";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { generate } from "otplib";
 import { PrismaPg } from "@prisma/adapter-pg";
