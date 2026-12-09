@@ -5,6 +5,14 @@ map $uri $harnois_route {
     ~^/(api/auth|api/invitations|api/mfa|mfa|invitation|reset-password|verify-email)(/|$) authentication;
 }
 log_format harnois_safe '$time_iso8601 $request_method $status $body_bytes_sent $harnois_route';
+map $upstream_http_content_security_policy $harnois_csp {
+    default $upstream_http_content_security_policy;
+    "" "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox";
+}
+map $upstream_http_permissions_policy $harnois_permissions {
+    default $upstream_http_permissions_policy;
+    "" "camera=(), microphone=(), geolocation=()";
+}
 
 server {
     listen 80;
@@ -24,6 +32,18 @@ server {
     access_log /var/log/nginx/harnois-access.log harnois_safe;
     error_log /var/log/nginx/harnois/error.log error;
     add_header Referrer-Policy no-referrer always;
+    # Preserve the application's per-document nonce; cover Nginx's own errors (413/502).
+    proxy_hide_header Content-Security-Policy;
+    proxy_hide_header Permissions-Policy;
+    proxy_hide_header Strict-Transport-Security;
+    proxy_hide_header X-Content-Type-Options;
+    proxy_hide_header X-Frame-Options;
+    proxy_hide_header Referrer-Policy;
+    add_header Content-Security-Policy $harnois_csp always;
+    add_header Permissions-Policy $harnois_permissions always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
     client_max_body_size 1m;
     # Bounded, memory-only employee/equipment CSV uploads. Other actions keep their 1 MiB limit.
     location ~ ^/api/(employees|equipment)/import/(preview|confirm)$ {

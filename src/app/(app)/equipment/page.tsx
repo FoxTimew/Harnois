@@ -27,9 +27,9 @@ export default async function EquipmentPage({
         title="Équipements"
         description="Le matériel, ses détenteurs et chaque étape de son cycle de vie."
       >
-        <Link className={buttonVariants({ variant: "outline" })} href="/scan">
+        <a className={buttonVariants({ variant: "outline" })} href="/scan">
           Scanner un QR
-        </Link>
+        </a>
         {financial && (
           <Link
             className={buttonVariants({ variant: "outline" })}

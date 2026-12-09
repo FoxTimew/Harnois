@@ -1,3 +1,4 @@
+import { restrictiveCsp } from "@/lib/security-headers";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
 import { exportChecklist } from "@/server/services/checklist-documents";
@@ -23,7 +24,7 @@ export async function GET(
         "Content-Disposition": 'attachment; filename="checklist.pdf"',
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "Content-Security-Policy": restrictiveCsp,
         "Referrer-Policy": "no-referrer",
       },
     });
