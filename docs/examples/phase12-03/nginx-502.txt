@@ -1,0 +1,13 @@
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.30.0
+Date: Wed, 09 Dec 2026 16:51:09 GMT
+Content-Type: text/html
+Content-Length: 157
+Connection: keep-alive
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+

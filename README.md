@@ -95,6 +95,8 @@ volumes contenant des données à conserver. `docker compose stop` conserve les 
 - `npm run db:test:migrate` : applique les migrations uniquement à la base de test configurée.
 - `npm run auth:invite-admin -- --email admin@example.org` : invite le premier ADMIN,
   affiche le lien confidentiel et refuse si un administrateur existe déjà.
+- `npm run security:guards` : contrôle AST des gardes (aussi exécuté par Vitest).
+- `npm run crypto:rotate` : rotation reprenable des trois catégories de secrets ; voir [la procédure](docs/ENCRYPTION-ROTATION.md).
 - `npm run auth:reset-mfa -- --email admin@example.org` : après confirmation explicite,
   réinitialise les facteurs et codes de secours et révoque toutes les sessions.
   Réservé à l'opérateur ; procédure de secours dans [AUTHENTICATION.md](docs/AUTHENTICATION.md).
@@ -270,3 +272,19 @@ La commande respecte les créneaux et l'anti-doublon. SMTP est facultatif : sans
 configuration, les emails restent en échec visible, sans bloquer les mutations.
 Préférences dans `/profile/notifications`, exploitation ADMIN dans
 `/admin/notifications`. Voir [SELF-HOSTING.md](docs/SELF-HOSTING.md) pour le relais SMTP.
+
+### Image applicative et commandes de production
+
+App et worker exécutent uniquement Node ; npm, npx et corepack sont retirés de
+l’image finale. Le healthcheck utilise également Node. Les commandes npm indiquées
+pour `docker compose` sans `-f compose.prod.yml` concernent le développement.
+En production, toute commande d’administration passe par migrate, qui conserve npm :
+
+```bash
+docker compose -f compose.prod.yml --env-file <ENV_FILE> --profile tools \
+  run --rm --entrypoint npm migrate run tasks:run -- daily-digest
+```
+
+Même forme pour `auth:invite-admin`, `auth:reset-mfa`, `db:seed`,
+`db:seed:demo` (autorisation de démonstration obligatoire), `db:seed:checklists`
+et `crypto:rotate`. Les commandes de migration gardent leur point d’entrée Prisma.

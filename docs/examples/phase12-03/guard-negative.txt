@@ -1,0 +1,4 @@
+Mutation en mémoire seulement : retrait de requireUser dans GET /api/assignments.
+[
+  "src/app/api/assignments/route.ts#GET: missing awaited requireUser() or reviewed guard wrapper"
+]

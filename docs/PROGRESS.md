@@ -2,6 +2,26 @@
 
 ## Fait
 
+### Phase 12 — PR 3 : sécurité
+
+- PR #15 passée en Ready for review puis mergée sur autorisation explicite ;
+  branche `feat/12-security` créée depuis main `61f3fbd`.
+- CSP par document avec nonce, politiques restrictives API/fichiers, HSTS HTTPS,
+  caméra limitée au document scan ; cookies contrôlés par parcours HTTP/HTTPS.
+- Contrôle AST de 54 entrées protégées, trois méthodes publiques explicitement
+  exemptées, retrait volontaire d'une garde effectivement refusé.
+- Chiffrement v2 et trousseau de lecture, journal EncryptionRotation ; trois
+  catégories migrées dans l'image migrate, pause/reprise et refus d'altération.
+  Second migrate dev sans différence ; six index partiels et deux CHECK conservés.
+- App/worker sans npm, npx, corepack ni tar global de npm ; commandes administratives
+  conservées et testées dans migrate, y compris les seeds et tasks:run.
+- 1054 tests Vitest et 86 parcours navigateur distincts validés ; balayage de
+  70 URL aux deux largeurs, zéro violation CSP. Contrôles HTTPS Nginx locaux,
+  cookies Secure, erreurs 413/502, worker démarré puis arrêté proprement.
+- Audit Trivy élargi aux images : alertes Debian et npm global de migrate à
+  traiter, audit global non vert. Résultats, limites et en-têtes complets :
+  [PHASE12-03-VALIDATION.md](PHASE12-03-VALIDATION.md).
+
 ### Phase 12 — PR 2 : dépendances
 
 - 22 dépendances directes aux versions validées ; date npm au 25 novembre 2026.
@@ -359,6 +379,17 @@
 
 ## Décisions
 
+- Phase 12 PR 3 : deux hashes CSS fixes pour Sonner ; get-nonce 1.0.1 déjà
+  transitif devient direct pour Radix. Zod client jitless évite sa sonde eval.
+  Aucun unsafe-eval ni script unsafe-inline en production. Le nonce du document
+  reste actif lors des rafraîchissements RSC.
+- Rotation : ENCRYPTION_KEY_ID=primary et ENCRYPTION_DECRYPTION_KEYS={} par défaut,
+  huit anciennes clés au maximum. Tous les écrivains sont redémarrés avant la
+  rotation ; les anciennes clés restent hors ligne pour les sauvegardes concernées.
+- Retrait npm : absence dans le système de fichiers final, mais couches de base
+  inchangées ; image app +15403 octets, aucun gain de taille revendiqué.
+  npm reste dans migrate ; les tâches administratives n'utilisent plus worker npm.
+
 - Phase 12 livrée en sept PR successives, avec arrêt après chaque CI et rapport,
   sans merge par l'agent. PR 1 uniquement : correction des copies npm de cross-spawn,
   sans modification de la copie Next et sans test Windows demandé.
@@ -563,6 +594,15 @@
 
 ## Points ouverts
 
+- Audit images du 9 décembre 2026 : Trivy trouve 6 occurrences critiques Debian
+  dans app/worker, 172 critiques dans migrate (36 avis distincts, dont tar global
+  npm 7.5.4). Prévoir une mise à jour validée des bases Node/Debian et de npm
+  d'outillage, puis refaire le scan ; aucune exemption d'exploitabilité supposée.
+  Les cinq entrées npm du verrou restent distinctes de cet inventaire.
+- PR 3 : staging HTTPS, appareils réels, OAuth et Brevo réels non retestés ;
+  modèle Nginx à installer par l'exploitant. Pause/reprise entre lots testée,
+  pas d'arrêt électrique/SIGKILL pendant COMMIT ni restauration ancienne réelle.
+
 - Phase 12 PR 1 : la copie compilée de cross-spawn dans Next reste présente et
   non corrigée ; exposition Windows écartée pour les conteneurs Linux. Ne pas
   retirer ce suivi sur la seule disparition de l'alerte npm. Voir SECURITY.md.
@@ -718,8 +758,8 @@
   CSV, en conservant les garanties de concurrence et de confirmation atomique.
 - Si le volume d'employés le justifie, réduire le périmètre de l'empreinte
   d'aperçu et paginer les sélecteurs ; conserver les garanties transactionnelles.
-- Rotation des clés de chiffrement à concevoir dans les phases d'exploitation ;
-  conserver le format versionné. La purge des données techniques expirées est
-  livrée en phase 11.
+- Rotation des clés livrée en phase 12 PR 3 ; tester la restauration d'une ancienne
+  sauvegarde avec ses clés dans la PR d'exploitation. La purge des données
+  techniques expirées est livrée en phase 11.
 - Phases métier : invariants transactionnels décrits dans AGENTS.md.
 - Phase 12 : PWA et service worker.

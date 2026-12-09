@@ -1,0 +1,3028 @@
+[
+  {
+    "run": "http-full",
+    "title": "invitation, login, security and logout work without overflow",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 2108,
+    "documents": ["/invitation/[token]", "/profile/security", "/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "invitation, login, security and logout work without overflow",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1934,
+    "documents": ["/invitation/[token]", "/profile/security", "/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "admin invitation form is protected by role and queues invitations without SMTP",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 2751,
+    "documents": [
+      "/login",
+      "/profile/security",
+      "/admin/invitations",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "admin invitation form is protected by role and queues invitations without SMTP",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 2354,
+    "documents": [
+      "/login",
+      "/profile/security",
+      "/admin/invitations",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "public recovery pages work and invalid invitations remain neutral",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 988,
+    "documents": [
+      "/forgot-password",
+      "/verify-email",
+      "/reset-password",
+      "/invitation/[token]"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "public recovery pages work and invalid invitations remain neutral",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 904,
+    "documents": [
+      "/forgot-password",
+      "/verify-email",
+      "/reset-password",
+      "/invitation/[token]"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "departure workflow, reminders, PDF and explicit employee transition",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 16175,
+    "documents": [
+      "/checklists/new",
+      "/checklists",
+      "/dashboard",
+      "/checklists/templates/cmxgchh410006dsu2y4rh244a/edit",
+      "/checklists/cmxgchhm9002o01p8yutzmzns"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "departure workflow, reminders, PDF and explicit employee transition",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 18850,
+    "documents": [
+      "/checklists/new",
+      "/checklists",
+      "/dashboard",
+      "/checklists/templates/cmxgcky100006isu2tuqvgntr/edit",
+      "/checklists/cmxgckyg600c401p88lvqhzo6"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "technician limits and employee denial on pages and PDF",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 2204,
+    "documents": [
+      "/checklists/new",
+      "/checklists/templates",
+      "/forbidden",
+      "/checklists",
+      "/checklists/cmxgchty9004601p8hqkcdwqb",
+      "/employees/cmxgchthg000odsu2i0nyjupg"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "technician limits and employee denial on pages and PDF",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 2568,
+    "documents": [
+      "/checklists/new",
+      "/checklists/templates",
+      "/forbidden",
+      "/checklists",
+      "/checklists/cmxgcld2l00dm01p8s304ro9z",
+      "/employees/cmxgclcko000oisu2me069bvw"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "dashboard, assignments, search and personal home in light",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 6469,
+    "documents": [
+      "/",
+      "/dashboard",
+      "/assignments",
+      "/subscriptions/cmxgchvof001ndsu2jwdollfc",
+      "/subscriptions/cmxgchvof001ndsu2jwdollfc/edit",
+      "/forbidden",
+      "/my-space"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "dashboard, assignments, search and personal home in light",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 7730,
+    "documents": [
+      "/",
+      "/dashboard",
+      "/assignments",
+      "/subscriptions/cmxgclf3e001nisu24c37umb8",
+      "/subscriptions/cmxgclf3e001nisu24c37umb8/edit",
+      "/forbidden",
+      "/my-space"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "dashboard, assignments, search and personal home in dark",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 6292,
+    "documents": [
+      "/",
+      "/dashboard",
+      "/assignments",
+      "/subscriptions/cmxgci0os002mdsu2ik2r52iq",
+      "/subscriptions/cmxgci0os002mdsu2ik2r52iq/edit",
+      "/forbidden",
+      "/my-space"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "dashboard, assignments, search and personal home in dark",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 6364,
+    "documents": [
+      "/",
+      "/dashboard",
+      "/assignments",
+      "/subscriptions/cmxgcll0e002misu20kjwk61v",
+      "/subscriptions/cmxgcll0e002misu20kjwk61v/edit",
+      "/forbidden",
+      "/my-space"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "refreshes after browser back and enforces search HTTP/session boundaries",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1658,
+    "documents": ["/dashboard"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "refreshes after browser back and enforces search HTTP/session boundaries",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1419,
+    "documents": ["/dashboard"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: employee search, detail, departure, references and account warning",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 4769,
+    "documents": [
+      "/employees",
+      "/employees/cmxgci6tv0044dsu27rrv90r4",
+      "/employees/cmxgci6tv0044dsu27rrv90r4/edit",
+      "/admin/users",
+      "/references/departments"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: employee search, detail, departure, references and account warning",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 4858,
+    "documents": [
+      "/employees",
+      "/employees/cmxgclr1z0044isu2inqs6vwa",
+      "/employees/cmxgclr1z0044isu2inqs6vwa/edit",
+      "/admin/users",
+      "/references/departments"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "IT_MANAGER: creates an employee and manages an unused reference",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 3165,
+    "documents": ["/employees/new", "/references/organizations"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "IT_MANAGER: creates an employee and manages an unused reference",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 3299,
+    "documents": ["/employees/new", "/references/organizations"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: import errors, approved references and same-file manager",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1683,
+    "documents": ["/employees/import"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: import errors, approved references and same-file manager",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1485,
+    "documents": ["/employees/import"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: professional read-only view and sensitive response redaction",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1273,
+    "documents": [
+      "/employees/cmxgcieb1004qdsu2khk635lp",
+      "/employees/cmxgcieb1004qdsu2khk635lp/edit",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: professional read-only view and sensitive response redaction",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1283,
+    "documents": [
+      "/employees/cmxgclykc004qisu2xibtzly2",
+      "/employees/cmxgclykc004qisu2xibtzly2/edit",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own record and personal menu only",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1855,
+    "documents": [
+      "/profile",
+      "/employees",
+      "/forbidden",
+      "/employees/unknown-record"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own record and personal menu only",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1831,
+    "documents": [
+      "/profile",
+      "/employees",
+      "/forbidden",
+      "/employees/unknown-record"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: equipment list, history, typed form, labels and scan",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 3142,
+    "documents": [
+      "/equipment",
+      "/equipment/cmxgcigta0054dsu2roc40kpn",
+      "/equipment/cmxgcigts0057dsu21frvkvam/edit",
+      "/scan",
+      "/references/categories"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: equipment list, history, typed form, labels and scan",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 3977,
+    "documents": [
+      "/equipment",
+      "/equipment/cmxgcm1420054isu2femab3f5",
+      "/equipment/cmxgcm1540057isu21pf92o7l/edit",
+      "/scan",
+      "/references/categories"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: CSV errors and a successful confirmed import",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1326,
+    "documents": ["/equipment/import"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: CSV errors and a successful confirmed import",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1414,
+    "documents": ["/equipment/import"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: price redaction and assignment/return actions",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1741,
+    "documents": [
+      "/equipment/cmxgcikaj005tdsu2k2jtlplg",
+      "/equipment/cmxgcika3005qdsu2affiqxmy/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: price redaction and assignment/return actions",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1608,
+    "documents": [
+      "/equipment/cmxgcm5ax005tisu2tx5ovddx",
+      "/equipment/cmxgcm5a5005qisu2xxkw2cpf/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own equipment only, no next-holder identity and forbidden scan",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1752,
+    "documents": [
+      "/my-equipment",
+      "/equipment/cmxgcilnf0061dsu2jvxy5e9z",
+      "/scan",
+      "/forbidden",
+      "/equipment"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own equipment only, no next-holder identity and forbidden scan",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1623,
+    "documents": [
+      "/my-equipment",
+      "/equipment/cmxgcm6io0061isu2o2ruv349",
+      "/scan",
+      "/forbidden",
+      "/equipment"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: navigation, page boundary and real API status",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1888,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: navigation, page boundary and real API status",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1653,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "IT_MANAGER: navigation, page boundary and real API status",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1791,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/forbidden",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "IT_MANAGER: navigation, page boundary and real API status",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1997,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/forbidden",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: navigation, page boundary and real API status",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1797,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/forbidden",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: navigation, page boundary and real API status",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1391,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/forbidden",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: navigation, page boundary and real API status",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1466,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/forbidden",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: navigation, page boundary and real API status",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1355,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/forbidden",
+      "/admin/invitations",
+      "/admin/ui"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: users, filters, sessions, audit, themes and evidence",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 10935,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/admin/users/cmxgcissq006ldsu2by4hqtbr",
+      "/admin/audit",
+      "/profile/security",
+      "/admin/ui",
+      "/admin/audit/cmxgcisuj006rdsu2gkyts5hw"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: users, filters, sessions, audit, themes and evidence",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 11167,
+    "documents": [
+      "/profile",
+      "/admin/users",
+      "/admin/users/cmxgcmd42006lisu2uxptr1w7",
+      "/admin/audit",
+      "/profile/security",
+      "/admin/ui",
+      "/admin/audit/cmxgcmd4z006risu2yjmde8qz"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "components: keyboard focus, sheet, validation, confirmation and French 404",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1746,
+    "documents": ["/profile", "/admin/ui", "/unknown-foundation-path"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "components: keyboard focus, sheet, validation, confirmation and French 404",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1696,
+    "documents": ["/profile", "/admin/ui", "/unknown-foundation-path"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "loads the French home page without horizontal overflow",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 409,
+    "documents": ["/"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "loads the French home page without horizontal overflow",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 378,
+    "documents": ["/"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: VAT form, invoice list totals, files, payments and equipment links",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 5915,
+    "documents": [
+      "/invoices/new",
+      "/invoices/cmxgcj2zm0072dsu2lbe250nu",
+      "/invoices",
+      "/equipment/cmxgcj2yk006xdsu29667zx1m",
+      "/invoices/cmxgcj2zm0072dsu2lbe250nu/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: VAT form, invoice list totals, files, payments and equipment links",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 4958,
+    "documents": [
+      "/invoices/new",
+      "/invoices/cmxgcmndg0072isu2ga6hv424",
+      "/invoices",
+      "/equipment/cmxgcmnc0006xisu2g1f3r08n",
+      "/invoices/cmxgcmndg0072isu2ga6hv424/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "IT_MANAGER: equipment photos and software logo remain private",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 3028,
+    "documents": [
+      "/equipment/cmxgcj7j90078dsu21vraenlg",
+      "/software/cmxgcj7jx007cdsu265szgc61",
+      "/software"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "IT_MANAGER: equipment photos and software logo remain private",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 3642,
+    "documents": [
+      "/equipment/cmxgcmr670078isu2p21nlqgh",
+      "/software/cmxgcmr6y007cisu2ixuoqoc7",
+      "/software"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: invoice, export and direct attachment URLs are denied",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1901,
+    "documents": ["/invoices/cmxgcj9wv007rdsu2oinmbc5w", "/forbidden"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: invoice, export and direct attachment URLs are denied",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1797,
+    "documents": ["/invoices/cmxgcmu17007risu2gas9ummk", "/forbidden"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own photos only, inaccessible after return",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 3814,
+    "documents": ["/my-equipment"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own photos only, inaccessible after return",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 2355,
+    "documents": ["/my-equipment"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "real storage: binary validation, HEIC guidance and cross-origin denial",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1706,
+    "documents": ["/equipment/cmxgcjedo008ddsu2tl4qle0e"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "real storage: binary validation, HEIC guidance and cross-origin denial",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1079,
+    "documents": ["/equipment/cmxgcmx8l008disu2d6y9aq32"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "forced WebAuthn setup, login verification, second key and removal",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 6738,
+    "documents": [
+      "/login",
+      "/admin/invitations",
+      "/mfa/setup",
+      "/mfa/verify",
+      "/profile/security"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "forced WebAuthn setup, login verification, second key and removal",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 4691,
+    "documents": [
+      "/login",
+      "/admin/invitations",
+      "/mfa/setup",
+      "/mfa/verify",
+      "/profile/security"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TOTP setup, recovery login, low-code warning and regeneration",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 6609,
+    "documents": ["/login", "/profile/security"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TOTP setup, recovery login, low-code warning and regeneration",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 4660,
+    "documents": ["/login", "/profile/security"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "promotion blocks public pages and Server Actions at the next request",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1719,
+    "documents": ["/login", "/", "/mfa/setup", "/forgot-password"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "promotion blocks public pages and Server Actions at the next request",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1440,
+    "documents": ["/login", "/", "/mfa/setup", "/forgot-password"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "bell, preferences, admin history and protected retry",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 5654,
+    "documents": [
+      "/notifications",
+      "/profile/notifications",
+      "/admin/notifications",
+      "/dashboard"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "bell, preferences, admin history and protected retry",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 5031,
+    "documents": [
+      "/notifications",
+      "/profile/notifications",
+      "/admin/notifications",
+      "/dashboard"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "employee sees only personal notifications and cannot administer",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1645,
+    "documents": [
+      "/notifications",
+      "/admin/notifications",
+      "/forbidden",
+      "/profile/notifications"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "employee sees only personal notifications and cannot administer",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1112,
+    "documents": [
+      "/notifications",
+      "/admin/notifications",
+      "/forbidden",
+      "/profile/notifications"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: catalog, subscription, bulk grant, review and departure checklist",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 4038,
+    "documents": [
+      "/software",
+      "/subscriptions/cmxgcjx91008zdsu25d3vb211",
+      "/accounts/review",
+      "/employees/cmxgcjx990090dsu2ztm12snj/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: catalog, subscription, bulk grant, review and departure checklist",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 3159,
+    "documents": [
+      "/software",
+      "/subscriptions/cmxgcnbf3008zisu22sy3ow1e",
+      "/accounts/review",
+      "/employees/cmxgcnbfh0090isu2yigvx1xj/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: encrypted key, explicit reveal, expiry, visibility and protected HTTP route",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 22699,
+    "documents": ["/licenses/cmxgck0gv009hdsu2ewzw2sme"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: encrypted key, explicit reveal, expiry, visibility and protected HTTP route",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 21933,
+    "documents": ["/licenses/cmxgcndv1009hisu2hwnuntaa"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own software and accounts, no financial or key data",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1309,
+    "documents": [
+      "/my-software",
+      "/my-accounts",
+      "/subscriptions",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "EMPLOYEE: own software and accounts, no financial or key data",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1385,
+    "documents": [
+      "/my-software",
+      "/my-accounts",
+      "/subscriptions",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: editors persist catalogue, offers, subscriptions and account grants",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 2595,
+    "documents": [
+      "/software/cmxgckivk00a2dsu284ze6c1f/edit",
+      "/software/cmxgckivk00a2dsu284ze6c1f/plans/new",
+      "/subscriptions/new",
+      "/accounts/cmxgckiws00aadsu2csunkgvv/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ADMIN: editors persist catalogue, offers, subscriptions and account grants",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 2719,
+    "documents": [
+      "/software/cmxgcnvtl00a2isu2fag9qduf/edit",
+      "/software/cmxgcnvtl00a2isu2fag9qduf/plans/new",
+      "/subscriptions/new",
+      "/accounts/cmxgcnvuu00aaisu2nrh1jtty/edit"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: read access without finances, mutation UI or key endpoint",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1375,
+    "documents": [
+      "/software/cmxgckkwp00agdsu29hs434nf",
+      "/licenses/cmxgckkz300amdsu2mgszvdng",
+      "/accounts/cmxgckkzj00aodsu2yjljtnvt"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "TECHNICIAN: read access without finances, mutation UI or key endpoint",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1377,
+    "documents": [
+      "/software/cmxgcnxyy00agisu2o6ah73jw",
+      "/licenses/cmxgcny0h00amisu2feluk3l2",
+      "/accounts/cmxgcny0y00aoisu2yezmqm1q"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ticket lifecycle, private files and application integrations",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 6167,
+    "documents": [
+      "/my-space",
+      "/tickets/cmxgckmsn00a901p84xaykdu1",
+      "/tickets",
+      "/dashboard",
+      "/employees/cmxgckm4e00audsu2ls3ylorx",
+      "/equipment/cmxgckm5f00axdsu24ik2zut3"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ticket lifecycle, private files and application integrations",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 7319,
+    "documents": [
+      "/my-space",
+      "/tickets/cmxgco00700jp01p82otdfsms",
+      "/tickets",
+      "/dashboard",
+      "/employees/cmxgcnz6200auisu24frbb4ul",
+      "/equipment/cmxgcnz8100axisu2059hbz78"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ticket HTTP boundaries reject spoofing, missing MFA, cross-origin and oversized bodies",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 931,
+    "documents": [],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "ticket HTTP boundaries reject spoofing, missing MFA, cross-origin and oversized bodies",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 927,
+    "documents": [],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "none mode warns administrators on dashboard and administration only",
+    "project": "mobile",
+    "status": "skipped",
+    "duration": 202,
+    "documents": [],
+    "cspErrors": []
+  },
+  {
+    "run": "http-full",
+    "title": "none mode warns administrators on dashboard and administration only",
+    "project": "desktop",
+    "status": "skipped",
+    "duration": 234,
+    "documents": [],
+    "cspErrors": []
+  },
+  {
+    "run": "http-pages",
+    "title": "security: every page, response policies, nonce renewal, camera documents and theme",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 20504,
+    "pageCoverage": [
+      {
+        "route": "/",
+        "finalPath": "/",
+        "status": 200
+      },
+      {
+        "route": "/login",
+        "finalPath": "/login",
+        "status": 200
+      },
+      {
+        "route": "/forgot-password",
+        "finalPath": "/forgot-password",
+        "status": 200
+      },
+      {
+        "route": "/reset-password",
+        "finalPath": "/reset-password",
+        "status": 200
+      },
+      {
+        "route": "/verify-email",
+        "finalPath": "/verify-email",
+        "status": 200
+      },
+      {
+        "route": "/invitation/[token]",
+        "finalPath": "/invitation/[token]",
+        "status": 200
+      },
+      {
+        "route": "/accounts/new",
+        "finalPath": "/accounts/new",
+        "status": 200
+      },
+      {
+        "route": "/accounts",
+        "finalPath": "/accounts",
+        "status": 200
+      },
+      {
+        "route": "/accounts/review",
+        "finalPath": "/accounts/review",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]/edit",
+        "finalPath": "/accounts/fixture-account/edit",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]",
+        "finalPath": "/accounts/fixture-account",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit",
+        "finalPath": "/admin/audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit/[id]",
+        "finalPath": "/admin/audit/fixture-audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/invitations",
+        "finalPath": "/admin/invitations",
+        "status": 200
+      },
+      {
+        "route": "/admin/mfa",
+        "finalPath": "/admin/mfa",
+        "status": 200
+      },
+      {
+        "route": "/admin/notifications",
+        "finalPath": "/admin/notifications",
+        "status": 200
+      },
+      {
+        "route": "/admin/ui",
+        "finalPath": "/admin/ui",
+        "status": 200
+      },
+      {
+        "route": "/admin/users",
+        "finalPath": "/admin/users",
+        "status": 200
+      },
+      {
+        "route": "/admin/users/[id]",
+        "finalPath": "/admin/users/fixture-user",
+        "status": 200
+      },
+      {
+        "route": "/assignments",
+        "finalPath": "/assignments",
+        "status": 200
+      },
+      {
+        "route": "/checklists/new",
+        "finalPath": "/checklists/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists",
+        "finalPath": "/checklists",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/new",
+        "finalPath": "/checklists/templates/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates",
+        "finalPath": "/checklists/templates",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/[id]/edit",
+        "finalPath": "/checklists/templates/fixture-template/edit",
+        "status": 200
+      },
+      {
+        "route": "/checklists/[id]",
+        "finalPath": "/checklists/fixture-checklist",
+        "status": 200
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "status": 200
+      },
+      {
+        "route": "/employees/import",
+        "finalPath": "/employees/import",
+        "status": 200
+      },
+      {
+        "route": "/employees/new",
+        "finalPath": "/employees/new",
+        "status": 200
+      },
+      {
+        "route": "/employees",
+        "finalPath": "/employees",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]/edit",
+        "finalPath": "/employees/fixture-employee/edit",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]",
+        "finalPath": "/employees/fixture-employee",
+        "status": 200
+      },
+      {
+        "route": "/equipment/import",
+        "finalPath": "/equipment/import",
+        "status": 200
+      },
+      {
+        "route": "/equipment/new",
+        "finalPath": "/equipment/new",
+        "status": 200
+      },
+      {
+        "route": "/equipment",
+        "finalPath": "/equipment",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]/edit",
+        "finalPath": "/equipment/fixture-equipment/edit",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]",
+        "finalPath": "/equipment/fixture-equipment",
+        "status": 200
+      },
+      {
+        "route": "/forbidden",
+        "finalPath": "/forbidden",
+        "status": 200
+      },
+      {
+        "route": "/invoices/new",
+        "finalPath": "/invoices/new",
+        "status": 200
+      },
+      {
+        "route": "/invoices",
+        "finalPath": "/invoices",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]/edit",
+        "finalPath": "/invoices/fixture-invoice/edit",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]",
+        "finalPath": "/invoices/fixture-invoice",
+        "status": 200
+      },
+      {
+        "route": "/licenses",
+        "finalPath": "/licenses",
+        "status": 200
+      },
+      {
+        "route": "/licenses/[id]",
+        "finalPath": "/licenses/fixture-license",
+        "status": 200
+      },
+      {
+        "route": "/my-accounts",
+        "finalPath": "/my-accounts",
+        "status": 200
+      },
+      {
+        "route": "/my-equipment",
+        "finalPath": "/my-equipment",
+        "status": 200
+      },
+      {
+        "route": "/my-software",
+        "finalPath": "/my-software",
+        "status": 200
+      },
+      {
+        "route": "/my-space",
+        "finalPath": "/my-space",
+        "status": 200
+      },
+      {
+        "route": "/notifications",
+        "finalPath": "/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile/notifications",
+        "finalPath": "/profile/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile",
+        "finalPath": "/profile",
+        "status": 200
+      },
+      {
+        "route": "/profile/security",
+        "finalPath": "/profile/security",
+        "status": 200
+      },
+      {
+        "route": "/references/categories",
+        "finalPath": "/references/categories",
+        "status": 200
+      },
+      {
+        "route": "/references",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/references/suppliers",
+        "finalPath": "/references/suppliers",
+        "status": 200
+      },
+      {
+        "route": "/references/[kind]",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/scan",
+        "finalPath": "/scan",
+        "status": 200
+      },
+      {
+        "route": "/software/new",
+        "finalPath": "/software/new",
+        "status": 200
+      },
+      {
+        "route": "/software",
+        "finalPath": "/software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/edit",
+        "finalPath": "/software/fixture-software/edit",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]",
+        "finalPath": "/software/fixture-software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/new",
+        "finalPath": "/software/fixture-software/plans/new",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/[planId]/edit",
+        "finalPath": "/software/fixture-software/plans/fixture-plan/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/new",
+        "finalPath": "/subscriptions/new",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions",
+        "finalPath": "/subscriptions",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]/edit",
+        "finalPath": "/subscriptions/fixture-subscription/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]",
+        "finalPath": "/subscriptions/fixture-subscription",
+        "status": 200
+      },
+      {
+        "route": "/tickets/new",
+        "finalPath": "/tickets/new",
+        "status": 200
+      },
+      {
+        "route": "/tickets",
+        "finalPath": "/tickets",
+        "status": 200
+      },
+      {
+        "route": "/tickets/[id]",
+        "finalPath": "/tickets/fixture-ticket",
+        "status": 200
+      }
+    ],
+    "documents": [
+      "/",
+      "/login",
+      "/forgot-password",
+      "/reset-password",
+      "/verify-email",
+      "/invitation/[token]",
+      "/accounts/new",
+      "/accounts",
+      "/accounts/review",
+      "/accounts/ab26e9db-617a-4522-8385-db185e2dea78-account/edit",
+      "/accounts/ab26e9db-617a-4522-8385-db185e2dea78-account",
+      "/admin/audit",
+      "/admin/audit/ab26e9db-617a-4522-8385-db185e2dea78-audit",
+      "/admin/invitations",
+      "/admin/mfa",
+      "/admin/notifications",
+      "/admin/ui",
+      "/admin/users",
+      "/admin/users/ab26e9db-617a-4522-8385-db185e2dea78-user",
+      "/assignments",
+      "/checklists/new",
+      "/checklists",
+      "/checklists/templates/new",
+      "/checklists/templates",
+      "/checklists/templates/ab26e9db-617a-4522-8385-db185e2dea78-template/edit",
+      "/checklists/ab26e9db-617a-4522-8385-db185e2dea78-checklist",
+      "/dashboard",
+      "/employees/import",
+      "/employees/new",
+      "/employees",
+      "/employees/ab26e9db-617a-4522-8385-db185e2dea78-employee/edit",
+      "/employees/ab26e9db-617a-4522-8385-db185e2dea78-employee",
+      "/equipment/import",
+      "/equipment/new",
+      "/equipment",
+      "/equipment/ab26e9db-617a-4522-8385-db185e2dea78-equipment/edit",
+      "/equipment/ab26e9db-617a-4522-8385-db185e2dea78-equipment",
+      "/forbidden",
+      "/invoices/new",
+      "/invoices",
+      "/invoices/ab26e9db-617a-4522-8385-db185e2dea78-invoice/edit",
+      "/invoices/ab26e9db-617a-4522-8385-db185e2dea78-invoice",
+      "/licenses",
+      "/licenses/ab26e9db-617a-4522-8385-db185e2dea78-license",
+      "/my-accounts",
+      "/my-equipment",
+      "/my-software",
+      "/my-space",
+      "/notifications",
+      "/profile/notifications",
+      "/profile",
+      "/profile/security",
+      "/references/categories",
+      "/references",
+      "/references/organizations",
+      "/references/suppliers",
+      "/scan",
+      "/software/new",
+      "/software",
+      "/software/ab26e9db-617a-4522-8385-db185e2dea78-software/edit",
+      "/software/ab26e9db-617a-4522-8385-db185e2dea78-software",
+      "/software/ab26e9db-617a-4522-8385-db185e2dea78-software/plans/new",
+      "/software/ab26e9db-617a-4522-8385-db185e2dea78-software/plans/ab26e9db-617a-4522-8385-db185e2dea78-plan/edit",
+      "/subscriptions/new",
+      "/subscriptions",
+      "/subscriptions/ab26e9db-617a-4522-8385-db185e2dea78-subscription/edit",
+      "/subscriptions/ab26e9db-617a-4522-8385-db185e2dea78-subscription",
+      "/tickets/new",
+      "/tickets",
+      "/tickets/ab26e9db-617a-4522-8385-db185e2dea78-ticket"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-pages",
+    "title": "security: every page, response policies, nonce renewal, camera documents and theme",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 27437,
+    "pageCoverage": [
+      {
+        "route": "/",
+        "finalPath": "/",
+        "status": 200
+      },
+      {
+        "route": "/login",
+        "finalPath": "/login",
+        "status": 200
+      },
+      {
+        "route": "/forgot-password",
+        "finalPath": "/forgot-password",
+        "status": 200
+      },
+      {
+        "route": "/reset-password",
+        "finalPath": "/reset-password",
+        "status": 200
+      },
+      {
+        "route": "/verify-email",
+        "finalPath": "/verify-email",
+        "status": 200
+      },
+      {
+        "route": "/invitation/[token]",
+        "finalPath": "/invitation/[token]",
+        "status": 200
+      },
+      {
+        "route": "/accounts/new",
+        "finalPath": "/accounts/new",
+        "status": 200
+      },
+      {
+        "route": "/accounts",
+        "finalPath": "/accounts",
+        "status": 200
+      },
+      {
+        "route": "/accounts/review",
+        "finalPath": "/accounts/review",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]/edit",
+        "finalPath": "/accounts/fixture-account/edit",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]",
+        "finalPath": "/accounts/fixture-account",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit",
+        "finalPath": "/admin/audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit/[id]",
+        "finalPath": "/admin/audit/fixture-audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/invitations",
+        "finalPath": "/admin/invitations",
+        "status": 200
+      },
+      {
+        "route": "/admin/mfa",
+        "finalPath": "/admin/mfa",
+        "status": 200
+      },
+      {
+        "route": "/admin/notifications",
+        "finalPath": "/admin/notifications",
+        "status": 200
+      },
+      {
+        "route": "/admin/ui",
+        "finalPath": "/admin/ui",
+        "status": 200
+      },
+      {
+        "route": "/admin/users",
+        "finalPath": "/admin/users",
+        "status": 200
+      },
+      {
+        "route": "/admin/users/[id]",
+        "finalPath": "/admin/users/fixture-user",
+        "status": 200
+      },
+      {
+        "route": "/assignments",
+        "finalPath": "/assignments",
+        "status": 200
+      },
+      {
+        "route": "/checklists/new",
+        "finalPath": "/checklists/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists",
+        "finalPath": "/checklists",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/new",
+        "finalPath": "/checklists/templates/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates",
+        "finalPath": "/checklists/templates",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/[id]/edit",
+        "finalPath": "/checklists/templates/fixture-template/edit",
+        "status": 200
+      },
+      {
+        "route": "/checklists/[id]",
+        "finalPath": "/checklists/fixture-checklist",
+        "status": 200
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "status": 200
+      },
+      {
+        "route": "/employees/import",
+        "finalPath": "/employees/import",
+        "status": 200
+      },
+      {
+        "route": "/employees/new",
+        "finalPath": "/employees/new",
+        "status": 200
+      },
+      {
+        "route": "/employees",
+        "finalPath": "/employees",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]/edit",
+        "finalPath": "/employees/fixture-employee/edit",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]",
+        "finalPath": "/employees/fixture-employee",
+        "status": 200
+      },
+      {
+        "route": "/equipment/import",
+        "finalPath": "/equipment/import",
+        "status": 200
+      },
+      {
+        "route": "/equipment/new",
+        "finalPath": "/equipment/new",
+        "status": 200
+      },
+      {
+        "route": "/equipment",
+        "finalPath": "/equipment",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]/edit",
+        "finalPath": "/equipment/fixture-equipment/edit",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]",
+        "finalPath": "/equipment/fixture-equipment",
+        "status": 200
+      },
+      {
+        "route": "/forbidden",
+        "finalPath": "/forbidden",
+        "status": 200
+      },
+      {
+        "route": "/invoices/new",
+        "finalPath": "/invoices/new",
+        "status": 200
+      },
+      {
+        "route": "/invoices",
+        "finalPath": "/invoices",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]/edit",
+        "finalPath": "/invoices/fixture-invoice/edit",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]",
+        "finalPath": "/invoices/fixture-invoice",
+        "status": 200
+      },
+      {
+        "route": "/licenses",
+        "finalPath": "/licenses",
+        "status": 200
+      },
+      {
+        "route": "/licenses/[id]",
+        "finalPath": "/licenses/fixture-license",
+        "status": 200
+      },
+      {
+        "route": "/my-accounts",
+        "finalPath": "/my-accounts",
+        "status": 200
+      },
+      {
+        "route": "/my-equipment",
+        "finalPath": "/my-equipment",
+        "status": 200
+      },
+      {
+        "route": "/my-software",
+        "finalPath": "/my-software",
+        "status": 200
+      },
+      {
+        "route": "/my-space",
+        "finalPath": "/my-space",
+        "status": 200
+      },
+      {
+        "route": "/notifications",
+        "finalPath": "/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile/notifications",
+        "finalPath": "/profile/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile",
+        "finalPath": "/profile",
+        "status": 200
+      },
+      {
+        "route": "/profile/security",
+        "finalPath": "/profile/security",
+        "status": 200
+      },
+      {
+        "route": "/references/categories",
+        "finalPath": "/references/categories",
+        "status": 200
+      },
+      {
+        "route": "/references",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/references/suppliers",
+        "finalPath": "/references/suppliers",
+        "status": 200
+      },
+      {
+        "route": "/references/[kind]",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/scan",
+        "finalPath": "/scan",
+        "status": 200
+      },
+      {
+        "route": "/software/new",
+        "finalPath": "/software/new",
+        "status": 200
+      },
+      {
+        "route": "/software",
+        "finalPath": "/software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/edit",
+        "finalPath": "/software/fixture-software/edit",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]",
+        "finalPath": "/software/fixture-software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/new",
+        "finalPath": "/software/fixture-software/plans/new",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/[planId]/edit",
+        "finalPath": "/software/fixture-software/plans/fixture-plan/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/new",
+        "finalPath": "/subscriptions/new",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions",
+        "finalPath": "/subscriptions",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]/edit",
+        "finalPath": "/subscriptions/fixture-subscription/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]",
+        "finalPath": "/subscriptions/fixture-subscription",
+        "status": 200
+      },
+      {
+        "route": "/tickets/new",
+        "finalPath": "/tickets/new",
+        "status": 200
+      },
+      {
+        "route": "/tickets",
+        "finalPath": "/tickets",
+        "status": 200
+      },
+      {
+        "route": "/tickets/[id]",
+        "finalPath": "/tickets/fixture-ticket",
+        "status": 200
+      }
+    ],
+    "documents": [
+      "/",
+      "/login",
+      "/forgot-password",
+      "/reset-password",
+      "/verify-email",
+      "/invitation/[token]",
+      "/accounts/new",
+      "/accounts",
+      "/accounts/review",
+      "/accounts/15b03e42-ab39-44a5-8fef-ec799261a932-account/edit",
+      "/accounts/15b03e42-ab39-44a5-8fef-ec799261a932-account",
+      "/admin/audit",
+      "/admin/audit/15b03e42-ab39-44a5-8fef-ec799261a932-audit",
+      "/admin/invitations",
+      "/admin/mfa",
+      "/admin/notifications",
+      "/admin/ui",
+      "/admin/users",
+      "/admin/users/15b03e42-ab39-44a5-8fef-ec799261a932-user",
+      "/assignments",
+      "/checklists/new",
+      "/checklists",
+      "/checklists/templates/new",
+      "/checklists/templates",
+      "/checklists/templates/15b03e42-ab39-44a5-8fef-ec799261a932-template/edit",
+      "/checklists/15b03e42-ab39-44a5-8fef-ec799261a932-checklist",
+      "/dashboard",
+      "/employees/import",
+      "/employees/new",
+      "/employees",
+      "/employees/15b03e42-ab39-44a5-8fef-ec799261a932-employee/edit",
+      "/employees/15b03e42-ab39-44a5-8fef-ec799261a932-employee",
+      "/equipment/import",
+      "/equipment/new",
+      "/equipment",
+      "/equipment/15b03e42-ab39-44a5-8fef-ec799261a932-equipment/edit",
+      "/equipment/15b03e42-ab39-44a5-8fef-ec799261a932-equipment",
+      "/forbidden",
+      "/invoices/new",
+      "/invoices",
+      "/invoices/15b03e42-ab39-44a5-8fef-ec799261a932-invoice/edit",
+      "/invoices/15b03e42-ab39-44a5-8fef-ec799261a932-invoice",
+      "/licenses",
+      "/licenses/15b03e42-ab39-44a5-8fef-ec799261a932-license",
+      "/my-accounts",
+      "/my-equipment",
+      "/my-software",
+      "/my-space",
+      "/notifications",
+      "/profile/notifications",
+      "/profile",
+      "/profile/security",
+      "/references/categories",
+      "/references",
+      "/references/organizations",
+      "/references/suppliers",
+      "/scan",
+      "/software/new",
+      "/software",
+      "/software/15b03e42-ab39-44a5-8fef-ec799261a932-software/edit",
+      "/software/15b03e42-ab39-44a5-8fef-ec799261a932-software",
+      "/software/15b03e42-ab39-44a5-8fef-ec799261a932-software/plans/new",
+      "/software/15b03e42-ab39-44a5-8fef-ec799261a932-software/plans/15b03e42-ab39-44a5-8fef-ec799261a932-plan/edit",
+      "/subscriptions/new",
+      "/subscriptions",
+      "/subscriptions/15b03e42-ab39-44a5-8fef-ec799261a932-subscription/edit",
+      "/subscriptions/15b03e42-ab39-44a5-8fef-ec799261a932-subscription",
+      "/tickets/new",
+      "/tickets",
+      "/tickets/15b03e42-ab39-44a5-8fef-ec799261a932-ticket"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "invitation, login, security and logout work without overflow",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 14645,
+    "documents": ["/invitation/[token]", "/profile/security", "/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "invitation, login, security and logout work without overflow",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 4251,
+    "documents": ["/invitation/[token]", "/profile/security", "/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "admin invitation form is protected by role and queues invitations without SMTP",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 4501,
+    "documents": [
+      "/login",
+      "/profile/security",
+      "/admin/invitations",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "admin invitation form is protected by role and queues invitations without SMTP",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 2105,
+    "documents": [
+      "/login",
+      "/profile/security",
+      "/admin/invitations",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "public recovery pages work and invalid invitations remain neutral",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 2683,
+    "documents": [
+      "/forgot-password",
+      "/verify-email",
+      "/reset-password",
+      "/invitation/[token]"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "public recovery pages work and invalid invitations remain neutral",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 990,
+    "documents": [
+      "/forgot-password",
+      "/verify-email",
+      "/reset-password",
+      "/invitation/[token]"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "forced WebAuthn setup, login verification, second key and removal",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 10337,
+    "documents": [
+      "/login",
+      "/admin/invitations",
+      "/mfa/setup",
+      "/mfa/verify",
+      "/profile/security"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "forced WebAuthn setup, login verification, second key and removal",
+    "project": "desktop",
+    "status": "failed",
+    "duration": 5866,
+    "documents": ["/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "TOTP setup, recovery login, low-code warning and regeneration",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 7254,
+    "documents": ["/login", "/profile/security"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "TOTP setup, recovery login, low-code warning and regeneration",
+    "project": "desktop",
+    "status": "failed",
+    "duration": 5780,
+    "documents": ["/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "promotion blocks public pages and Server Actions at the next request",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 1962,
+    "documents": ["/login", "/", "/mfa/setup", "/forgot-password"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "promotion blocks public pages and Server Actions at the next request",
+    "project": "desktop",
+    "status": "failed",
+    "duration": 5993,
+    "documents": ["/login"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "security: every page, response policies, nonce renewal, camera documents and theme",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 29429,
+    "pageCoverage": [
+      {
+        "route": "/",
+        "finalPath": "/",
+        "status": 200
+      },
+      {
+        "route": "/login",
+        "finalPath": "/login",
+        "status": 200
+      },
+      {
+        "route": "/forgot-password",
+        "finalPath": "/forgot-password",
+        "status": 200
+      },
+      {
+        "route": "/reset-password",
+        "finalPath": "/reset-password",
+        "status": 200
+      },
+      {
+        "route": "/verify-email",
+        "finalPath": "/verify-email",
+        "status": 200
+      },
+      {
+        "route": "/invitation/[token]",
+        "finalPath": "/invitation/[token]",
+        "status": 200
+      },
+      {
+        "route": "/accounts/new",
+        "finalPath": "/accounts/new",
+        "status": 200
+      },
+      {
+        "route": "/accounts",
+        "finalPath": "/accounts",
+        "status": 200
+      },
+      {
+        "route": "/accounts/review",
+        "finalPath": "/accounts/review",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]/edit",
+        "finalPath": "/accounts/fixture-account/edit",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]",
+        "finalPath": "/accounts/fixture-account",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit",
+        "finalPath": "/admin/audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit/[id]",
+        "finalPath": "/admin/audit/fixture-audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/invitations",
+        "finalPath": "/admin/invitations",
+        "status": 200
+      },
+      {
+        "route": "/admin/mfa",
+        "finalPath": "/admin/mfa",
+        "status": 200
+      },
+      {
+        "route": "/admin/notifications",
+        "finalPath": "/admin/notifications",
+        "status": 200
+      },
+      {
+        "route": "/admin/ui",
+        "finalPath": "/admin/ui",
+        "status": 200
+      },
+      {
+        "route": "/admin/users",
+        "finalPath": "/admin/users",
+        "status": 200
+      },
+      {
+        "route": "/admin/users/[id]",
+        "finalPath": "/admin/users/fixture-user",
+        "status": 200
+      },
+      {
+        "route": "/assignments",
+        "finalPath": "/assignments",
+        "status": 200
+      },
+      {
+        "route": "/checklists/new",
+        "finalPath": "/checklists/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists",
+        "finalPath": "/checklists",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/new",
+        "finalPath": "/checklists/templates/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates",
+        "finalPath": "/checklists/templates",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/[id]/edit",
+        "finalPath": "/checklists/templates/fixture-template/edit",
+        "status": 200
+      },
+      {
+        "route": "/checklists/[id]",
+        "finalPath": "/checklists/fixture-checklist",
+        "status": 200
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "status": 200
+      },
+      {
+        "route": "/employees/import",
+        "finalPath": "/employees/import",
+        "status": 200
+      },
+      {
+        "route": "/employees/new",
+        "finalPath": "/employees/new",
+        "status": 200
+      },
+      {
+        "route": "/employees",
+        "finalPath": "/employees",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]/edit",
+        "finalPath": "/employees/fixture-employee/edit",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]",
+        "finalPath": "/employees/fixture-employee",
+        "status": 200
+      },
+      {
+        "route": "/equipment/import",
+        "finalPath": "/equipment/import",
+        "status": 200
+      },
+      {
+        "route": "/equipment/new",
+        "finalPath": "/equipment/new",
+        "status": 200
+      },
+      {
+        "route": "/equipment",
+        "finalPath": "/equipment",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]/edit",
+        "finalPath": "/equipment/fixture-equipment/edit",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]",
+        "finalPath": "/equipment/fixture-equipment",
+        "status": 200
+      },
+      {
+        "route": "/forbidden",
+        "finalPath": "/forbidden",
+        "status": 200
+      },
+      {
+        "route": "/invoices/new",
+        "finalPath": "/invoices/new",
+        "status": 200
+      },
+      {
+        "route": "/invoices",
+        "finalPath": "/invoices",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]/edit",
+        "finalPath": "/invoices/fixture-invoice/edit",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]",
+        "finalPath": "/invoices/fixture-invoice",
+        "status": 200
+      },
+      {
+        "route": "/licenses",
+        "finalPath": "/licenses",
+        "status": 200
+      },
+      {
+        "route": "/licenses/[id]",
+        "finalPath": "/licenses/fixture-license",
+        "status": 200
+      },
+      {
+        "route": "/my-accounts",
+        "finalPath": "/my-accounts",
+        "status": 200
+      },
+      {
+        "route": "/my-equipment",
+        "finalPath": "/my-equipment",
+        "status": 200
+      },
+      {
+        "route": "/my-software",
+        "finalPath": "/my-software",
+        "status": 200
+      },
+      {
+        "route": "/my-space",
+        "finalPath": "/my-space",
+        "status": 200
+      },
+      {
+        "route": "/notifications",
+        "finalPath": "/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile/notifications",
+        "finalPath": "/profile/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile",
+        "finalPath": "/profile",
+        "status": 200
+      },
+      {
+        "route": "/profile/security",
+        "finalPath": "/profile/security",
+        "status": 200
+      },
+      {
+        "route": "/references/categories",
+        "finalPath": "/references/categories",
+        "status": 200
+      },
+      {
+        "route": "/references",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/references/suppliers",
+        "finalPath": "/references/suppliers",
+        "status": 200
+      },
+      {
+        "route": "/references/[kind]",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/scan",
+        "finalPath": "/scan",
+        "status": 200
+      },
+      {
+        "route": "/software/new",
+        "finalPath": "/software/new",
+        "status": 200
+      },
+      {
+        "route": "/software",
+        "finalPath": "/software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/edit",
+        "finalPath": "/software/fixture-software/edit",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]",
+        "finalPath": "/software/fixture-software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/new",
+        "finalPath": "/software/fixture-software/plans/new",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/[planId]/edit",
+        "finalPath": "/software/fixture-software/plans/fixture-plan/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/new",
+        "finalPath": "/subscriptions/new",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions",
+        "finalPath": "/subscriptions",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]/edit",
+        "finalPath": "/subscriptions/fixture-subscription/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]",
+        "finalPath": "/subscriptions/fixture-subscription",
+        "status": 200
+      },
+      {
+        "route": "/tickets/new",
+        "finalPath": "/tickets/new",
+        "status": 200
+      },
+      {
+        "route": "/tickets",
+        "finalPath": "/tickets",
+        "status": 200
+      },
+      {
+        "route": "/tickets/[id]",
+        "finalPath": "/tickets/fixture-ticket",
+        "status": 200
+      }
+    ],
+    "documents": [
+      "/",
+      "/login",
+      "/forgot-password",
+      "/reset-password",
+      "/verify-email",
+      "/invitation/[token]",
+      "/accounts/new",
+      "/accounts",
+      "/accounts/review",
+      "/accounts/b2522257-16a2-452c-bea5-cf78f4e96f28-account/edit",
+      "/accounts/b2522257-16a2-452c-bea5-cf78f4e96f28-account",
+      "/admin/audit",
+      "/admin/audit/b2522257-16a2-452c-bea5-cf78f4e96f28-audit",
+      "/admin/invitations",
+      "/admin/mfa",
+      "/admin/notifications",
+      "/admin/ui",
+      "/admin/users",
+      "/admin/users/b2522257-16a2-452c-bea5-cf78f4e96f28-user",
+      "/assignments",
+      "/checklists/new",
+      "/checklists",
+      "/checklists/templates/new",
+      "/checklists/templates",
+      "/checklists/templates/b2522257-16a2-452c-bea5-cf78f4e96f28-template/edit",
+      "/checklists/b2522257-16a2-452c-bea5-cf78f4e96f28-checklist",
+      "/dashboard",
+      "/employees/import",
+      "/employees/new",
+      "/employees",
+      "/employees/b2522257-16a2-452c-bea5-cf78f4e96f28-employee/edit",
+      "/employees/b2522257-16a2-452c-bea5-cf78f4e96f28-employee",
+      "/equipment/import",
+      "/equipment/new",
+      "/equipment",
+      "/equipment/b2522257-16a2-452c-bea5-cf78f4e96f28-equipment/edit",
+      "/equipment/b2522257-16a2-452c-bea5-cf78f4e96f28-equipment",
+      "/forbidden",
+      "/invoices/new",
+      "/invoices",
+      "/invoices/b2522257-16a2-452c-bea5-cf78f4e96f28-invoice/edit",
+      "/invoices/b2522257-16a2-452c-bea5-cf78f4e96f28-invoice",
+      "/licenses",
+      "/licenses/b2522257-16a2-452c-bea5-cf78f4e96f28-license",
+      "/my-accounts",
+      "/my-equipment",
+      "/my-software",
+      "/my-space",
+      "/notifications",
+      "/profile/notifications",
+      "/profile",
+      "/profile/security",
+      "/references/categories",
+      "/references",
+      "/references/organizations",
+      "/references/suppliers",
+      "/scan",
+      "/software/new",
+      "/software",
+      "/software/b2522257-16a2-452c-bea5-cf78f4e96f28-software/edit",
+      "/software/b2522257-16a2-452c-bea5-cf78f4e96f28-software",
+      "/software/b2522257-16a2-452c-bea5-cf78f4e96f28-software/plans/new",
+      "/software/b2522257-16a2-452c-bea5-cf78f4e96f28-software/plans/b2522257-16a2-452c-bea5-cf78f4e96f28-plan/edit",
+      "/subscriptions/new",
+      "/subscriptions",
+      "/subscriptions/b2522257-16a2-452c-bea5-cf78f4e96f28-subscription/edit",
+      "/subscriptions/b2522257-16a2-452c-bea5-cf78f4e96f28-subscription",
+      "/tickets/new",
+      "/tickets",
+      "/tickets/b2522257-16a2-452c-bea5-cf78f4e96f28-ticket"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-initial",
+    "title": "security: every page, response policies, nonce renewal, camera documents and theme",
+    "project": "desktop",
+    "status": "failed",
+    "duration": 1559,
+    "documents": [
+      "/",
+      "/login",
+      "/forgot-password",
+      "/reset-password",
+      "/verify-email",
+      "/invitation/[token]"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "invitation, login, security and logout work without overflow",
+    "project": "desktop",
+    "status": "failed",
+    "duration": 6197,
+    "documents": ["/invitation/[token]"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "admin invitation form is protected by role and queues invitations without SMTP",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 2360,
+    "documents": [
+      "/login",
+      "/profile/security",
+      "/admin/invitations",
+      "/forbidden"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "public recovery pages work and invalid invitations remain neutral",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1023,
+    "documents": [
+      "/forgot-password",
+      "/verify-email",
+      "/reset-password",
+      "/invitation/[token]"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "forced WebAuthn setup, login verification, second key and removal",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 5088,
+    "documents": [
+      "/login",
+      "/admin/invitations",
+      "/mfa/setup",
+      "/mfa/verify",
+      "/profile/security"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "TOTP setup, recovery login, low-code warning and regeneration",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 4876,
+    "documents": ["/login", "/profile/security"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "promotion blocks public pages and Server Actions at the next request",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 1353,
+    "documents": ["/login", "/", "/mfa/setup", "/forgot-password"],
+    "cspErrors": []
+  },
+  {
+    "run": "https-desktop",
+    "title": "security: every page, response policies, nonce renewal, camera documents and theme",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 24321,
+    "pageCoverage": [
+      {
+        "route": "/",
+        "finalPath": "/",
+        "status": 200
+      },
+      {
+        "route": "/login",
+        "finalPath": "/login",
+        "status": 200
+      },
+      {
+        "route": "/forgot-password",
+        "finalPath": "/forgot-password",
+        "status": 200
+      },
+      {
+        "route": "/reset-password",
+        "finalPath": "/reset-password",
+        "status": 200
+      },
+      {
+        "route": "/verify-email",
+        "finalPath": "/verify-email",
+        "status": 200
+      },
+      {
+        "route": "/invitation/[token]",
+        "finalPath": "/invitation/[token]",
+        "status": 200
+      },
+      {
+        "route": "/accounts/new",
+        "finalPath": "/accounts/new",
+        "status": 200
+      },
+      {
+        "route": "/accounts",
+        "finalPath": "/accounts",
+        "status": 200
+      },
+      {
+        "route": "/accounts/review",
+        "finalPath": "/accounts/review",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]/edit",
+        "finalPath": "/accounts/fixture-account/edit",
+        "status": 200
+      },
+      {
+        "route": "/accounts/[id]",
+        "finalPath": "/accounts/fixture-account",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit",
+        "finalPath": "/admin/audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/audit/[id]",
+        "finalPath": "/admin/audit/fixture-audit",
+        "status": 200
+      },
+      {
+        "route": "/admin/invitations",
+        "finalPath": "/admin/invitations",
+        "status": 200
+      },
+      {
+        "route": "/admin/mfa",
+        "finalPath": "/admin/mfa",
+        "status": 200
+      },
+      {
+        "route": "/admin/notifications",
+        "finalPath": "/admin/notifications",
+        "status": 200
+      },
+      {
+        "route": "/admin/ui",
+        "finalPath": "/admin/ui",
+        "status": 200
+      },
+      {
+        "route": "/admin/users",
+        "finalPath": "/admin/users",
+        "status": 200
+      },
+      {
+        "route": "/admin/users/[id]",
+        "finalPath": "/admin/users/fixture-user",
+        "status": 200
+      },
+      {
+        "route": "/assignments",
+        "finalPath": "/assignments",
+        "status": 200
+      },
+      {
+        "route": "/checklists/new",
+        "finalPath": "/checklists/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists",
+        "finalPath": "/checklists",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/new",
+        "finalPath": "/checklists/templates/new",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates",
+        "finalPath": "/checklists/templates",
+        "status": 200
+      },
+      {
+        "route": "/checklists/templates/[id]/edit",
+        "finalPath": "/checklists/templates/fixture-template/edit",
+        "status": 200
+      },
+      {
+        "route": "/checklists/[id]",
+        "finalPath": "/checklists/fixture-checklist",
+        "status": 200
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "status": 200
+      },
+      {
+        "route": "/employees/import",
+        "finalPath": "/employees/import",
+        "status": 200
+      },
+      {
+        "route": "/employees/new",
+        "finalPath": "/employees/new",
+        "status": 200
+      },
+      {
+        "route": "/employees",
+        "finalPath": "/employees",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]/edit",
+        "finalPath": "/employees/fixture-employee/edit",
+        "status": 200
+      },
+      {
+        "route": "/employees/[id]",
+        "finalPath": "/employees/fixture-employee",
+        "status": 200
+      },
+      {
+        "route": "/equipment/import",
+        "finalPath": "/equipment/import",
+        "status": 200
+      },
+      {
+        "route": "/equipment/new",
+        "finalPath": "/equipment/new",
+        "status": 200
+      },
+      {
+        "route": "/equipment",
+        "finalPath": "/equipment",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]/edit",
+        "finalPath": "/equipment/fixture-equipment/edit",
+        "status": 200
+      },
+      {
+        "route": "/equipment/[id]",
+        "finalPath": "/equipment/fixture-equipment",
+        "status": 200
+      },
+      {
+        "route": "/forbidden",
+        "finalPath": "/forbidden",
+        "status": 200
+      },
+      {
+        "route": "/invoices/new",
+        "finalPath": "/invoices/new",
+        "status": 200
+      },
+      {
+        "route": "/invoices",
+        "finalPath": "/invoices",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]/edit",
+        "finalPath": "/invoices/fixture-invoice/edit",
+        "status": 200
+      },
+      {
+        "route": "/invoices/[id]",
+        "finalPath": "/invoices/fixture-invoice",
+        "status": 200
+      },
+      {
+        "route": "/licenses",
+        "finalPath": "/licenses",
+        "status": 200
+      },
+      {
+        "route": "/licenses/[id]",
+        "finalPath": "/licenses/fixture-license",
+        "status": 200
+      },
+      {
+        "route": "/my-accounts",
+        "finalPath": "/my-accounts",
+        "status": 200
+      },
+      {
+        "route": "/my-equipment",
+        "finalPath": "/my-equipment",
+        "status": 200
+      },
+      {
+        "route": "/my-software",
+        "finalPath": "/my-software",
+        "status": 200
+      },
+      {
+        "route": "/my-space",
+        "finalPath": "/my-space",
+        "status": 200
+      },
+      {
+        "route": "/notifications",
+        "finalPath": "/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile/notifications",
+        "finalPath": "/profile/notifications",
+        "status": 200
+      },
+      {
+        "route": "/profile",
+        "finalPath": "/profile",
+        "status": 200
+      },
+      {
+        "route": "/profile/security",
+        "finalPath": "/profile/security",
+        "status": 200
+      },
+      {
+        "route": "/references/categories",
+        "finalPath": "/references/categories",
+        "status": 200
+      },
+      {
+        "route": "/references",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/references/suppliers",
+        "finalPath": "/references/suppliers",
+        "status": 200
+      },
+      {
+        "route": "/references/[kind]",
+        "finalPath": "/references/organizations",
+        "status": 200
+      },
+      {
+        "route": "/scan",
+        "finalPath": "/scan",
+        "status": 200
+      },
+      {
+        "route": "/software/new",
+        "finalPath": "/software/new",
+        "status": 200
+      },
+      {
+        "route": "/software",
+        "finalPath": "/software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/edit",
+        "finalPath": "/software/fixture-software/edit",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]",
+        "finalPath": "/software/fixture-software",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/new",
+        "finalPath": "/software/fixture-software/plans/new",
+        "status": 200
+      },
+      {
+        "route": "/software/[id]/plans/[planId]/edit",
+        "finalPath": "/software/fixture-software/plans/fixture-plan/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/new",
+        "finalPath": "/subscriptions/new",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions",
+        "finalPath": "/subscriptions",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]/edit",
+        "finalPath": "/subscriptions/fixture-subscription/edit",
+        "status": 200
+      },
+      {
+        "route": "/subscriptions/[id]",
+        "finalPath": "/subscriptions/fixture-subscription",
+        "status": 200
+      },
+      {
+        "route": "/tickets/new",
+        "finalPath": "/tickets/new",
+        "status": 200
+      },
+      {
+        "route": "/tickets",
+        "finalPath": "/tickets",
+        "status": 200
+      },
+      {
+        "route": "/tickets/[id]",
+        "finalPath": "/tickets/fixture-ticket",
+        "status": 200
+      }
+    ],
+    "documents": [
+      "/",
+      "/login",
+      "/forgot-password",
+      "/reset-password",
+      "/verify-email",
+      "/invitation/[token]",
+      "/accounts/new",
+      "/accounts",
+      "/accounts/review",
+      "/accounts/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-account/edit",
+      "/accounts/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-account",
+      "/admin/audit",
+      "/admin/audit/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-audit",
+      "/admin/invitations",
+      "/admin/mfa",
+      "/admin/notifications",
+      "/admin/ui",
+      "/admin/users",
+      "/admin/users/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-user",
+      "/assignments",
+      "/checklists/new",
+      "/checklists",
+      "/checklists/templates/new",
+      "/checklists/templates",
+      "/checklists/templates/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-template/edit",
+      "/checklists/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-checklist",
+      "/dashboard",
+      "/employees/import",
+      "/employees/new",
+      "/employees",
+      "/employees/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-employee/edit",
+      "/employees/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-employee",
+      "/equipment/import",
+      "/equipment/new",
+      "/equipment",
+      "/equipment/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-equipment/edit",
+      "/equipment/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-equipment",
+      "/forbidden",
+      "/invoices/new",
+      "/invoices",
+      "/invoices/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-invoice/edit",
+      "/invoices/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-invoice",
+      "/licenses",
+      "/licenses/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-license",
+      "/my-accounts",
+      "/my-equipment",
+      "/my-software",
+      "/my-space",
+      "/notifications",
+      "/profile/notifications",
+      "/profile",
+      "/profile/security",
+      "/references/categories",
+      "/references",
+      "/references/organizations",
+      "/references/suppliers",
+      "/scan",
+      "/software/new",
+      "/software",
+      "/software/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-software/edit",
+      "/software/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-software",
+      "/software/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-software/plans/new",
+      "/software/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-software/plans/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-plan/edit",
+      "/subscriptions/new",
+      "/subscriptions",
+      "/subscriptions/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-subscription/edit",
+      "/subscriptions/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-subscription",
+      "/tickets/new",
+      "/tickets",
+      "/tickets/3ff9e7e7-adb9-4fcb-9e3f-d1f3ecc30676-ticket"
+    ],
+    "cspErrors": []
+  },
+  {
+    "run": "http-none",
+    "title": "none mode warns administrators on dashboard and administration only",
+    "project": "mobile",
+    "status": "passed",
+    "duration": 8416,
+    "documents": ["/dashboard", "/admin/users"],
+    "cspErrors": []
+  },
+  {
+    "run": "http-none",
+    "title": "none mode warns administrators on dashboard and administration only",
+    "project": "desktop",
+    "status": "passed",
+    "duration": 7979,
+    "documents": ["/dashboard", "/admin/users"],
+    "cspErrors": []
+  }
+]

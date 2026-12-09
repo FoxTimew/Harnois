@@ -106,6 +106,22 @@ en français ; code, variables, branches et commits en anglais.
 
 ## Sécurité
 
+- CSP de production : nonce serveur par document, scripts sans unsafe-inline ni
+  unsafe-eval. Zod navigateur en mode jitless ; garder le nonce du document lors
+  des rafraîchissements RSC. Les deux empreintes CSS Sonner (vide et contenu fixe)
+  sont contrôlées par test. Les attributs style restent autorisés pour Radix.
+- Toute entrée/sortie de `/scan` recharge le document pour appliquer la politique
+  caméra. Étendre les parcours Playwright avec contrôle des violations CSP.
+- Le contrôle AST `security:guards`, exécuté aussi par Vitest, couvre les méthodes
+  de Route Handlers et les Server Actions. Toute nouvelle exception publique ou
+  wrapper exige une revue explicite ; les tests de refus effectifs restent requis.
+- Chiffrement : nouvelles écritures v2 avec identifiant de clé authentifié ; lecture
+  v1 transitoire, au plus huit anciennes clés. Rotation uniquement par `crypto:rotate`
+  dans migrate, après bascule de tous les écrivains. Ne jamais fournir une clé en
+  argument. Préserver les anciennes clés hors ligne pour les sauvegardes.
+- L'image app/worker ne contient pas les exécutables npm, npx ou corepack ; elle
+  lance Node directement. Les commandes d'administration utilisent l'image migrate.
+
 - Toute page, Server Action et Route Handler protégé passe par `requireUser()` :
   session valide, utilisateur actif, 2FA validée si requise, permission suffisante.
 - 2FA obligatoire pour ADMIN, IT_MANAGER, TECHNICIAN et tout utilisateur avec

@@ -1,0 +1,22 @@
+[
+  {
+    "image": "harnois-phase12-02:latest",
+    "id": "sha256:041cfcbc57ca970a77f22facb67f40eb869008d1f36d20dc409d16c2cf1066e4",
+    "bytes": 470990642
+  },
+  {
+    "image": "harnois-phase12-03:latest",
+    "id": "sha256:ef07adcea764eb5bd6d668f10545453597be0ecf750d9205bb0c075bcac2a9e2",
+    "bytes": 471006045
+  },
+  {
+    "image": "harnois-phase12-02-migrate:latest",
+    "id": "sha256:b1c886fad21415d0aec02dd0c88b9dda56d6728d1965017f15cfb51f3b2d9968",
+    "bytes": 3179256091
+  },
+  {
+    "image": "harnois-phase12-03-migrate:latest",
+    "id": "sha256:954449fe2705bf2ddacded89f99a1a5bab2f877c67c0b785429ca7c1d4e202d3",
+    "bytes": 3179398482
+  }
+]

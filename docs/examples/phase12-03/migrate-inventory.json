@@ -1,0 +1,83 @@
+{
+  "commands": {
+    "npm": "/usr/local/bin/npm",
+    "npx": "/usr/local/bin/npx",
+    "corepack": "/usr/local/bin/corepack"
+  },
+  "npmDirectory": true,
+  "globalTar": true,
+  "platform": "linux",
+  "node": "v24.13.1",
+  "packages": [
+    {
+      "name": "effect",
+      "version": "3.20.0",
+      "path": "/app/node_modules/@prisma/config/node_modules/effect/package.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.1",
+      "path": "/app/node_modules/cross-spawn/package.json"
+    },
+    {
+      "name": "fontkit",
+      "version": "3.0.0",
+      "path": "/app/node_modules/fontkit/package.json"
+    },
+    {
+      "name": "linebreak",
+      "version": "2.0.0",
+      "path": "/app/node_modules/linebreak/package.json"
+    },
+    {
+      "name": "minimatch",
+      "version": "11.0.9",
+      "path": "/app/node_modules/minimatch/package.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": null,
+      "path": "/app/node_modules/next/dist/compiled/cross-spawn/package.json"
+    },
+    {
+      "name": "tar",
+      "version": null,
+      "path": "/app/node_modules/next/dist/compiled/tar/package.json"
+    },
+    {
+      "name": "nodemailer",
+      "version": "10.6.1",
+      "path": "/app/node_modules/nodemailer/package.json"
+    },
+    {
+      "name": "pdfkit",
+      "version": "0.21.0",
+      "path": "/app/node_modules/pdfkit/package.json"
+    },
+    {
+      "name": "png-js",
+      "version": "3.0.0",
+      "path": "/app/node_modules/png-js/package.json"
+    },
+    {
+      "name": "tar",
+      "version": "7.5.22",
+      "path": "/app/node_modules/tar/package.json"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.1.1",
+      "path": "/usr/local/lib/node_modules/npm/node_modules/minimatch/package.json"
+    },
+    {
+      "name": "tar",
+      "version": "7.5.4",
+      "path": "/usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    }
+  ],
+  "nextCompiled": {
+    "bytes": 7862,
+    "sha256": "d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce"
+  },
+  "workerEntry": false
+}

@@ -1,0 +1,313 @@
+{
+  "scanner": "Trivy 0.76.2",
+  "scannerImage": "aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+  "created": "2026-12-09T16:53:40.333999156Z",
+  "metadata": {
+    "Size": 335447552,
+    "OS": {
+      "Family": "debian",
+      "Name": "12.13"
+    },
+    "ImageID": "sha256:e8a23b00c49c45e4708905f356b3964584390ff887a65a3a52aa909aa01eed77",
+    "DiffIDs": [
+      "sha256:e48af84b2108a5d73effd9e16685b42ac33e7994e606398c46690918f5f3604a",
+      "sha256:e5df854f60c0295663aee912c5a6d305afe6ea660ad959a53caab02d1ffe191b",
+      "sha256:959a259a785dccf8635180a91966d6147563d2569bc7deaf03dd6cbc09d74ff9",
+      "sha256:2e7a1b2a9b214b2cb78ce8955e44357dc4b899b34f6f055b2fea931e7069b4d8",
+      "sha256:958c0b86b718eb8e63a7bb34d1bda52ce2956f196ba85c293f97751c3ed45cb9",
+      "sha256:9d11bb8b63af00905178c46412ee7bbb387c2446db66616627cdb31f9f6e83ef",
+      "sha256:111f1bc144c051c99c15bcb8852cba120d01646fa29b285ee219feef54ca7948",
+      "sha256:9166cb209cc409da10a67ef4e4d076549858c6cbd274ddf735a036ef95d49045"
+    ],
+    "RepoTags": ["harnois-phase12-03:latest"],
+    "Reference": "harnois-phase12-03:latest",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-09T16:44:49.454786979Z",
+      "history": [
+        {
+          "created": "2026-02-02T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1769990400'",
+          "comment": "debuerreotype 0.17"
+        },
+        {
+          "created": "2026-02-11T22:16:53.624206764Z",
+          "created_by": "RUN /bin/sh -c groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:13.303745188Z",
+          "created_by": "ENV NODE_VERSION=24.13.1",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-02-11T22:17:13.303745188Z",
+          "created_by": "RUN /bin/sh -c ARCH= OPENSSL_ARCH= && dpkgArch=\"$(dpkg --print-architecture)\"     && case \"${dpkgArch##*-}\" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       armhf) ARCH='armv7l' OPENSSL_ARCH='linux-armv4';;       i386) ARCH='x86' OPENSSL_ARCH='linux-elf';;       *) echo \"unsupported architecture\"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME=\"$(mktemp -d)\"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       8FCCA13FEF1D0C2E91008E09770F7A9A5AE15600       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;     done     && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz\"     && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc\"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf \"$GNUPGHOME\"     && grep \" node-v$NODE_VERSION-linux-$ARCH.tar.xz\\$\" SHASUMS256.txt | sha256sum -c -     && tar -xJf \"node-v$NODE_VERSION-linux-$ARCH.tar.xz\" -C /usr/local --strip-components=1 --no-same-owner     && rm \"node-v$NODE_VERSION-linux-$ARCH.tar.xz\" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name \"$OPENSSL_ARCH\" -exec rm -rf {} \\;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:13.303745188Z",
+          "created_by": "ENV YARN_VERSION=1.22.22",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-02-11T22:17:25.924821212Z",
+          "created_by": "RUN /bin/sh -c set -ex   && savedAptMark=\"$(apt-mark showmanual)\"   && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr --no-install-recommends   && rm -rf /var/lib/apt/lists/*   && export GNUPGHOME=\"$(mktemp -d)\"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;   done   && curl -fsSLO --compressed \"https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz\"   && curl -fsSLO --compressed \"https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc\"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf \"$GNUPGHOME\"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apt-mark auto '.*' > /dev/null   && { [ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark > /dev/null; }   && find /usr/local -type f -executable -exec ldd '{}' ';'     | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); print so }'     | sort -u     | xargs -r dpkg-query --search     | cut -d: -f1     | sort -u     | xargs -r apt-mark manual   && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false   && yarn --version   && rm -rf /tmp/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:25.960459727Z",
+          "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:25.960459727Z",
+          "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-02-11T22:17:25.960459727Z",
+          "created_by": "CMD [\"node\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-05T16:07:47.922763052Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:23:33.505997921Z",
+          "created_by": "ENV NEXT_TELEMETRY_DISABLED=1",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:23:33.505997921Z",
+          "created_by": "ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:23:33.505997921Z",
+          "created_by": "RUN /bin/sh -c rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack       /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/pnpm /usr/local/bin/pnpx # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:44:49.454786979Z",
+          "created_by": "COPY --chown=node:node /app/.next/standalone ./ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:44:49.454786979Z",
+          "created_by": "USER node",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:44:49.454786979Z",
+          "created_by": "EXPOSE [3000/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:44:49.454786979Z",
+          "created_by": "HEALTHCHECK {Test:[CMD-SHELL node -e \"fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"] Interval:15s Timeout:5s StartPeriod:15s StartInterval:0s Retries:3}",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:44:49.454786979Z",
+          "created_by": "CMD [\"node\" \"server.js\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:e48af84b2108a5d73effd9e16685b42ac33e7994e606398c46690918f5f3604a",
+          "sha256:e5df854f60c0295663aee912c5a6d305afe6ea660ad959a53caab02d1ffe191b",
+          "sha256:959a259a785dccf8635180a91966d6147563d2569bc7deaf03dd6cbc09d74ff9",
+          "sha256:2e7a1b2a9b214b2cb78ce8955e44357dc4b899b34f6f055b2fea931e7069b4d8",
+          "sha256:958c0b86b718eb8e63a7bb34d1bda52ce2956f196ba85c293f97751c3ed45cb9",
+          "sha256:9d11bb8b63af00905178c46412ee7bbb387c2446db66616627cdb31f9f6e83ef",
+          "sha256:111f1bc144c051c99c15bcb8852cba120d01646fa29b285ee219feef54ca7948",
+          "sha256:9166cb209cc409da10a67ef4e4d076549858c6cbd274ddf735a036ef95d49045"
+        ]
+      },
+      "config": {
+        "Cmd": ["node", "server.js"],
+        "Healthcheck": {
+          "Test": [
+            "CMD-SHELL",
+            "node -e \"fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""
+          ],
+          "Interval": 15000000000,
+          "Timeout": 5000000000,
+          "StartPeriod": 15000000000,
+          "Retries": 3
+        },
+        "Entrypoint": ["docker-entrypoint.sh"],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "NODE_VERSION=24.13.1",
+          "YARN_VERSION=1.22.22",
+          "NEXT_TELEMETRY_DISABLED=1",
+          "NODE_ENV=production",
+          "PORT=3000",
+          "HOSTNAME=0.0.0.0"
+        ],
+        "User": "node",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "3000/tcp": {}
+        },
+        "ArgsEscaped": true
+      }
+    },
+    "Layers": [
+      {
+        "Size": 77885440,
+        "Digest": "sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9",
+        "DiffID": "sha256:e48af84b2108a5d73effd9e16685b42ac33e7994e606398c46690918f5f3604a"
+      },
+      {
+        "Size": 21504,
+        "Digest": "sha256:ddfd89810a56d7ca7d930792196df7815a8bd71351009607258a6ce82b056dbe",
+        "DiffID": "sha256:e5df854f60c0295663aee912c5a6d305afe6ea660ad959a53caab02d1ffe191b"
+      },
+      {
+        "Size": 143539200,
+        "Digest": "sha256:8b729e7a5bf404556dd0514f11dec15e7e4205337a4ba9ac0e13efa05fe6fa51",
+        "DiffID": "sha256:959a259a785dccf8635180a91966d6147563d2569bc7deaf03dd6cbc09d74ff9"
+      },
+      {
+        "Size": 7214592,
+        "Digest": "sha256:f8ac02a4f59a856c388a3c3062950801a51db8abd97a8cfbb9c9ba876dab6022",
+        "DiffID": "sha256:2e7a1b2a9b214b2cb78ce8955e44357dc4b899b34f6f055b2fea931e7069b4d8"
+      },
+      {
+        "Size": 3584,
+        "Digest": "sha256:fd677171db79236dbfe1dd322e24f8681b76c120f1858bf6a088bfdc8937631e",
+        "DiffID": "sha256:958c0b86b718eb8e63a7bb34d1bda52ce2956f196ba85c293f97751c3ed45cb9"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:9fa3c8bf8250a41d29b670a8db30249ea3560cf0751077a96fd6728d6ee63b0a",
+        "DiffID": "sha256:9d11bb8b63af00905178c46412ee7bbb387c2446db66616627cdb31f9f6e83ef"
+      },
+      {
+        "Size": 7168,
+        "Digest": "sha256:62e0b50a9047d21044a2a90129dab99dfbb4bca77e6b83314327861accf93fa0",
+        "DiffID": "sha256:111f1bc144c051c99c15bcb8852cba120d01646fa29b285ee219feef54ca7948"
+      },
+      {
+        "Size": 106774528,
+        "Digest": "sha256:aa5875fc0cf45134c31248f62eb400cf2a0152653459e2daaaf80e2c061a18c8",
+        "DiffID": "sha256:9166cb209cc409da10a67ef4e4d076549858c6cbd274ddf735a036ef95d49045"
+      }
+    ]
+  },
+  "counts": {
+    "HIGH": 38,
+    "LOW": 108,
+    "MEDIUM": 149,
+    "UNKNOWN": 21,
+    "CRITICAL": 6
+  },
+  "uniqueBySeverity": {
+    "HIGH": 23,
+    "LOW": 57,
+    "MEDIUM": 79,
+    "UNKNOWN": 18,
+    "CRITICAL": 6
+  },
+  "byTarget": {
+    "debian": {
+      "HIGH": 38,
+      "LOW": 108,
+      "MEDIUM": 149,
+      "UNKNOWN": 21,
+      "CRITICAL": 6
+    }
+  },
+  "criticalAndNodeFindings": [
+    {
+      "target": "debian",
+      "id": "CVE-2026-33845",
+      "pkg": "libgnutls30",
+      "version": "3.7.9-2+deb12u5",
+      "fixed": "3.7.9-2+deb12u7",
+      "severity": "CRITICAL",
+      "title": "gnutls: GnuTLS: Denial of Service via DTLS zero-length fragment",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33845",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42010",
+      "pkg": "libgnutls30",
+      "version": "3.7.9-2+deb12u5",
+      "fixed": "3.7.9-2+deb12u7",
+      "severity": "CRITICAL",
+      "title": "gnutls: gnutls: Authentication Bypass via NUL Character in Username",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42010",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-13221",
+      "pkg": "perl-base",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-13221",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42496",
+      "pkg": "perl-base",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42496",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-8376",
+      "pkg": "perl-base",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-8376",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2023-45853",
+      "pkg": "zlib1g",
+      "version": "1:1.2.13.dfsg-1",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45853",
+      "status": "will_not_fix"
+    }
+  ],
+  "allFindings": {
+    "file": "app-audit-findings.json.gz",
+    "rows": 322,
+    "sha256": "76c9ebc57bf229751a19b1543c5541fe868ccfe14b28d489ace9d50bcfd1a6de"
+  },
+  "limitations": "Occurrences paquet/avis, pas preuves d’exploitation. Le scanner ne déduit pas la version de tous les bundles compilés Next. Les inventaires et npm audit complètent ce scan."
+}

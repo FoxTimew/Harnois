@@ -1,0 +1,3036 @@
+{
+  "scanner": "Trivy 0.76.2",
+  "scannerImage": "aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+  "created": "2026-12-09T16:52:58.258282895Z",
+  "metadata": {
+    "Size": 2281728000,
+    "OS": {
+      "Family": "debian",
+      "Name": "12.13"
+    },
+    "ImageID": "sha256:9dda3e1558cb50a9f1c33d4cfe3dd7ec4ee7b37dd4129a9869addb724989a01a",
+    "DiffIDs": [
+      "sha256:51e78f04fd47b324ef2558bbed0cb5bc0d6d8e5ca3c56d5b98b91866a88f37bb",
+      "sha256:68aa828f1d1bc6059efee0183d54423407cdfa1ab54711b2f8e26065a05de50d",
+      "sha256:ccd5d83d9cc85a5f455c153fee7689dc40cea2bb43a6629a2ebf352b7784e414",
+      "sha256:c30c607c78a2405f579ddf23b7e0c674350a9144d6a9fb3704ffd332f439583e",
+      "sha256:fd252d64c0fd931bcce0b88a170be7d2fa65dee116c948549c075de4cd879910",
+      "sha256:1c11c537b08db702435dce714c16a18c9dd1ff9376b0d2d91c52e15e6f028b98",
+      "sha256:c883f9bf5a31cd7882a4321590bdf07c250880454f462452db88589616e3f89e",
+      "sha256:54153995f01a5fd839cdd1ee993301d756c64fccb0dbe5136de1761e2b96c2f6",
+      "sha256:4b275ccc09941a45a28881da329f641da5206f4ddfda91fa4b7d0b7c69593701",
+      "sha256:d89acf9192a0ecd7916d92dbc6949eebe3171aaca649ba2feeae2b361736d186",
+      "sha256:5adb576962f3f12df37803b67c0a75743a609bd0a004af434dd70072b9e4385d",
+      "sha256:ed649b006b65bf4386a98a6ff2d3af0fe8eed3864acbbfce67b271135cf21f89",
+      "sha256:85de07340829601cd57c3cd4ffc0696d8b57dcf0e2285acf5d0902d7f5c65bbc",
+      "sha256:96cd5c59fd5c759d053b2699faed8925da55f3156efe6204af2f1a7f8e446d67",
+      "sha256:4178c7871c2bf404191592938922fb97993cf193ff9019dffdb7b535a454ff11",
+      "sha256:8541cee64bd57f3c70379d034ad08d21a1668bd0edb5e1c2d1b9e09d99a00c5e",
+      "sha256:cd360ff756aff4a3cf8d7791cf5786f58dd1f95d7be13d98dc1e290f809a83e6",
+      "sha256:d05da32d2c706ac582b5052877c2a5e0a1546a3ced9203aa6f716e0538dcf254"
+    ],
+    "RepoTags": ["harnois-phase12-03-migrate:latest"],
+    "Reference": "harnois-phase12-03-migrate:latest",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-09T16:44:48.74928902Z",
+      "history": [
+        {
+          "created": "2026-02-02T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1769990400'",
+          "comment": "debuerreotype 0.17"
+        },
+        {
+          "created": "2026-02-03T02:41:40.021952634Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tcurl \t\tgnupg \t\tnetbase \t\tsq \t\twget \t; \trm -rf /var/lib/apt/lists/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-03T03:28:14.73055855Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tgit \t\tmercurial \t\topenssh-client \t\tsubversion \t\t\t\tprocps \t; \trm -rf /var/lib/apt/lists/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-03T04:17:08.503729389Z",
+          "created_by": "RUN /bin/sh -c set -ex; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tautoconf \t\tautomake \t\tbzip2 \t\tdefault-libmysqlclient-dev \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\timagemagick \t\tlibbz2-dev \t\tlibc6-dev \t\tlibcurl4-openssl-dev \t\tlibdb-dev \t\tlibevent-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tlibglib2.0-dev \t\tlibgmp-dev \t\tlibjpeg-dev \t\tlibkrb5-dev \t\tliblzma-dev \t\tlibmagickcore-dev \t\tlibmagickwand-dev \t\tlibmaxminddb-dev \t\tlibncurses5-dev \t\tlibncursesw5-dev \t\tlibpng-dev \t\tlibpq-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tlibtool \t\tlibwebp-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlibyaml-dev \t\tmake \t\tpatch \t\tunzip \t\txz-utils \t\tzlib1g-dev \t; \trm -rf /var/lib/apt/lists/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:16.663661744Z",
+          "created_by": "RUN /bin/sh -c groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:26.510337587Z",
+          "created_by": "ENV NODE_VERSION=24.13.1",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-02-11T22:17:26.510337587Z",
+          "created_by": "RUN /bin/sh -c ARCH= && dpkgArch=\"$(dpkg --print-architecture)\"   && case \"${dpkgArch##*-}\" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     i386) ARCH='x86';;     *) echo \"unsupported architecture\"; exit 1 ;;   esac   && export GNUPGHOME=\"$(mktemp -d)\"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     8FCCA13FEF1D0C2E91008E09770F7A9A5AE15600     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;   done   && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz\"   && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc\"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf \"$GNUPGHOME\"   && grep \" node-v$NODE_VERSION-linux-$ARCH.tar.xz\\$\" SHASUMS256.txt | sha256sum -c -   && tar -xJf \"node-v$NODE_VERSION-linux-$ARCH.tar.xz\" -C /usr/local --strip-components=1 --no-same-owner   && rm \"node-v$NODE_VERSION-linux-$ARCH.tar.xz\" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:26.510337587Z",
+          "created_by": "ENV YARN_VERSION=1.22.22",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-02-11T22:17:29.478691566Z",
+          "created_by": "RUN /bin/sh -c set -ex   && export GNUPGHOME=\"$(mktemp -d)\"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;   done   && curl -fsSLO --compressed \"https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz\"   && curl -fsSLO --compressed \"https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc\"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf \"$GNUPGHOME\"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:29.50618685Z",
+          "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-02-11T22:17:29.50618685Z",
+          "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-02-11T22:17:29.50618685Z",
+          "created_by": "CMD [\"node\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-05T16:15:46.166841347Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T15:19:22.861864227Z",
+          "created_by": "ENV NEXT_TELEMETRY_DISABLED=1",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T15:19:22.861864227Z",
+          "created_by": "ENV NODE_ENV=production",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T15:19:22.861864227Z",
+          "created_by": "COPY --chown=node:node /app/node_modules ./node_modules # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:20.67221446Z",
+          "created_by": "COPY --chown=node:node package.json prisma.config.ts ./ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:20.99787433Z",
+          "created_by": "COPY --chown=node:node prisma ./prisma # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:21.315471394Z",
+          "created_by": "COPY --chown=node:node tsconfig.json ./ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:21.767641895Z",
+          "created_by": "COPY --chown=node:node scripts/invite-admin.ts ./scripts/invite-admin.ts # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:22.090556505Z",
+          "created_by": "COPY --chown=node:node scripts/reset-mfa.ts ./scripts/reset-mfa.ts # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:22.420736067Z",
+          "created_by": "COPY --chown=node:node scripts/scan-checklist-overdue.ts ./scripts/scan-checklist-overdue.ts # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:24:22.738262333Z",
+          "created_by": "COPY --chown=node:node scripts/run-task.ts scripts/rotate-encryption-key.ts ./scripts/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:44:48.74928902Z",
+          "created_by": "COPY --chown=node:node /app/src ./src # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T16:44:48.74928902Z",
+          "created_by": "USER node",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:44:48.74928902Z",
+          "created_by": "ENTRYPOINT [\"node\" \"node_modules/prisma/build/index.js\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T16:44:48.74928902Z",
+          "created_by": "CMD [\"migrate\" \"deploy\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:51e78f04fd47b324ef2558bbed0cb5bc0d6d8e5ca3c56d5b98b91866a88f37bb",
+          "sha256:68aa828f1d1bc6059efee0183d54423407cdfa1ab54711b2f8e26065a05de50d",
+          "sha256:ccd5d83d9cc85a5f455c153fee7689dc40cea2bb43a6629a2ebf352b7784e414",
+          "sha256:c30c607c78a2405f579ddf23b7e0c674350a9144d6a9fb3704ffd332f439583e",
+          "sha256:fd252d64c0fd931bcce0b88a170be7d2fa65dee116c948549c075de4cd879910",
+          "sha256:1c11c537b08db702435dce714c16a18c9dd1ff9376b0d2d91c52e15e6f028b98",
+          "sha256:c883f9bf5a31cd7882a4321590bdf07c250880454f462452db88589616e3f89e",
+          "sha256:54153995f01a5fd839cdd1ee993301d756c64fccb0dbe5136de1761e2b96c2f6",
+          "sha256:4b275ccc09941a45a28881da329f641da5206f4ddfda91fa4b7d0b7c69593701",
+          "sha256:d89acf9192a0ecd7916d92dbc6949eebe3171aaca649ba2feeae2b361736d186",
+          "sha256:5adb576962f3f12df37803b67c0a75743a609bd0a004af434dd70072b9e4385d",
+          "sha256:ed649b006b65bf4386a98a6ff2d3af0fe8eed3864acbbfce67b271135cf21f89",
+          "sha256:85de07340829601cd57c3cd4ffc0696d8b57dcf0e2285acf5d0902d7f5c65bbc",
+          "sha256:96cd5c59fd5c759d053b2699faed8925da55f3156efe6204af2f1a7f8e446d67",
+          "sha256:4178c7871c2bf404191592938922fb97993cf193ff9019dffdb7b535a454ff11",
+          "sha256:8541cee64bd57f3c70379d034ad08d21a1668bd0edb5e1c2d1b9e09d99a00c5e",
+          "sha256:cd360ff756aff4a3cf8d7791cf5786f58dd1f95d7be13d98dc1e290f809a83e6",
+          "sha256:d05da32d2c706ac582b5052877c2a5e0a1546a3ced9203aa6f716e0538dcf254"
+        ]
+      },
+      "config": {
+        "Cmd": ["migrate", "deploy"],
+        "Entrypoint": ["node", "node_modules/prisma/build/index.js"],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "NODE_VERSION=24.13.1",
+          "YARN_VERSION=1.22.22",
+          "NEXT_TELEMETRY_DISABLED=1",
+          "NODE_ENV=production"
+        ],
+        "User": "node",
+        "WorkingDir": "/app",
+        "ArgsEscaped": true
+      }
+    },
+    "Layers": [
+      {
+        "Size": 121354240,
+        "Digest": "sha256:6bc9f599b3efabc64230fd3b969d7654fcd6c6c98ad7cf7470093fe85274a7fc",
+        "DiffID": "sha256:51e78f04fd47b324ef2558bbed0cb5bc0d6d8e5ca3c56d5b98b91866a88f37bb"
+      },
+      {
+        "Size": 49536512,
+        "Digest": "sha256:89edcaae7ec479668d9bf0891145726173a305c809a8c4165723ceaf15b5a05f",
+        "DiffID": "sha256:68aa828f1d1bc6059efee0183d54423407cdfa1ab54711b2f8e26065a05de50d"
+      },
+      {
+        "Size": 181914112,
+        "Digest": "sha256:bbceb003542957cee7df7b79249eaf0a71d21c5203d086969b565fb6dec85d86",
+        "DiffID": "sha256:ccd5d83d9cc85a5f455c153fee7689dc40cea2bb43a6629a2ebf352b7784e414"
+      },
+      {
+        "Size": 597357568,
+        "Digest": "sha256:6dc8224e38b60eab6eeca2f231116d0a569bbe1e6c566947cbcba7ce45fd5451",
+        "DiffID": "sha256:c30c607c78a2405f579ddf23b7e0c674350a9144d6a9fb3704ffd332f439583e"
+      },
+      {
+        "Size": 21504,
+        "Digest": "sha256:baa147f0a04b5412e98108e7876c09a016924b1da1c430d2cf3537de46b7d0fc",
+        "DiffID": "sha256:fd252d64c0fd931bcce0b88a170be7d2fa65dee116c948549c075de4cd879910"
+      },
+      {
+        "Size": 196995072,
+        "Digest": "sha256:a59942828f887eae1acbe7feb791a9bc51860edca97b875eaf40f9c69a15cb94",
+        "DiffID": "sha256:1c11c537b08db702435dce714c16a18c9dd1ff9376b0d2d91c52e15e6f028b98"
+      },
+      {
+        "Size": 5355520,
+        "Digest": "sha256:2a6525c1b03bacd2a8a5b033327da407a6c46f9df4b0a8ebbc462ecd6e027122",
+        "DiffID": "sha256:c883f9bf5a31cd7882a4321590bdf07c250880454f462452db88589616e3f89e"
+      },
+      {
+        "Size": 3584,
+        "Digest": "sha256:645dd0a446beabe8a9a9939eabae6bb6684ac9dca0e592920b800fb29ddc76a1",
+        "DiffID": "sha256:54153995f01a5fd839cdd1ee993301d756c64fccb0dbe5136de1761e2b96c2f6"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:fa06a690a14f751f93dfff0acdbdae779b0463ebd23146575ac421838b29dd05",
+        "DiffID": "sha256:4b275ccc09941a45a28881da329f641da5206f4ddfda91fa4b7d0b7c69593701"
+      },
+      {
+        "Size": 1122975232,
+        "Digest": "sha256:49ae507a25f13474ef6f282d321a7b930613436ee2059bdc383c5f2dde489eea",
+        "DiffID": "sha256:d89acf9192a0ecd7916d92dbc6949eebe3171aaca649ba2feeae2b361736d186"
+      },
+      {
+        "Size": 7168,
+        "Digest": "sha256:a4eac575855a5637974d75411552f7c20fe49516c4607b7e78a823f792d530ba",
+        "DiffID": "sha256:5adb576962f3f12df37803b67c0a75743a609bd0a004af434dd70072b9e4385d"
+      },
+      {
+        "Size": 162304,
+        "Digest": "sha256:7de704b1ef4c6ba16b5bf6b5b6c2c2189c67c8d90cec603a0fa0d6a9ff250e3a",
+        "DiffID": "sha256:ed649b006b65bf4386a98a6ff2d3af0fe8eed3864acbbfce67b271135cf21f89"
+      },
+      {
+        "Size": 3072,
+        "Digest": "sha256:959e9001fa437ecddfaa6aa32baab8b4c474c1692148d2416afc39c6302cb2b9",
+        "DiffID": "sha256:85de07340829601cd57c3cd4ffc0696d8b57dcf0e2285acf5d0902d7f5c65bbc"
+      },
+      {
+        "Size": 4096,
+        "Digest": "sha256:988fbee307cc579e69099c55e2543a63ed55d81e5410f489b480aa21af9d24e0",
+        "DiffID": "sha256:96cd5c59fd5c759d053b2699faed8925da55f3156efe6204af2f1a7f8e446d67"
+      },
+      {
+        "Size": 4608,
+        "Digest": "sha256:35a6262fc92b71fc6136e8fcc4f0aeab3ebca01e0aa399504ebc0d49e414eaaf",
+        "DiffID": "sha256:4178c7871c2bf404191592938922fb97993cf193ff9019dffdb7b535a454ff11"
+      },
+      {
+        "Size": 3072,
+        "Digest": "sha256:3251e3afd4b5cacf9b3f76c3955180a92ef612d39a6d5f1a682e04a4e35e0713",
+        "DiffID": "sha256:8541cee64bd57f3c70379d034ad08d21a1668bd0edb5e1c2d1b9e09d99a00c5e"
+      },
+      {
+        "Size": 6656,
+        "Digest": "sha256:341587791ddb1867fd8a6194b728ef792081a6a47aa41e6050488f495f1e16b0",
+        "DiffID": "sha256:cd360ff756aff4a3cf8d7791cf5786f58dd1f95d7be13d98dc1e290f809a83e6"
+      },
+      {
+        "Size": 6022144,
+        "Digest": "sha256:0ffd6ca032132dfaa5e7a8bfb52109af6daea17dd53886578945a9bac50faedb",
+        "DiffID": "sha256:d05da32d2c706ac582b5052877c2a5e0a1546a3ced9203aa6f716e0538dcf254"
+      }
+    ]
+  },
+  "counts": {
+    "HIGH": 2472,
+    "LOW": 3007,
+    "MEDIUM": 7892,
+    "UNKNOWN": 233,
+    "CRITICAL": 172
+  },
+  "uniqueBySeverity": {
+    "HIGH": 1250,
+    "LOW": 1416,
+    "MEDIUM": 5991,
+    "UNKNOWN": 62,
+    "CRITICAL": 36
+  },
+  "byTarget": {
+    "debian": {
+      "HIGH": 2420,
+      "LOW": 3005,
+      "MEDIUM": 7874,
+      "UNKNOWN": 233,
+      "CRITICAL": 171
+    },
+    "node-pkg": {
+      "HIGH": 52,
+      "MEDIUM": 18,
+      "LOW": 2,
+      "CRITICAL": 1
+    }
+  },
+  "criticalAndNodeFindings": [
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "imagemagick",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "imagemagick-6-common",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "imagemagick-6.q16",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2023-6879",
+      "pkg": "libaom3",
+      "version": "3.6.0-1+deb12u2",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "aom: heap-buffer-overflow on frame size change",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-6879",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-111497",
+      "pkg": "libbrotli-dev",
+      "version": "1.0.9-2+b6",
+      "fixed": "1.0.9-2+deb12u1",
+      "severity": "CRITICAL",
+      "title": "brotli: Out-of-Bounds Write in Google Brotli Decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-111497",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-111497",
+      "pkg": "libbrotli1",
+      "version": "1.0.9-2+b6",
+      "fixed": "1.0.9-2+deb12u1",
+      "severity": "CRITICAL",
+      "title": "brotli: Out-of-Bounds Write in Google Brotli Decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-111497",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-58016",
+      "pkg": "libglib2.0-0",
+      "version": "2.74.6-2+deb12u8",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "glib: integer underflow in gio/gdbusintrospection.c via \"g_dbus_node_info_new_for_xml\"",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-58016",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-58016",
+      "pkg": "libglib2.0-bin",
+      "version": "2.74.6-2+deb12u8",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "glib: integer underflow in gio/gdbusintrospection.c via \"g_dbus_node_info_new_for_xml\"",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-58016",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-58016",
+      "pkg": "libglib2.0-data",
+      "version": "2.74.6-2+deb12u8",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "glib: integer underflow in gio/gdbusintrospection.c via \"g_dbus_node_info_new_for_xml\"",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-58016",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-58016",
+      "pkg": "libglib2.0-dev",
+      "version": "2.74.6-2+deb12u8",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "glib: integer underflow in gio/gdbusintrospection.c via \"g_dbus_node_info_new_for_xml\"",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-58016",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-58016",
+      "pkg": "libglib2.0-dev-bin",
+      "version": "2.74.6-2+deb12u8",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "glib: integer underflow in gio/gdbusintrospection.c via \"g_dbus_node_info_new_for_xml\"",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-58016",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-33845",
+      "pkg": "libgnutls30",
+      "version": "3.7.9-2+deb12u5",
+      "fixed": "3.7.9-2+deb12u7",
+      "severity": "CRITICAL",
+      "title": "gnutls: GnuTLS: Denial of Service via DTLS zero-length fragment",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33845",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42010",
+      "pkg": "libgnutls30",
+      "version": "3.7.9-2+deb12u5",
+      "fixed": "3.7.9-2+deb12u7",
+      "severity": "CRITICAL",
+      "title": "gnutls: gnutls: Authentication Bypass via NUL Character in Username",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42010",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickcore-6-arch-config",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickcore-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickcore-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickcore-6.q16-6-extra",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickcore-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickcore-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickwand-6-headers",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickwand-6.q16-6",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickwand-6.q16-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25897",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds heap write via integer overflow in sun decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25897",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25898",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Information disclosure or denial of service via crafted image with invalid pixel index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25898",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25968",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory corruption via stack buffer overflow when processing an attribute",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25968",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25971",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u14",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via circular references in MSL files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25971",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25983",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of service via crafted MSL script",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25983",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25986",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Denial of Service via malicious YUV image processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25986",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-25987",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u7",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Memory disclosure and denial of service via crafted MAP files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25987",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-26284",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u8",
+      "severity": "CRITICAL",
+      "title": "ImageMagick: ImageMagick: Out-of-bounds read via crafted Photo CD (PCD) files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26284",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-56367",
+      "pkg": "libmagickwand-dev",
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u6",
+      "fixed": "8:6.9.11.60+dfsg-1.6+deb12u12",
+      "severity": "CRITICAL",
+      "title": "Magick.NET-Q16-AnyCPU: Magick.NET-Q16-HDRI-AnyCPU: Magick.NET-Q16-HDRI-OpenMP-arm64: Magick.NET-Q16-HDRI-OpenMP-x64: Magick.NET-Q16-HDRI-arm64: Magick.NET-Q16-HDRI-x64: Magick.NET-Q16-HDRI-x86: Magick.NET-Q16-OpenMP-arm64: Magick.NET-Q16-OpenMP-x64: Magick.NET-Q16-OpenMP-x86: Magick.NET-Q16-arm64: Magick.NET-Q16-x64: Magick.NET-Q16-x86: Magick.NET-Q8-AnyCPU: Magick.NET-Q8-OpenMP-arm64: Magick.NET-Q8-OpenMP-x64: Magick.NET-Q8-arm64: Magick.NET-Q8-x64: Magick.NET-Q8-x86: ImageMagick: Information Disclosure via Crafted PSB File",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56367",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-44172",
+      "pkg": "libmariadb-dev",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB server: SQL injection vulnerability via improper handling of big5 character set with mysql_real_escape_string()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-44172",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-49261",
+      "pkg": "libmariadb-dev",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB Server: Arbitrary code execution via wsrep_notify_cmd",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-49261",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-44172",
+      "pkg": "libmariadb-dev-compat",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB server: SQL injection vulnerability via improper handling of big5 character set with mysql_real_escape_string()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-44172",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-49261",
+      "pkg": "libmariadb-dev-compat",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB Server: Arbitrary code execution via wsrep_notify_cmd",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-49261",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-44172",
+      "pkg": "libmariadb3",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB server: SQL injection vulnerability via improper handling of big5 character set with mysql_real_escape_string()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-44172",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-49261",
+      "pkg": "libmariadb3",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB Server: Arbitrary code execution via wsrep_notify_cmd",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-49261",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2023-5841",
+      "pkg": "libopenexr-3-1-30",
+      "version": "3.1.5-5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "OpenEXR: Heap Overflow in Scanline Deep Data Parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-5841",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42216",
+      "pkg": "libopenexr-3-1-30",
+      "version": "3.1.5-5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "OpenEXR: OpenEXR: Information disclosure and denial of service via malformed EXR files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42216",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42217",
+      "pkg": "libopenexr-3-1-30",
+      "version": "3.1.5-5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "OpenEXR: OpenEXR: Information disclosure via malformed EXR image file processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42217",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2023-5841",
+      "pkg": "libopenexr-dev",
+      "version": "3.1.5-5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "OpenEXR: Heap Overflow in Scanline Deep Data Parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-5841",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42216",
+      "pkg": "libopenexr-dev",
+      "version": "3.1.5-5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "OpenEXR: OpenEXR: Information disclosure and denial of service via malformed EXR files",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42216",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42217",
+      "pkg": "libopenexr-dev",
+      "version": "3.1.5-5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "OpenEXR: OpenEXR: Information disclosure via malformed EXR image file processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42217",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-13221",
+      "pkg": "libperl5.36",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-13221",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42496",
+      "pkg": "libperl5.36",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42496",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-8376",
+      "pkg": "libperl5.36",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-8376",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2025-7458",
+      "pkg": "libsqlite3-0",
+      "version": "3.40.1-2+deb12u2",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "sqlite: SQLite integer overflow",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-7458",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2025-7458",
+      "pkg": "libsqlite3-dev",
+      "version": "3.40.1-2+deb12u2",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "sqlite: SQLite integer overflow",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-7458",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-31789",
+      "pkg": "libssl-dev",
+      "version": "3.0.18-1~deb12u2",
+      "fixed": "3.0.19-1~deb12u2",
+      "severity": "CRITICAL",
+      "title": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-31789",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-31789",
+      "pkg": "libssl3",
+      "version": "3.0.18-1~deb12u2",
+      "fixed": "3.0.19-1~deb12u2",
+      "severity": "CRITICAL",
+      "title": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-31789",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-6653",
+      "pkg": "libxml2",
+      "version": "2.9.14+dfsg-1.3~deb12u5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "libxml2: mingw-libxml2: libxml2: Denial of Service via crafted XML input due to use-after-free",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-6653",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-6653",
+      "pkg": "libxml2-dev",
+      "version": "2.9.14+dfsg-1.3~deb12u5",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "libxml2: mingw-libxml2: libxml2: Denial of Service via crafted XML input due to use-after-free",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-6653",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-139281",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": "6.1.194-1",
+      "severity": "CRITICAL",
+      "title": "kernel: kernel: Firewall bypass via IPv6 fragment header offset truncation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-139281",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-143060",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "kernel: kernel: ksmbd: Unauthorized file access via improper access control evaluation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-143060",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-143150",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "kernel: kernel: Denial of service via use-after-free in TCP Fast Open accept processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-143150",
+      "status": "affected"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-23112",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": "6.1.164-1",
+      "severity": "CRITICAL",
+      "title": "kernel: nvmet-tcp: add bounds checks in nvmet_tcp_build_pdu_iovec",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-23112",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-43037",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": "6.1.170-1",
+      "severity": "CRITICAL",
+      "title": "kernel: ip6_tunnel: clear skb2->cb[] in ip4ip6_err()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-43037",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-98432",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": "6.1.190-1",
+      "severity": "CRITICAL",
+      "title": "kernel: ipv4: free inet_opt and ireq_opt after an RCU grace period",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-98432",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-99083",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": "6.1.192-1",
+      "severity": "CRITICAL",
+      "title": "kernel: ksmbd: fix heap out-of-bounds write in krb5_authenticate()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-99083",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-99362",
+      "pkg": "linux-libc-dev",
+      "version": "6.1.159-1",
+      "fixed": "6.1.192-3",
+      "severity": "CRITICAL",
+      "title": "kernel: kernel: Out-of-bounds write in nfsd via crafted SEQUENCE compound requests",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-99362",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-44172",
+      "pkg": "mariadb-common",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB server: SQL injection vulnerability via improper handling of big5 character set with mysql_real_escape_string()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-44172",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-49261",
+      "pkg": "mariadb-common",
+      "version": "1:10.11.14-0+deb12u2",
+      "fixed": "1:10.11.18-0+deb12u1",
+      "severity": "CRITICAL",
+      "title": "mariadb: MariaDB Server: Arbitrary code execution via wsrep_notify_cmd",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-49261",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-60002",
+      "pkg": "openssh-client",
+      "version": "1:9.2p1-2+deb12u7",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "openssh: OpenSSH: Use-after-free vulnerability during host key re-exchange on the client side",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-60002",
+      "status": "fix_deferred"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-31789",
+      "pkg": "openssl",
+      "version": "3.0.18-1~deb12u2",
+      "fixed": "3.0.19-1~deb12u2",
+      "severity": "CRITICAL",
+      "title": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-31789",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-13221",
+      "pkg": "perl",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-13221",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42496",
+      "pkg": "perl",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42496",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-8376",
+      "pkg": "perl",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-8376",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-13221",
+      "pkg": "perl-base",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-13221",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42496",
+      "pkg": "perl-base",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42496",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-8376",
+      "pkg": "perl-base",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-8376",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-13221",
+      "pkg": "perl-modules-5.36",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-13221",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-42496",
+      "pkg": "perl-modules-5.36",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42496",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2026-8376",
+      "pkg": "perl-modules-5.36",
+      "version": "5.36.0-7+deb12u3",
+      "fixed": "5.36.0-7+deb12u4",
+      "severity": "CRITICAL",
+      "title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-8376",
+      "status": "fixed"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2023-45853",
+      "pkg": "zlib1g",
+      "version": "1:1.2.13.dfsg-1",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45853",
+      "status": "will_not_fix"
+    },
+    {
+      "target": "debian",
+      "id": "CVE-2023-45853",
+      "pkg": "zlib1g-dev",
+      "version": "1:1.2.13.dfsg-1",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45853",
+      "status": "will_not_fix"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-25547",
+      "pkg": "@isaacs/brace-expansion",
+      "version": "5.0.0",
+      "fixed": "5.0.1",
+      "severity": "HIGH",
+      "title": "brace-expansion: brace-expansion: Denial of Service via unbounded brace range expansion",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25547",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-48758",
+      "pkg": "@sigstore/core",
+      "version": "3.1.0",
+      "fixed": "3.2.1",
+      "severity": "MEDIUM",
+      "title": "sigstore-core: @sigstore/core: Signature bypass due to incorrect encoding in preAuthEncoding",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-48758",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-48816",
+      "pkg": "@sigstore/verify",
+      "version": "3.1.0",
+      "fixed": "3.1.1",
+      "severity": "MEDIUM",
+      "title": "sigstore-js: github.com/sigstore/sigstore-js: sigstore-js: Insufficient verification of data authenticity allows timestamp manipulation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-48816",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-121707",
+      "pkg": "effect",
+      "version": "3.20.0",
+      "fixed": "3.22.1",
+      "severity": "HIGH",
+      "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121707",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-118773",
+      "pkg": "glob",
+      "version": "13.0.0",
+      "fixed": "14.0.2, 13.0.7",
+      "severity": "MEDIUM",
+      "title": "glob: glob: Denial of Service (DoS) via incomplete traversal cancellation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-118773",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-144291",
+      "pkg": "glob",
+      "version": "13.0.0",
+      "fixed": "14.0.6",
+      "severity": "MEDIUM",
+      "title": "Glob matches files using patterns the shell uses. Prior to 14.0.6, the ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-144291",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-69192",
+      "pkg": "ip-address",
+      "version": "10.1.0",
+      "fixed": "10.3.1",
+      "severity": "HIGH",
+      "title": "ip-address: ip-address: Inconsistent IP address parsing leads to Server-Side Request Forgery (SSRF) and trust-boundary bypass",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-69192",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-101911",
+      "pkg": "ip-address",
+      "version": "10.1.0",
+      "fixed": "10.7.1",
+      "severity": "MEDIUM",
+      "title": "ip-address: ip-address: Denial of Service via unbounded IPv6 address parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-101911",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-101912",
+      "pkg": "ip-address",
+      "version": "10.1.0",
+      "fixed": "10.7.1",
+      "severity": "MEDIUM",
+      "title": "ip-address: ip-address: Access control bypass via cross-family subnet comparison",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-101912",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-101913",
+      "pkg": "ip-address",
+      "version": "10.1.0",
+      "fixed": "10.5.1",
+      "severity": "MEDIUM",
+      "title": "ip-address: ip-address: Security bypass via incomplete IPv6 link-local address validation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-101913",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-111997",
+      "pkg": "ip-address",
+      "version": "10.1.0",
+      "fixed": "10.7.4",
+      "severity": "MEDIUM",
+      "title": "ip-address: ip-address: Denial of Service via excessive percent characters in IPv6 address input",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-111997",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-42338",
+      "pkg": "ip-address",
+      "version": "10.1.0",
+      "fixed": "10.1.1",
+      "severity": "MEDIUM",
+      "title": "ip-address: ip-address: Cross-site scripting via improper HTML escaping of untrusted input",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42338",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-26996",
+      "pkg": "minimatch",
+      "version": "10.1.1",
+      "fixed": "10.2.1, 9.0.6, 8.0.5, 7.4.7, 6.2.1, 5.1.7, 4.2.4, 3.1.3",
+      "severity": "HIGH",
+      "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26996",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-27903",
+      "pkg": "minimatch",
+      "version": "10.1.1",
+      "fixed": "10.2.3, 9.0.7, 8.0.6, 7.4.8, 6.2.2, 5.1.8, 4.2.5, 3.1.3",
+      "severity": "HIGH",
+      "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-27903",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-27904",
+      "pkg": "minimatch",
+      "version": "10.1.1",
+      "fixed": "10.2.3, 9.0.7, 8.0.6, 7.4.8, 6.2.2, 5.1.8, 4.2.5, 3.1.4",
+      "severity": "HIGH",
+      "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-27904",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-118764",
+      "pkg": "minimatch",
+      "version": "10.1.1",
+      "fixed": "11.0.1",
+      "severity": "MEDIUM",
+      "title": "minimatch: minimatch: Denial of Service via crafted glob pattern expansion",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-118764",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140006",
+      "pkg": "minimatch",
+      "version": "10.1.1",
+      "fixed": "11.0.8",
+      "severity": "MEDIUM",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140006",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-141514",
+      "pkg": "minimatch",
+      "version": "11.0.9",
+      "fixed": "11.0.10",
+      "severity": "LOW",
+      "title": "minimatch: minimatch: Security controls bypass via matcher cache poisoning",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-141514",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-9496",
+      "pkg": "pacote",
+      "version": "21.0.4",
+      "fixed": "21.5.1",
+      "severity": "HIGH",
+      "title": "pacote: Pacote: Denial of Service via crafted spec.rawSpec value in addGitSha function",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-9496",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-33671",
+      "pkg": "picomatch",
+      "version": "4.0.3",
+      "fixed": "4.0.4, 3.0.2, 2.3.2",
+      "severity": "HIGH",
+      "title": "picomatch: Picomatch: Regular Expression Denial of Service via crafted extglob patterns",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33671",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-33672",
+      "pkg": "picomatch",
+      "version": "4.0.3",
+      "fixed": "4.0.4, 3.0.2, 2.3.2",
+      "severity": "MEDIUM",
+      "title": "picomatch: Picomatch: Data integrity compromised via method injection with crafted POSIX bracket expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33672",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-104844",
+      "pkg": "postcss-selector-parser",
+      "version": "7.1.1",
+      "fixed": "7.1.6, 6.1.5",
+      "severity": "MEDIUM",
+      "title": "postcss-selector-parser: postcss-selector-parser: Denial of Service via crafted CSS selectors",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-104844",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-9358",
+      "pkg": "postcss-selector-parser",
+      "version": "7.1.1",
+      "fixed": "6.1.3, 7.1.3",
+      "severity": "LOW",
+      "title": "postcss-selector-parser: Postcss: Denial of Service via uncontrolled recursion in AST Serialization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-9358",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-48815",
+      "pkg": "sigstore",
+      "version": "4.1.0",
+      "fixed": "4.1.1",
+      "severity": "HIGH",
+      "title": "sigstore: Sigstore: Unauthorized certificates accepted due to ignored `certificateOIDs` verification option",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-48815",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140118",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140118",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140119",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140119",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140229",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140229",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140230",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "tar: node-tar: Denial of Service via deeply nested symbolic link path",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140230",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140231",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140231",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140234",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140234",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140235",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140235",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140236",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140236",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140238",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140238",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140239",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140239",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140240",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.2",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140240",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140241",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140241",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140242",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "7.5.24",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140242",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140244",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140244",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140245",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140245",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140246",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140246",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140247",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140247",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140248",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140248",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140249",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140249",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140250",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140250",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140251",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140251",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140252",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140252",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140237",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "MEDIUM",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140237",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-59873",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.19",
+      "severity": "CRITICAL",
+      "title": "tar: node-tar: Denial of Service via crafted gzip bomb",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-59873",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140118",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140118",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140119",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140119",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140229",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140229",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140230",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "tar: node-tar: Denial of Service via deeply nested symbolic link path",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140230",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140231",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140231",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140234",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140234",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140235",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140235",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140236",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140236",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140238",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140238",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140239",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140239",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140240",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.2",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140240",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140242",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.24",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140242",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140244",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140244",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140246",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140246",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140247",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140247",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-24842",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.7",
+      "severity": "HIGH",
+      "title": "node-tar: tar: node-tar: Arbitrary file creation via path traversal bypass in hardlink security check",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-24842",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-26960",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.8",
+      "severity": "HIGH",
+      "title": "node-tar: node-tar: Arbitrary file read/write via malicious archive hardlink creation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-26960",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-29786",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.10",
+      "severity": "HIGH",
+      "title": "node-tar: hardlink path traversal via drive-relative linkpath",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-29786",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-31802",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.11",
+      "severity": "HIGH",
+      "title": "tar: tar: File overwrite via drive-relative symlink traversal",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-31802",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-59874",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.18",
+      "severity": "HIGH",
+      "title": "tar: Node-tar: Denial of Service via malformed tar archive header",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-59874",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-73566",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.21",
+      "severity": "HIGH",
+      "title": "tar: node-tar: Denial of Service via crafted long-path tar archive",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-73566",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-140237",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "8.0.0",
+      "severity": "MEDIUM",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140237",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-53655",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.16",
+      "severity": "MEDIUM",
+      "title": "node-tar: node-tar: File smuggling due to inconsistent tar archive parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-53655",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-59871",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.18",
+      "severity": "MEDIUM",
+      "title": "node-tar: node-tar: Denial of Service due to incorrect PAX path handling",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-59871",
+      "status": "fixed"
+    },
+    {
+      "target": "node-pkg",
+      "id": "CVE-2026-59875",
+      "pkg": "tar",
+      "version": "7.5.4",
+      "fixed": "7.5.17",
+      "severity": "MEDIUM",
+      "title": "node-tar: node-tar: Denial of Service via crafted archive with NUL bytes in metadata",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-59875",
+      "status": "fixed"
+    }
+  ],
+  "allFindings": {
+    "file": "migrate-audit-findings.json.gz",
+    "rows": 13776,
+    "sha256": "75016e84acbc3a1fc7cc7d43b38cbf8ab7066f90f37b92fa632e331193489f32"
+  },
+  "limitations": "Occurrences paquet/avis, pas preuves d’exploitation. Le scanner ne déduit pas la version de tous les bundles compilés Next. Les inventaires et npm audit complètent ce scan."
+}
