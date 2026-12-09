@@ -23,6 +23,7 @@ COPY --chown=node:node tsconfig.json ./
 COPY --chown=node:node scripts/invite-admin.ts ./scripts/invite-admin.ts
 COPY --chown=node:node scripts/reset-mfa.ts ./scripts/reset-mfa.ts
 COPY --chown=node:node scripts/scan-checklist-overdue.ts ./scripts/scan-checklist-overdue.ts
+COPY --chown=node:node scripts/run-task.ts scripts/rotate-encryption-key.ts ./scripts/
 COPY --from=builder --chown=node:node /app/src ./src
 USER node
 ENTRYPOINT ["node", "node_modules/prisma/build/index.js"]
@@ -32,6 +33,9 @@ FROM node:24.13.1-bookworm-slim@sha256:a81a03dd965b4052269a57fac857004022b522a4b
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/pnpm /usr/local/bin/pnpx
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 USER node
 EXPOSE 3000
