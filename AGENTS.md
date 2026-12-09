@@ -27,6 +27,13 @@ en français ; code, variables, branches et commits en anglais.
   de Next.js stable 16.4.2 (sans entrée npm distincte). Il reste dans le standalone.
   Ne pas modifier ce composant embarqué ; réévaluer lors d'une mise à jour de Next.js.
 - Node.js 24 (`>=24 <25`). Ne pas changer la stack sans accord.
+- Exception de sécurité autorisée le 9 décembre 2026 : toutes les copies npm de
+  `cross-spawn` sont épinglées en `7.1.1` par override (publication le 28 novembre,
+  moins de 14 jours et après la date limite npm). La copie compilée dans Next.js
+  reste intacte ; les avis visent Windows, alors que le déploiement Harnois est
+  exclusivement en conteneurs Linux. Réexaminer son empreinte et les avis à chaque
+  montée de Next, selon `docs/SECURITY.md`. Ne pas élargir cette exception aux
+  autres dépendances ou aux préversions.
 - PWA prévue en phase 12.
 
 ## Architecture

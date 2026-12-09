@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=24 <25"
   },
+  "overrides": {
+    "cross-spawn": "7.1.1"
+  },
   "scripts": {
     "dev": "next dev",
     "predev": "prisma generate",
