@@ -165,7 +165,7 @@ describe("MFA services and HTTP gates on real PostgreSQL", () => {
       where: { userId: actor.userId },
     });
     expect(factor.confirmedAt).toBeNull();
-    expect(factor.secretEncrypted).toMatch(/^v1:/);
+    expect(factor.secretEncrypted).toMatch(/^v2:primary:/);
     expect(factor.secretEncrypted).not.toContain(secret);
     expect(
       decryptSecret(

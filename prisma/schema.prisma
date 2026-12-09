@@ -1172,3 +1172,31 @@ model TicketEvent {
   @@index([ticketId, createdAt, id])
   @@index([actorId, type, createdAt])
 }
+
+enum EncryptionRotationPhase {
+  ROTATE
+  VERIFY
+  COMPLETE
+}
+
+enum EncryptionRotationCategory {
+  TOTP
+  LICENSE
+  NOTIFICATION
+}
+
+// Journal technique sans clé ni chiffré. Curseur et mise à jour CAS dans la même transaction.
+model EncryptionRotation {
+  id             String                     @id @default(cuid())
+  targetKeyId    String
+  keyFingerprint String
+  phase          EncryptionRotationPhase    @default(ROTATE)
+  category       EncryptionRotationCategory @default(TOTP)
+  cursor         String?
+  totpCount      Int                        @default(0)
+  licenseCount   Int                        @default(0)
+  notificationCount Int                    @default(0)
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+  completedAt    DateTime?
+}

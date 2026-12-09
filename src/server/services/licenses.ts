@@ -310,7 +310,7 @@ export async function saveLicenseKey(
         data: {
           licenseKey: encryptSecret(
             data.value,
-            getServerEnv().ENCRYPTION_KEY,
+            getServerEnv(),
             `license:${data.id}`,
           ),
         },
@@ -344,7 +344,7 @@ export async function revealLicenseKey(
       if (!row?.licenseKey) throw new ServiceError("NOT_FOUND", 404);
       const value = decryptSecret(
         row.licenseKey,
-        getServerEnv().ENCRYPTION_KEY,
+        getServerEnv(),
         `license:${id}`,
       );
       await writeAudit(tx, {

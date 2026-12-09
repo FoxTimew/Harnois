@@ -16,6 +16,9 @@ import { checklistEventMetadata } from "@/lib/checklist-events";
 import { ticketEventSchemas } from "@/lib/ticket-events";
 
 const securityActions = [
+  "ENCRYPTION_ROTATION_STARTED",
+  "ENCRYPTION_ROTATION_BATCH",
+  "ENCRYPTION_ROTATION_COMPLETED",
   "NOTIFICATION_DELIVERY",
   "NOTIFICATIONS_RETRIED",
   "NOTIFICATIONS_READ",
@@ -209,6 +212,27 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  ENCRYPTION_ROTATION_STARTED: z.object({ targetKeyId: z.string() }).strict(),
+  ENCRYPTION_ROTATION_BATCH: z
+    .object({
+      targetKeyId: z.string(),
+      category: z.enum(["TOTP", "LICENSE", "NOTIFICATION"]),
+      count: z.number().int(),
+      totpCount: z.number().int(),
+      licenseCount: z.number().int(),
+      notificationCount: z.number().int(),
+    })
+    .strict(),
+  ENCRYPTION_ROTATION_COMPLETED: z
+    .object({
+      targetKeyId: z.string(),
+      category: z.enum(["TOTP", "LICENSE", "NOTIFICATION"]),
+      count: z.number().int(),
+      totpCount: z.number().int(),
+      licenseCount: z.number().int(),
+      notificationCount: z.number().int(),
+    })
+    .strict(),
   NOTIFICATION_DELIVERY: z
     .object({
       status: z.enum(["SENT", "PENDING", "FAILED", "UNCERTAIN", "CANCELLED"]),
@@ -601,6 +625,7 @@ export function writeAudit(
     action: AuditAction;
     userId?: string;
     entityType:
+      | "EncryptionRotation"
       | "User"
       | "Invitation"
       | "Account"
