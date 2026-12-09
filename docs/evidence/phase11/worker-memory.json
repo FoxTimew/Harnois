@@ -1,0 +1,21 @@
+{
+  "idle": {
+    "rssKiB": 213188,
+    "hwmKiB": 225688
+  },
+  "peakRssKiB": 333548,
+  "peakHwmKiB": 333548,
+  "samples": 21,
+  "elapsedMs": 5521,
+  "status": "SUCCEEDED",
+  "recipients": 5,
+  "volume": {
+    "employees": 500,
+    "equipment": 3000,
+    "subscriptions": 100,
+    "licenses": 2000,
+    "accounts": 1500,
+    "invoices": 5000
+  },
+  "notifications": 10
+}

@@ -8,16 +8,22 @@ export function Sheet({
   description,
   trigger,
   children,
+  open: controlledOpen,
+  onOpenChange,
 }: {
   title: string;
-  description: string;
-  trigger: React.ReactNode;
+  description?: string;
+  trigger?: React.ReactNode;
   children: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = onOpenChange ?? setInternalOpen;
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+      {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" />
         <Dialog.Content
@@ -34,7 +40,7 @@ export function Sheet({
             {title}
           </Dialog.Title>
           <Dialog.Description className="mt-3 mb-8 text-sm text-muted-foreground">
-            {description}
+            {description ?? title}
           </Dialog.Description>
           <Dialog.Close asChild>
             <Button

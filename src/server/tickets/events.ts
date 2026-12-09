@@ -2,13 +2,14 @@ import "server-only";
 import type { Prisma, TicketEventType } from "@/generated/prisma/client";
 import { ticketEventSchemas, ticketEventNames } from "@/lib/ticket-events";
 import { writeAudit, type AuditAction } from "@/server/services/audit";
+import { ticketNotifications } from "@/server/notifications/events";
 
-/** Durable emission in the caller's transaction. Phase 11 will add post-commit delivery. */
+/** Durable event and outbox emission in the caller's transaction. */
 export async function emitTicketEvent(
   tx: Prisma.TransactionClient,
   input: {
     ticketId: string;
-    actorId: string;
+    actorId?: string;
     type: TicketEventType;
     metadata: unknown;
     commentId?: string;
@@ -33,5 +34,6 @@ export async function emitTicketEvent(
     entityId: input.ticketId,
     changes: metadata,
   });
+  await ticketNotifications(tx, event);
   return { id: event.id, name: ticketEventNames[input.type] };
 }

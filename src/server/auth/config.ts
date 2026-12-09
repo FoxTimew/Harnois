@@ -7,11 +7,8 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import { emailSchema, registrationSchema } from "@/lib/validation";
 import { getDb } from "@/server/db";
 import { getServerEnv, type ServerEnv } from "@/server/env";
-import {
-  assertMailConfigured,
-  sendEmail,
-  type EmailSender,
-} from "@/server/mail";
+import type { EmailSender } from "@/server/mail";
+import { queueAuthEmail } from "@/server/notifications/events";
 import { writeAudit } from "@/server/services/audit";
 import { unlinkAccount } from "@/server/services/accounts";
 import { ServiceError } from "@/server/services/errors";
@@ -91,10 +88,9 @@ export function createAuth(dependencies: {
   socialProviders?: BetterAuthOptions["socialProviders"];
 }) {
   const { db, env } = dependencies;
-  const mail = dependencies.mail ?? ((message) => sendEmail(message, env));
-  const mailReady = () => {
-    if (!dependencies.mail) assertMailConfigured(env);
-  };
+  const mail: EmailSender =
+    dependencies.mail ??
+    ((message) => db.$transaction((tx) => queueAuthEmail(tx, message, env)));
   let readSession: SessionReader = async () => {
     throw new Error("Auth initialization incomplete");
   };
@@ -411,7 +407,6 @@ export function createAuth(dependencies: {
             ctx.path === "/request-password-reset" ||
             ctx.path === "/send-verification-email"
           ) {
-            mailReady();
             const email = emailSchema.parse(ctx.body?.email);
             if (
               !(await consumeRateLimit(

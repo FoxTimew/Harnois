@@ -16,6 +16,10 @@ import { checklistEventMetadata } from "@/lib/checklist-events";
 import { ticketEventSchemas } from "@/lib/ticket-events";
 
 const securityActions = [
+  "NOTIFICATION_DELIVERY",
+  "NOTIFICATIONS_RETRIED",
+  "NOTIFICATIONS_READ",
+  "NOTIFICATION_PREFERENCES_UPDATED",
   "CHECKLIST_EXPORTED",
   "ASSIGNMENTS_EXPORTED",
   "INVOICES_EXPORTED",
@@ -64,6 +68,7 @@ const securityActions = [
 ] as const;
 // Future domain services must register their actions explicitly. Unknown events are ADMIN-only.
 const businessActions = [
+  "SUBSCRIPTION_EXPIRED",
   "CHECKLIST_LAUNCHED",
   "CHECKLIST_STARTED",
   "CHECKLIST_CANCELLED",
@@ -204,6 +209,27 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  NOTIFICATION_DELIVERY: z
+    .object({
+      status: z.enum(["SENT", "PENDING", "FAILED", "UNCERTAIN", "CANCELLED"]),
+      cycle: z.number().int(),
+      attempt: z.number().int(),
+      error: z.string().nullable(),
+    })
+    .strict(),
+  NOTIFICATIONS_RETRIED: z
+    .object({ count: z.number().int(), uncertainConfirmed: z.boolean() })
+    .strict(),
+  NOTIFICATIONS_READ: z.object({ count: z.number().int() }).strict(),
+  NOTIFICATION_PREFERENCES_UPDATED: z
+    .object({ events: z.array(z.string()) })
+    .strict(),
+  SUBSCRIPTION_EXPIRED: z
+    .object({
+      before: z.enum(["ACTIVE", "TRIAL"]),
+      after: z.literal("EXPIRED"),
+    })
+    .strict(),
   CHECKLIST_LAUNCHED: checklistEventMetadata,
   CHECKLIST_STARTED: checklistEventMetadata,
   CHECKLIST_CANCELLED: checklistEventMetadata,
@@ -599,7 +625,8 @@ export function writeAudit(
       | "Attachment"
       | "Ticket"
       | "Checklist"
-      | "ChecklistTemplate";
+      | "ChecklistTemplate"
+      | "Notification";
     // Software domain entities never carry raw model snapshots in audit changes.
 
     entityId?: string;

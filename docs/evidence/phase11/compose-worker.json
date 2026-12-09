@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "sameImage": true,
+    "appUser": "root",
+    "workerUser": "root",
+    "ports": {},
+    "restart": "unless-stopped",
+    "init": true,
+    "stopTimeout": 60
+  },
+  "prod": {
+    "sameImage": true,
+    "appUser": "node",
+    "workerUser": "node",
+    "ports": {},
+    "restart": "unless-stopped",
+    "init": true,
+    "stopTimeout": 60
+  }
+}

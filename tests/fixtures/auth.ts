@@ -41,6 +41,14 @@ export function authFixture(
           if (failUserCreation && model === "User" && operation === "create")
             throw new Error("Injected user creation failure");
           const result = await query(args);
+          if (model === "NotificationDedupe" && operation === "createMany") {
+            if (!records.has(model)) records.set(model, new Set());
+            const data = (args as { data: { key: string } | { key: string }[] })
+              .data;
+            for (const row of Array.isArray(data) ? data : [data])
+              records.get(model)!.add(row.key);
+          }
+
           if (
             (operation === "create" ||
               (model === "StorageCleanup" && operation === "upsert")) &&
@@ -175,6 +183,15 @@ export function authFixture(
     async cleanup() {
       const ids = (model: string) => [...(records.get(model) ?? [])];
       // Every ID is captured by a Prisma query observer; no truncation or broad deletion.
+      await original.notification.deleteMany({
+        where: { id: { in: ids("Notification") } },
+      });
+      await original.notificationDedupe.deleteMany({
+        where: { key: { in: ids("NotificationDedupe") } },
+      });
+      await original.subscriptionEvent.deleteMany({
+        where: { subscriptionId: { in: ids("Subscription") } },
+      });
       await original.auditLog.deleteMany({
         where: { id: { in: ids("AuditLog") } },
       });

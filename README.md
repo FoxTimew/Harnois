@@ -253,10 +253,20 @@ Le [rapport de phase 09](docs/PHASE09-VALIDATION.md) regroupe les tests et captu
 La phase 10 ajoute les [checklists d’arrivée et de départ](docs/CHECKLISTS.md).
 Appliquer `checklist_workflows`, puis `npm run db:seed:checklists` pour créer les
 modèles par défaut sans modifier les modèles personnalisés. Le scanner manuel
-`npm run checklists:scan-overdue` enregistre les retards sans envoyer de notification.
+`npm run checklists:scan-overdue` enregistre les retards et leur notification durable, envoyée par le worker.
 Aucune nouvelle dépendance, variable d’environnement ou configuration Nginx.
 Le [rapport de phase 10](docs/PHASE10-VALIDATION.md) rassemble les preuves et captures.
 
 Lire [AGENTS.md](AGENTS.md) et [docs/PROGRESS.md](docs/PROGRESS.md) avant chaque phase.
 Branche et PR par phase ; ne jamais pousser sur main, merger, modifier les paramètres
 du dépôt ou les workflows. Le déploiement est géré exclusivement par le propriétaire.
+
+## Notifications et traitements automatiques
+
+`docker compose … up -d` lance aussi le worker, sans profil ni port. En terminal :
+`npm run worker`. Diagnostic d'une tâche : `npm run tasks:run -- daily-digest`
+(les sept noms sont documentés dans [NOTIFICATIONS.md](docs/NOTIFICATIONS.md)).
+La commande respecte les créneaux et l'anti-doublon. SMTP est facultatif : sans
+configuration, les emails restent en échec visible, sans bloquer les mutations.
+Préférences dans `/profile/notifications`, exploitation ADMIN dans
+`/admin/notifications`. Voir [SELF-HOSTING.md](docs/SELF-HOSTING.md) pour le relais SMTP.

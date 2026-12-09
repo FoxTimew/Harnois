@@ -2,6 +2,11 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  NOTIFICATION_DELIVERY: "Traitement d’une notification",
+  NOTIFICATIONS_RETRIED: "Notifications remises en file",
+  NOTIFICATIONS_READ: "Notifications marquées lues",
+  NOTIFICATION_PREFERENCES_UPDATED: "Préférences de notification modifiées",
+  SUBSCRIPTION_EXPIRED: "Abonnement expiré",
   CHECKLIST_LAUNCHED: "Checklist lancée",
   CHECKLIST_STARTED: "Checklist démarrée",
   CHECKLIST_CANCELLED: "Checklist annulée",

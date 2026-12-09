@@ -29,6 +29,7 @@ export const ticketEventSchemas = {
         "REOPENED",
         "REQUESTER_REPLIED",
         "UNASSIGNED",
+        "AUTO_CLOSED",
       ]),
     })
     .strict(),

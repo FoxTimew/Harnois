@@ -9,6 +9,9 @@ services:
     depends_on: !override
       s3-bucket:
         condition: service_completed_successfully
+  worker:
+    profiles: [test-worker]
+    depends_on: !reset {}
   db:
     profiles: [isolated-db]
   migrate:

@@ -6,8 +6,6 @@ import { invitationSchema } from "@/lib/validation";
 import { requireUser } from "@/server/auth/require-user";
 import { consumeRateLimit, privateRateKey } from "@/server/auth/rate-limit";
 import { getDb } from "@/server/db";
-import { getServerEnv } from "@/server/env";
-import { assertMailConfigured, sendEmail } from "@/server/mail";
 import {
   createInvitation,
   revokeInvitation,
@@ -40,20 +38,8 @@ export async function inviteAction(
       ))
     )
       throw new ServiceError("RATE_LIMITED");
-    const env = getServerEnv();
-    assertMailConfigured(env);
-    const { invitation, token } = await createInvitation(
-      db,
-      user.id,
-      data,
-      session.id,
-    );
+    await createInvitation(db, user.id, data, session.id);
     revalidatePath("/admin/invitations");
-    await sendEmail({
-      to: invitation.email,
-      template: "invitation",
-      url: `${env.BETTER_AUTH_URL}/invitation/${token}`,
-    });
     return {};
   } catch (error) {
     return errorResult(error);

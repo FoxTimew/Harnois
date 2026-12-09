@@ -2,6 +2,21 @@
 
 ## Fait
 
+### Phase 11 — notifications et tâches planifiées
+
+- File durable dans les transactions métier, gabarits fermés HTML/texte, secrets
+  d'authentification chiffrés séparément ; invitations, MFA, tickets et checklists.
+- Worker dans les deux Compose, réservation atomique, priorité équitable, trois
+  tentatives, états incertains sans retry automatique, renvoi ADMIN avec preuve récente.
+- Planification Paris, lots et curseurs atomiques, rattrapage journalier limité au
+  jour courant pour le récapitulatif, empreintes persistantes après purge.
+- Cloche, lecture personnelle, préférences et administration avec santé/bandeaux.
+- 987 tests Vitest verts et 20 parcours navigateur distincts ; contrôles types/lint/build
+  réussis. Exemples Mailpit réels,
+  mesures mémoire, captures 375/1280 px et vérifications Compose dans
+  [PHASE11-VALIDATION.md](PHASE11-VALIDATION.md).
+- Second migrate dev sans différence ; six index partiels et deux CHECK intacts.
+
 ### Phase 10 — checklists
 
 - Modèles versionnés, snapshots au lancement, responsables, échéances civiles et
@@ -316,6 +331,14 @@
 
 ## Décisions
 
+- Phase 11 : SMTP absent = FAILED immédiat sans tentative ; relance explicite après
+  configuration. Résultat ambigu ou bail expiré = UNCERTAIN, décision ADMIN.
+- Récapitulatif à 08 h Paris, persistance des problèmes chaque jour ; pas de rattrapage
+  du récapitulatif d'hier. Sécurité obligatoire, email de création HIGH/URGENT par défaut.
+- Worker Node directement sous init pour SIGTERM ; même image/utilisateur que app.
+  Garde du scheduler avant les verrous métier ; réseau de livraison hors transaction.
+- Dépendances d'outillage esbuild 0.28.2/nft 1.11.1, date limite npm inchangée.
+
 - Phase 10 : ONBOARDING/OFFBOARDING uniques par employé/type actif ; OTHER unique
   par employé/modèle actif. L’historique clôturé ne se rouvre jamais automatiquement.
 - Verrous : administrateurs → staff → inventory si nécessaire → User triés →
@@ -492,6 +515,16 @@
 
 ## Points ouverts
 
+- Phase 11 : relais SMTP public, SMS Brevo réel, délivrabilité, HTTPS/appareils réels
+  et déploiement serveur non vérifiés. Script deploy.sh absent sur VMGIT d'après le
+  propriétaire ; vérifier que le déploiement lance tous les services, dont worker.
+- Mesure locale du worker : 208,2 Mio au repos, pic 325,7 Mio pendant le récapitulatif
+  volumineux avec cinq destinataires ; dimensionnement à confirmer en exploitation.
+- Nouveaux avis d'outillage tar/glob via nft : paquets absents du runtime, aucun
+  traitement d'archives ou de motifs non fiables dans le chemin de build utilisé.
+  Attendre une version stable corrigée compatible avec la date limite ; ne pas
+  forcer de résolution transitive. Les avis Prisma/Next/cross-spawn existants restent suivis.
+
 - Phase 10 : validation des envois Brevo réels, manipulation tactile sur téléphone
   et lecteur d’écran à effectuer en exploitation. Aucune intervention sur le serveur.
 - Le verrou staff global est conservé pour la cohérence ; pas de gain de parallélisme
@@ -602,24 +635,19 @@
 
 ## Plus tard
 
-- Phase 11 : consommer les événements checklist.item_assigned / checklist.item_overdue
-  et planifier le scanner ; cette phase n’installe ni cron ni service de notification.
-
-- Phase 11 : notifications à partir des événements durables de tickets, persistance
-  des clôtures automatiques via la politique pure ; aucune notification en phase 09.
+- Phase 11 : mesurer la croissance du registre anti-doublon et des notifications
+  non lues/échouées ; aucune purge automatique de ces données sans politique validée.
 
 - Réévaluer projection/pagination des abonnements au-delà du seuil de 2 000,
   à partir de mesures réelles ; aucun index supplémentaire sans analyse préalable.
 - Réduire les lectures répétées d’authentification uniquement si cela préserve
   la réévaluation des droits et de la MFA à chaque requête ; pas de cache transversal.
 
-- Phase 11 : reprise bornée de StorageCleanup sous verrou, avec contrôle du bail
-  expiré et des références ; métriques/alertes sur les échecs de nettoyage.
+- Compléter les métriques et alertes d'exploitation sur les échecs de nettoyage
+  du stockage ; la reprise bornée de StorageCleanup est livrée en phase 11.
 - Phase 12 : sauvegarde et restauration cohérentes PostgreSQL + volume s3-data.
 - Avoirs et antivirus des PDF si le périmètre métier l'exige ultérieurement.
 
-- Phase 11 : persistance planifiée des expirations et rappels de renouvellement,
-  en réutilisant la politique pure de phase 06.
 - Si le catalogue devient volumineux : paginer les sélecteurs, optimiser les
   projections de statut/revue et réduire le verrou global employés conservé pour
   la cohérence des départs, sans perdre les garanties transactionnelles.
@@ -628,12 +656,8 @@
   CSV, en conservant les garanties de concurrence et de confirmation atomique.
 - Si le volume d'employés le justifie, réduire le périmètre de l'empreinte
   d'aperçu et paginer les sélecteurs ; conserver les garanties transactionnelles.
-- Phase 11 : historique ADMIN des notifications via `notifications:read-all`,
-  création des notifications exclusivement par les services.
-
-- Purge bornée des compteurs RateLimit expirés avec les tâches d'entretien.
-- Phase 11 : remplacer le SMTP direct par une file d'envoi avec reprise des échecs.
-- Rotation des clés de chiffrement et entretien borné des challenges MFA expirés
-  à concevoir dans les phases d'exploitation ; conserver le format versionné.
+- Rotation des clés de chiffrement à concevoir dans les phases d'exploitation ;
+  conserver le format versionné. La purge des données techniques expirées est
+  livrée en phase 11.
 - Phases métier : invariants transactionnels décrits dans AGENTS.md.
 - Phase 12 : PWA et service worker.

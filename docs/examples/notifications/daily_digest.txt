@@ -1,0 +1,16 @@
+Harnois
+
+Récapitulatif quotidien
+Date : 8 déc. 2026, 14:14
+Abonnements complets : 1
+Comptes à revoir : 5
+Renouvellements sous 7 jours : 2
+Garanties sous 60 jours : 4
+Prêts en retard : 1
+Renouvellements sous 30 jours : 3
+Matériel non restitué : 1
+Factures en retard : 2
+Sièges d’employés partis : 2
+
+Ouvrir : http://localhost:3042/dashboard
+Préférences : http://localhost:3042/profile/notifications

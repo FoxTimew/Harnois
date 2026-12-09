@@ -35,6 +35,7 @@ import { roleLabels } from "@/lib/auth-messages";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { NotificationBell } from "@/components/notifications/notifications";
 import { GlobalSearch } from "@/components/search/global-search";
 import { homeForRole } from "@/lib/home";
 import { DashboardNavigationRefresh } from "@/components/dashboard/refresh";
@@ -225,6 +226,7 @@ export function AppShell({
               </p>
             </div>
             <GlobalSearch />
+            <NotificationBell />
             <DropdownMenu.Root>
               <DropdownMenu.Trigger asChild>
                 <Button

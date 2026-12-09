@@ -11,6 +11,8 @@ import { ServiceError } from "./errors";
 import { writeAudit } from "./audit";
 import { assertPermission, can } from "@/server/auth/permissions";
 import { lockUsers, serviceAccess } from "@/server/auth/service-access";
+import { enqueue } from "@/server/notifications/enqueue";
+import { getServerEnv } from "@/server/env";
 
 export function invitationTokenHash(token: string) {
   return createHash("sha256")
@@ -85,6 +87,18 @@ export async function insertInvitation(
     userId: invitedById,
     entityType: "Invitation",
     entityId: invitation.id,
+  });
+  await enqueue(tx, {
+    key: `invitation:${invitation.id}`,
+    channel: "EMAIL",
+    recipient: invitation.email,
+    payload: {
+      event: "INVITATION",
+      entityId: invitation.id,
+      at: new Date().toISOString(),
+    },
+    expiresAt: invitation.expiresAt,
+    secretUrl: `${getServerEnv().BETTER_AUTH_URL}/invitation/${token}`,
   });
   return { invitation, token };
 }

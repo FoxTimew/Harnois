@@ -96,6 +96,14 @@ export const navigation: NavigationItem[] = [
 ];
 export const adminNavigation: NavigationItem[] = [
   {
+    id: "notifications-admin",
+    label: "Notifications",
+    href: "/admin/notifications",
+    icon: "mail",
+    enabled: true,
+    permission: { action: "notifications:read-all", resource: "notifications" },
+  },
+  {
     id: "users",
     label: "Utilisateurs",
     href: "/admin/users",
@@ -139,6 +147,12 @@ export type NavigationLink = Pick<
   "id" | "label" | "href" | "icon"
 >;
 export const personalNavigation: NavigationLink[] = [
+  {
+    id: "notifications",
+    label: "Notifications",
+    href: "/notifications",
+    icon: "mail",
+  },
   { id: "profile", label: "Mon profil", href: "/profile", icon: "profile" },
   {
     id: "security",

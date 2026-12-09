@@ -1,0 +1,9 @@
+Harnois
+
+Tâche attribuée
+Checklist : Départ
+Date : 8 déc. 2026, 14:14
+Échéance : 8 déc. 2026, 14:14
+
+Ouvrir : http://localhost:3042/checklists/checklist-fictive
+Préférences : http://localhost:3042/profile/notifications

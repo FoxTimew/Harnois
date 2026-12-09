@@ -1,0 +1,226 @@
+[
+  {
+    "name": "@isaacs/fs-minipass",
+    "version": "4.0.1",
+    "publishedAt": "2024-04-18T17:14:45.622Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "@mapbox/node-pre-gyp",
+    "version": "2.0.3",
+    "publishedAt": "2025-11-26T22:12:14.405Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "semver",
+    "version": "7.8.6",
+    "publishedAt": "2026-11-02T17:05:43.359Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "@rollup/pluginutils",
+    "version": "5.5.1",
+    "publishedAt": "2026-10-21T19:34:28.985Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "estree-walker",
+    "version": "2.0.2",
+    "publishedAt": "2020-12-08T17:07:42.670Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "publishedAt": "2026-08-24T14:36:23.690Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "@vercel/nft",
+    "version": "1.11.1",
+    "publishedAt": "2026-11-05T22:23:06.791Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "estree-walker",
+    "version": "2.0.2",
+    "publishedAt": "2020-12-08T17:07:42.670Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "publishedAt": "2026-08-24T14:36:23.690Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "abbrev",
+    "version": "3.0.1",
+    "publishedAt": "2025-04-10T13:58:55.680Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "acorn-import-attributes",
+    "version": "1.9.5",
+    "publishedAt": "2024-03-29T09:47:27.508Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "agent-base",
+    "version": "7.1.4",
+    "publishedAt": "2025-07-07T17:44:01.356Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "async-sema",
+    "version": "3.1.1",
+    "publishedAt": "2021-08-17T14:08:12.703Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "bindings",
+    "version": "1.5.0",
+    "publishedAt": "2019-02-27T22:54:44.325Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "chownr",
+    "version": "3.0.0",
+    "publishedAt": "2024-04-06T21:32:30.155Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "consola",
+    "version": "3.4.2",
+    "publishedAt": "2025-03-18T10:17:43.596Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "file-uri-to-path",
+    "version": "1.0.0",
+    "publishedAt": "2017-07-06T21:51:51.414Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "glob",
+    "version": "13.0.7",
+    "publishedAt": "2026-11-06T03:54:10.411Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "https-proxy-agent",
+    "version": "7.0.6",
+    "publishedAt": "2024-12-07T03:32:09.302Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "minipass",
+    "version": "7.1.3",
+    "publishedAt": "2026-02-19T00:34:33.886Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "minizlib",
+    "version": "3.1.0",
+    "publishedAt": "2025-09-21T21:27:19.983Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "node-fetch",
+    "version": "2.7.0",
+    "publishedAt": "2023-08-23T17:18:39.396Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "node-gyp-build",
+    "version": "4.8.4",
+    "publishedAt": "2024-11-19T14:43:46.572Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "nopt",
+    "version": "8.1.0",
+    "publishedAt": "2025-01-21T17:15:45.225Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "path-scurry",
+    "version": "2.0.2",
+    "publishedAt": "2026-02-19T17:20:00.211Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "lru-cache",
+    "version": "11.5.3",
+    "publishedAt": "2026-09-18T23:46:33.023Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "resolve-from",
+    "version": "5.0.0",
+    "publishedAt": "2019-04-15T04:06:25.601Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "tar",
+    "version": "7.5.22",
+    "publishedAt": "2026-07-24T15:48:51.111Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "yallist",
+    "version": "5.0.0",
+    "publishedAt": "2024-04-09T19:21:44.844Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "tr46",
+    "version": "0.0.3",
+    "publishedAt": "2016-01-20T02:08:54.875Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "webidl-conversions",
+    "version": "3.0.1",
+    "publishedAt": "2016-01-04T06:08:05.108Z",
+    "stable": true,
+    "beforeCutoff": true
+  },
+  {
+    "name": "whatwg-url",
+    "version": "5.0.0",
+    "publishedAt": "2017-05-26T20:56:41.955Z",
+    "stable": true,
+    "beforeCutoff": true
+  }
+]

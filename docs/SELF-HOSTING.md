@@ -181,3 +181,42 @@ Les chemins des modèles Nginx/logrotate sont des exemples : adapter ensemble le
 journaux, le chemin du binaire Nginx et son PID avant installation. Garder le
 répertoire des erreurs `root:root 0700`, la rotation quotidienne (7 fichiers),
 USR1 puis test de configuration et recharge gracieuse.
+
+## Email et worker
+
+Depuis la phase 11, `docker compose … up -d` démarre app **et** worker, sans profil.
+Ne pas limiter cette commande au service app. Le worker n'expose aucun port et ne
+nécessite aucune règle Nginx supplémentaire. Voir [NOTIFICATIONS.md](NOTIFICATIONS.md)
+pour la file, les horaires, le diagnostic et les commandes manuelles.
+
+Configuration SMTP minimale dans le fichier d'environnement hors Git : SMTP_HOST,
+SMTP_PORT, SMTP_FROM, SMTP_SECURE et SMTP_REQUIRE_TLS. SMTP_USER/SMTP_PASSWORD sont
+soit tous deux absents (Mailpit local), soit tous deux renseignés. Exemple de relais
+Brevo, à remplacer par vos propres expéditeur vérifié et identifiants SMTP :
+
+```dotenv
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_REQUIRE_TLS=true
+SMTP_FROM=notifications@votre-domaine.example
+SMTP_FROM_NAME=Harnois
+SMTP_USER=<identifiant SMTP du relais>
+SMTP_PASSWORD=<clé SMTP du relais>
+SMS_PROVIDER=none
+NOTIFICATION_RETENTION_DAYS=90
+WORKER_CONCURRENCY=2
+```
+
+La clé SMTP n'est pas la clé API Brevo. Pour un autre relais, utiliser ses paramètres
+TLS et d'authentification. Après modification, recréer app et worker avec le même
+`--env-file`. Sans SMTP, les emails restent FAILED/SMTP_NOT_CONFIGURED avec zéro
+tentative. Après configuration, un ADMIN récemment vérifié peut relancer ces échecs
+par lots de 100 ; une invitation expirée est annulée, pas envoyée.
+
+SMS facultatif : SMS_PROVIDER=brevo, BREVO_API_KEY, BREVO_SMS_SENDER. Le téléphone
+E.164 vient de l'employé lié ; aucun numéro de remplacement. Plage silencieuse
+20 h–08 h Europe/Paris par défaut, personnalisable. Sans fournisseur : aucun SMS ni
+contrôle SMS dans l'interface.
+
+Paramètres du relais : [documentation officielle Brevo](https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP).

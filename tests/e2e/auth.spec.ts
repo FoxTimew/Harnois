@@ -1,3 +1,4 @@
+import { cleanupBrowserNotifications } from "../fixtures/browser-notifications";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
@@ -39,6 +40,20 @@ test.afterEach(async () => {
   const ids = users.map((user) => user.id);
   await db.auditLog.deleteMany({
     where: { OR: [{ userId: { in: ids } }, { entityId: invitationId }] },
+  });
+  const createdInvitations = await db.invitation.findMany({
+    where: { invitedById: { in: ids } },
+    select: { id: true },
+  });
+  await cleanupBrowserNotifications(db, ids, [
+    invitationId,
+    ...createdInvitations.map((i) => i.id),
+  ]);
+  await db.auditLog.deleteMany({
+    where: { entityId: { in: createdInvitations.map((i) => i.id) } },
+  });
+  await db.invitation.deleteMany({
+    where: { id: { in: createdInvitations.map((i) => i.id) } },
   });
   await db.session.deleteMany({ where: { userId: { in: ids } } });
   await db.account.deleteMany({ where: { userId: { in: ids } } });
@@ -107,7 +122,7 @@ test("invitation, login, security and logout work without overflow", async ({
   await expect(page).toHaveURL(/\/login$/);
   expect(errors).toEqual([]);
 });
-test("admin invitation form is protected by role and displays delivery failures", async ({
+test("admin invitation form is protected by role and queues invitations without SMTP", async ({
   page,
 }, info) => {
   const user = await db.user.create({
@@ -128,13 +143,17 @@ test("admin invitation form is protected by role and displays delivery failures"
   await expect(page).toHaveURL(/\/mfa\/setup/);
   const enrollment = await page.request.post("/api/mfa/totp/enroll", {
     data: {},
-    headers: { origin: "http://localhost:3041" },
+    headers: {
+      origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+    },
   });
   expect(enrollment.ok()).toBe(true);
   const { secret } = await enrollment.json();
   const confirmation = await page.request.post("/api/mfa/totp/confirm", {
     data: { code: await generate({ secret }) },
-    headers: { origin: "http://localhost:3041" },
+    headers: {
+      origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+    },
   });
   expect(confirmation.ok()).toBe(true);
   const { recoveryCodes } = await confirmation.json();
@@ -162,18 +181,19 @@ test("admin invitation form is protected by role and displays delivery failures"
     path: info.outputPath(`invitations-${info.project.name}.png`),
     fullPage: true,
   });
-  await page.getByLabel("Adresse email").fill("invited@example.invalid");
-  await page.getByRole("button", { name: "Envoyer l’invitation" }).click();
+  await page.getByLabel("Adresse email").fill(`invited-${email}`);
+  await page.getByRole("button", { name: "Créer l’invitation" }).click();
   await expect(
     page.getByText(
-      "L’envoi d’emails est temporairement indisponible. Contactez votre administrateur.",
+      "Invitation créée ; envoi programmé. Le lien est valable 7 jours.",
     ),
   ).toBeVisible();
   await db.session.updateMany({
     where: { userId: user.id },
     data: { mfaVerifiedAt: null, mfaMethod: null },
   });
-  await page.getByRole("button", { name: "Envoyer l’invitation" }).click();
+  await page.getByLabel("Adresse email").fill(`invited-${email}`);
+  await page.getByRole("button", { name: "Créer l’invitation" }).click();
   await expect(
     page.getByText(
       "Terminez votre double authentification avant de continuer.",
@@ -183,13 +203,15 @@ test("admin invitation form is protected by role and displays delivery failures"
     (
       await page.request.post("/api/mfa/recovery/verify", {
         data: { code: recoveryCodes[0] },
-        headers: { origin: "http://localhost:3041" },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+        },
       })
     ).ok(),
   ).toBe(true);
   await db.user.update({ where: { id: user.id }, data: { role: "EMPLOYEE" } });
-  await page.getByLabel("Adresse email").fill("invited@example.invalid");
-  await page.getByRole("button", { name: "Envoyer l’invitation" }).click();
+  await page.getByLabel("Adresse email").fill(`invited-${email}`);
+  await page.getByRole("button", { name: "Créer l’invitation" }).click();
   await expect(
     page.getByText("Vous n’avez pas les droits nécessaires."),
   ).toBeVisible();
