@@ -2,6 +2,22 @@
 
 ## Fait
 
+### Phase 12 — PR 1 : correctif cross-spawn
+
+- Override npm global `cross-spawn@7.1.1`, avec exception de date autorisée par le
+  propriétaire ; aucune autre version du verrou modifiée. La date limite npm
+  reste inchangée dans cette PR, sa montée appartient à la PR 2.
+- Copie compilée de Next.js laissée intacte. Présence, SHA-256, conditions Windows
+  absentes du déploiement Linux, suivi Effect/tar et contrôle à chaque montée de
+  Next documentés dans [SECURITY.md](SECURITY.md).
+- Résultats des contrôles et inspections d'images :
+  [PHASE12-01-VALIDATION.md](PHASE12-01-VALIDATION.md).
+- Lint, typecheck, 987 tests Vitest et builds Linux app/migrate réussis ; deux
+  parcours Chromium à 375/1280 px, soit 989 tests/parcours. App et worker démarrés
+  sur base éphémère, arrêt propre du worker, six index partiels et deux CHECK
+  vérifiés. Audit npm : 14 paquets signalés, aucun critique ; copies intégrées
+  hors verrou suivies séparément. Aucune migration ni variable ajoutée.
+
 ### Phase 11 — notifications et tâches planifiées
 
 - File durable dans les transactions métier, gabarits fermés HTML/texte, secrets
@@ -331,6 +347,18 @@
 
 ## Décisions
 
+- Phase 12 livrée en sept PR successives, avec arrêt après chaque CI et rapport,
+  sans merge par l'agent. PR 1 uniquement : correction des copies npm de cross-spawn,
+  sans modification de la copie Next et sans test Windows demandé.
+- Ajustements validés pour les PR suivantes : restic remplace age pour les
+  sauvegardes cohérentes, à 4 h 15 Europe/Paris sur l'hôte ; rétention
+  `forget --keep-daily 30 --prune`, dépôts hors serveur SFTP ou S3 configurables.
+  RPO 24 h, restauration mesurée et déduplication démontrée sur deux sauvegardes.
+  Le propriétaire conserve séparément clés de chiffrement, mot de passe restic
+  et clé du registre d'effacement. Dimensionnement : 4 vCPU, 8 Go recommandés,
+  4 Go minimum avec swap et SSD. Essais physiques de PR 7 non bloquants tant que
+  le staging HTTPS n'est pas disponible ; les signaler comme non vérifiés.
+
 - Phase 11 : SMTP absent = FAILED immédiat sans tentative ; relance explicite après
   configuration. Résultat ambigu ou bail expiré = UNCERTAIN, décision ADMIN.
 - Récapitulatif à 08 h Paris, persistance des problèmes chaque jour ; pas de rattrapage
@@ -515,6 +543,16 @@
 
 ## Points ouverts
 
+- Phase 12 PR 1 : la copie compilée de cross-spawn dans Next reste présente et
+  non corrigée ; exposition Windows écartée pour les conteneurs Linux. Ne pas
+  retirer ce suivi sur la seule disparition de l'alerte npm. Voir SECURITY.md.
+- Les autres montées et avis de l'audit restent dans la PR 2 ; aucune résolution
+  forcée d'Effect ou de tar. Aucun changement de serveur ou de workflow en PR 1.
+- Inspection élargie de phase 12 PR 1 : npm fourni par l'image Node 24.13.1
+  contient aussi tar 7.5.4, hors du verrou Harnois et de son audit npm. Les points
+  d'entrée utilisent Node directement ; suivre cette copie avec l'image de base,
+  ainsi que la copie compilée Next non versionnée. Détails dans SECURITY.md.
+
 - Phase 11 : relais SMTP public, SMS Brevo réel, délivrabilité, HTTPS/appareils réels
   et déploiement serveur non vérifiés. Script deploy.sh absent sur VMGIT d'après le
   propriétaire ; vérifier que le déploiement lance tous les services, dont worker.
@@ -548,7 +586,9 @@
   ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)),
   via ESLint et l’outillage Prisma. Correctifs 7.1.x publiés les 28/29 novembre :
   encore trop récents et après la date limite `.npmrc`. Aucune résolution forcée.
-  Réévaluer une mise à jour compatible après le 13 décembre et validation de la
+  Suivi historique : corrigé pour les copies npm en phase 12 PR 1, par exception
+  explicite ; la copie Next reste suivie dans SECURITY.md. Le report initial était
+  de réévaluer après le 13 décembre et validation de la
   date limite. Les commandes vérifiées ont des arguments contrôlés ; l’avis vise
   l’exécution de scripts Windows avec arguments non fiables, pas le runner Linux.
   L’image app ne contient pas le paquet npm autonome, mais Next embarque aussi
