@@ -53,13 +53,15 @@ export async function runWorker() {
     while (!stopping) {
       try {
         await recoverAbandoned(db);
-        await Promise.allSettled(
+        const deliveries = await Promise.allSettled(
           Array.from({ length: env.WORKER_CONCURRENCY }, async () => {
             if (stopping) return;
             const item = await claimNotification(db, id, ++turn % 5 === 0);
             if (item) await dispatchNotification(db, item);
           }),
         );
+        if (deliveries.some((result) => result.status === "rejected"))
+          throw new Error("Notification cycle incomplete");
         for (const task of taskNames) {
           if (stopping) break;
           await runScheduledBatch(db, task);

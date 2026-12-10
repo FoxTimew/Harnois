@@ -1,0 +1,12 @@
+[Unit]
+Description=Sauvegarde quotidienne Harnois à 04:15 Europe/Paris
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 Europe/Paris
+# Ne pas provoquer une interruption surprise en journée après un arrêt du serveur.
+Persistent=false
+AccuracySec=1min
+Unit=harnois-backup.service
+
+[Install]
+WantedBy=timers.target
