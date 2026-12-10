@@ -5,6 +5,8 @@ umask 077
 CODE=/var/lib/docker/volumes/harnois-ops-code/_data
 [[ -d /import/.git && -d /control && -d "$CODE" ]] || exit 1
 if [[ ! -e "$CODE/.git" ]]; then git -c safe.directory=/import clone --no-hardlinks --branch feat/12-operations /import "$CODE"; fi
+# This volume contains only committed source, never env-files. Tooling runs as UID 1000.
+chmod -R a+rX "$CODE"
 install -d -m 700 /control/ledger /control/secrets /root/.ssh
 if [[ ! -f /root/.ssh/id_ed25519 ]]; then ssh-keygen -q -t ed25519 -N '' -f /root/.ssh/id_ed25519; fi
 cp /root/.ssh/id_ed25519.pub /keys/backup.pub

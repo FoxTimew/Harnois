@@ -26,6 +26,7 @@ import { mutateSoftware } from "@/server/services/software";
 import { mutateSupplier } from "@/server/services/suppliers";
 import { mutateSoftwareAccount } from "@/server/services/software-accounts";
 import { mutateInvoice } from "@/server/services/invoices";
+import * as operationalLog from "@/server/operations/log";
 let f: ReturnType<typeof dashboardFixture>;
 beforeEach(() => {
   f = dashboardFixture();
@@ -36,7 +37,9 @@ afterEach(async () => {
 });
 it("logs only a numeric warning above 2000 subscriptions and never truncates the projection", async () => {
   const s = await f.scenario(),
-    warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    warning = vi
+      .spyOn(operationalLog, "log")
+      .mockImplementation(() => undefined);
   const ids = Array.from(
     { length: 1998 },
     (_, n) => s.org.id + "-threshold-" + n,
@@ -70,11 +73,9 @@ it("logs only a numeric warning above 2000 subscriptions and never truncates the
     (await subscriptionOverview(f.db, f.today, s.org.id)).rows,
   ).toHaveLength(2001);
   expect(warning).toHaveBeenCalledExactlyOnceWith(
-    JSON.stringify({
-      code: "DASHBOARD_SUBSCRIPTION_THRESHOLD",
-      count: 2001,
-      threshold: 2000,
-    }),
+    "warn",
+    "DASHBOARD_SUBSCRIPTION_THRESHOLD",
+    { count: 2001 },
   );
 });
 it("normalizes all new search fields on service writes and searches renamed parents without stale child copies", async () => {

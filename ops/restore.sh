@@ -10,7 +10,7 @@ SNAPSHOT=${2:?Explicit completed snapshot ID required}
 for volume in postgres-data s3-data s3-config; do
   if docker volume inspect "${HARNOIS_PROJECT}_$volume" >/dev/null 2>&1; then
     path=$(docker volume inspect --format '{{.Mountpoint}}' "${HARNOIS_PROJECT}_$volume")
-    [[ -d "$path" && ! -L "$path" && -z $(find "$path" -mindepth 1 -print -quit) ]] || fail FRESH_VOLUMES_REQUIRED
+    [[ -d "$path" && ! -L "$path" && -z $(find "$path" -mindepth 1 ! -type d -print -quit) ]] || fail FRESH_VOLUMES_REQUIRED
   fi
 done
 [[ -d "$ERASURE_LEDGER_DIR" && -z $(find "$ERASURE_LEDGER_DIR" -mindepth 1 -print -quit) ]] || fail CURRENT_LEDGER_REPLAY_REQUIRED
@@ -50,7 +50,8 @@ jq -S 'map({service,id})|sort_by(.service)' "$WORK/images.json" >"$WORK/current-
 jq -S '.images|map({service,id})|sort_by(.service)' "$RESTORE/verified.json" >"$WORK/snapshot-images.json"
 cmp "$WORK/current-images.json" "$WORK/snapshot-images.json" || fail RESTORE_IMAGE_MISMATCH
 TARGET_STORAGE=$(storage_path)
-[[ -d "$TARGET_STORAGE" && ! -L "$TARGET_STORAGE" && -z $(find "$TARGET_STORAGE" -mindepth 1 -print -quit) ]] || fail EMPTY_STORAGE_REQUIRED
+# Docker may copy empty directories (filerldb2) from the image into a new volume.
+[[ -d "$TARGET_STORAGE" && ! -L "$TARGET_STORAGE" && -z $(find "$TARGET_STORAGE" -mindepth 1 ! -type d -print -quit) ]] || fail EMPTY_STORAGE_REQUIRED
 stage RESTORE_STORAGE cp -a -- "$SOURCE_STORAGE/." "$TARGET_STORAGE/"
 start_database() { compose start db && wait_healthy db; }
 stage START_DATABASE start_database >"$WORK/start-db.log" 2>&1
