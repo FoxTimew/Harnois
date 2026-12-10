@@ -1,0 +1,22 @@
+         key         |  status   |      lastSuccessAt      
+---------------------+-----------+-------------------------
+ purge-audit         | SUCCEEDED | 2026-12-10 15:00:19.854
+ purge-notifications | SUCCEEDED | 2026-12-10 15:00:19.837
+(2 rows)
+
+ old_audit_remaining 
+---------------------
+                   0
+(1 row)
+
+ old_unread_remaining 
+----------------------
+                    0
+(1 row)
+
+          action          |                changes                 
+--------------------------+----------------------------------------
+ PRIVACY_RETENTION_PURGED | {"count": 1, "scope": "AUDIT"}
+ PRIVACY_RETENTION_PURGED | {"count": 1, "scope": "NOTIFICATIONS"}
+(2 rows)
+

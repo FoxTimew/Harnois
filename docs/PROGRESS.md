@@ -2,6 +2,28 @@
 
 ## Fait
 
+### Phase 12 — PR 5 : notice, export et conservation
+
+- PR #18 passée en Ready for review et mergée sur autorisation explicite ; branche
+  `feat/12-privacy-export` depuis main `500f2a8`.
+- Notice UTF-8 configurable pour les sessions complètes, modèle fourni et alerte
+  ADMIN si la configuration manque. Export ADMIN JSON/PDF avec preuve récente,
+  revue explicite des textes, notes internes et fichiers ; projection commune,
+  pagination exhaustive, empreinte liée à la session et aucune copie serveur.
+- Migration `privacy_retention` : décisions de conservation justifiées,
+  revue annuelle des employés partis et gels globaux de purge ADMIN. Audit purgé
+  après 12 mois civils ; notifications terminales après 90 jours et non lues après
+  12 mois. Échecs et envois incertains préservés jusqu'à résolution ADMIN.
+- Tests des refus, secrets et tiers exclus, pagination de 205 commentaires,
+  dossier trop volumineux refusé sans troncature, preuve expirée/altérée et
+  sérialisation des purges. Parcours navigateur en production à 375 et 1280 px,
+  JSON/PDF et copie d'une pièce jointe depuis le vrai SeaweedFS.
+- Second migrate dev sans différence ; six index partiels et deux CHECK conservés.
+  Validation finale : 1 141 tests Vitest / 53 fichiers, 12 parcours Playwright ;
+  purges audit/non-lus exécutées par le vrai worker de production, santé et arrêt
+  propres. Aucun secret ou fichier d'environnement réel lu pendant les essais.
+  Détails, captures et limites : [PHASE12-05-VALIDATION.md](PHASE12-05-VALIDATION.md).
+
 ### Phase 12 — PR 4 : exploitation
 
 - Complément volumétrie avant merge : inventaire S3 clé/taille et SHA-256 repris
@@ -455,6 +477,13 @@
 
 ## Décisions
 
+- PR 5 : seules les capacités `privacy:export` et `privacy:retention` ADMIN
+  ouvrent les opérations de confidentialité. Les textes tiers nécessitent une
+  décision explicite ; les copies de fichiers restent séparées. Refus complet
+  au-delà de 50 000 lignes ou du budget de 12 Mo, sans troncature silencieuse.
+  Les gels audit/notifications sont globaux et explicites ; ils n'expirent pas
+  sans décision. Les archives d'employés partis ont une revue annuelle tracée.
+
 - Phase 12 PR 4 : restic 0.20.0 (19 novembre 2026), mot de passe dans un fichier
   root, destination hors serveur SFTP ou S3. Snapshots `pending` interdits à la
   restauration ; `complete` seulement après redémarrage vérifié. Lectures de
@@ -689,6 +718,13 @@
 
 ## Points ouverts
 
+- PR 5 : le propriétaire doit compléter la notice, la monter en lecture seule
+  et fixer `PRIVACY_NOTICE_PATH`. Vérifier les durées selon les obligations de
+  l'installation et examiner les archives ; aucun avis de conformité juridique
+  n'est fourni. Les mentions dans les dossiers tiers ou d'anciens identifiants
+  non reliés nécessitent un contrôle ADMIN complémentaire. Les dossiers au-delà
+  des bornes interactives nécessitent une extraction dédiée.
+
 - Confirmer les mesures 20 Go et base 500 Mo sur le disque/réseau du serveur :
   l'estimation 2–4 min n'est pas une garantie. Installer aussi le timer mensuel
   des objets et surveiller l'âge d'un cycle terminé sans écart. Au-delà de cinq
@@ -850,6 +886,10 @@
   à jour compatible de l'outillage et de la date limite de résolution npm.
 
 ## Plus tard
+
+- Phase 12, PR 6 : effacement des identifiants, archives restreintes après
+  effacement et registre de réapplication après restauration. Les décisions
+  « Soumettre à une future revue d'effacement » de PR 5 ne modifient aucune donnée.
 
 - Phase 11 : mesurer la croissance du registre anti-doublon et des notifications
   non lues/échouées ; aucune purge automatique de ces données sans politique validée.

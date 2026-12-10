@@ -267,7 +267,12 @@ du dépôt ou les workflows. Le déploiement est géré exclusivement par le pro
 
 `docker compose … up -d` lance aussi le worker, sans profil ni port. En terminal :
 `npm run worker`. Diagnostic d'une tâche : `npm run tasks:run -- daily-digest`
-(les sept noms sont documentés dans [NOTIFICATIONS.md](docs/NOTIFICATIONS.md)).
+(les huit noms sont documentés dans [NOTIFICATIONS.md](docs/NOTIFICATIONS.md)).
+
+La notice de données personnelles, les exports ADMIN JSON/PDF et les règles de
+conservation sont décrits dans [PRIVACY.md](docs/PRIVACY.md). Personnaliser la notice
+avant ouverture aux utilisateurs ; le worker applique désormais la purge du
+journal après 12 mois et des notifications non lues après 12 mois, par défaut.
 La commande respecte les créneaux et l'anti-doublon. SMTP est facultatif : sans
 configuration, les emails restent en échec visible, sans bloquer les mutations.
 Préférences dans `/profile/notifications`, exploitation ADMIN dans

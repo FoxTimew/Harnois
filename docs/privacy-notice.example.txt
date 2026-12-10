@@ -1,0 +1,29 @@
+DONNÉES PERSONNELLES — MODÈLE À COMPLÉTER AVANT PUBLICATION
+
+Responsable du traitement : [raison sociale, adresse et contact].
+Contact pour exercer vos droits / délégué à la protection des données : [contact].
+
+Finalités : gestion du parc informatique, des licences et accès, assistance,
+préparation des arrivées et départs, sécurité et traçabilité des opérations.
+Bases légales retenues et justification : [à préciser pour chaque finalité].
+
+Données : identité professionnelle, rattachements, coordonnées, équipements,
+licences, accès, demandes d'assistance, checklists, connexions et préférences.
+Destinataires : [équipe IT, administration et prestataires autorisés].
+Hébergement, sous-traitants de notification et éventuels transferts : [à préciser].
+
+Durées : [reprendre les paramètres réellement configurés et les obligations
+particulières documentées]. Politique initiale du produit : journal d'audit
+12 mois ; notifications terminales 90 jours, non lues 12 mois ; sauvegardes
+30 jours. Les échecs et envois incertains attendent une résolution explicite.
+Les historiques métier conservés restent des données personnelles et font
+l'objet d'une revue annuelle de nécessité. Les gels de conservation doivent
+être justifiés et réexaminés ; les fichiers suivent leur dossier.
+
+Droits et modalités : adressez une demande au contact ci-dessus. L'organisation
+précisera les droits applicables, les modalités de vérification d'identité,
+les délais de réponse et les voies de réclamation auprès de l'autorité compétente.
+Une copie JSON et un PDF peuvent être préparés par un administrateur, après
+examen des données de tiers et des pièces jointes. Les secrets ne sont pas remis.
+
+Dernière mise à jour et responsable de validation : [date et fonction].

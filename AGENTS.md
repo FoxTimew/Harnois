@@ -60,6 +60,16 @@ en français ; code, variables, branches et commits en anglais.
 - Tous les prix et coûts sont HT ; préciser HT dans les libellés et les exports.
   Seuls les champs TVA et TTC des factures font exception.
 - Archiver au lieu de supprimer (`returnedAt`, `revokedAt`, `status`) ; ne jamais effacer les historiques.
+- Exception de conservation validée en phase 12 : purger AuditLog après 12 mois
+  civils, les notifications terminales après 90 jours et les non lues après
+  12 mois (configuration documentée). Préserver les échecs/incertains, la
+  déduplication et tous les événements métier. Respecter les gels RetentionHold ;
+  décisions et purges partagent le verrou du scheduler. Revue annuelle ADMIN,
+  sans purge automatique des archives métier.
+- Export personnel : ADMIN et preuve récente à la préparation et à chaque
+  téléchargement. Projection explicite commune JSON/PDF, revue des textes et
+  fichiers, empreinte liée à l'acteur/session/dossier, aucune conservation de
+  l'export ni des textes revus sur le serveur. Audit sans contenu exporté.
 - Variables d'environnement validées par Zod au démarrage du serveur, pas au build.
   Le build ne demande aucun secret Google, Microsoft, Brevo ou S3.
 
