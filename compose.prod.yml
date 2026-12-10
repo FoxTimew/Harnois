@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
     networks: [default, storage]
     tmpfs:
-      - /tmp/harnois-uploads:size=100663296,uid=1000,gid=1000,mode=0700,noexec,nosuid
+      - /tmp/harnois-uploads:size=100663296,uid=65532,gid=65532,mode=0700,noexec,nosuid
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:?APP_PORT required}:3000"
     environment: &app-environment
@@ -123,7 +123,7 @@ services:
         condition: service_healthy
 
   s3-config:
-    image: node:24.13.1-bookworm-slim@sha256:a81a03dd965b4052269a57fac857004022b522a4bf06e7a739e25e18bce45af2
+    image: node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
     command: ["node", "/bootstrap/configure-s3.mjs"]
     network_mode: none
     environment:
