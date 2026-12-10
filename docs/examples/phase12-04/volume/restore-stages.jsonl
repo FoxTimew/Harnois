@@ -1,0 +1,11 @@
+{"timestamp": "2026-12-10T13:02:11.910070+00:00", "level": "info", "component": "operations", "event": "RESTIC_RESTORE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 154736}
+{"timestamp": "2026-12-10T13:02:12.147349+00:00", "level": "info", "component": "operations", "event": "VERIFY_ARCHIVE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 92}
+{"timestamp": "2026-12-10T13:02:29.106746+00:00", "level": "info", "component": "operations", "event": "CREATE_INSTALLATION", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 15992}
+{"timestamp": "2026-12-10T13:04:15.857847+00:00", "level": "info", "component": "operations", "event": "RESTORE_STORAGE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 105395}
+{"timestamp": "2026-12-10T13:04:39.197791+00:00", "level": "info", "component": "operations", "event": "START_DATABASE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 23313}
+{"timestamp": "2026-12-10T13:04:54.543214+00:00", "level": "info", "component": "operations", "event": "POSTGRES_RESTORE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 14152}
+{"timestamp": "2026-12-10T13:05:19.223900+00:00", "level": "info", "component": "operations", "event": "START_STORAGE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 24651}
+{"timestamp": "2026-12-10T13:05:41.628145+00:00", "level": "info", "component": "operations", "event": "RESTORED_INVENTORY", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 22369}
+{"timestamp": "2026-12-10T13:05:41.709171+00:00", "level": "info", "component": "operations", "event": "COMPARE_RESTORATION", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 43}
+{"timestamp": "2026-12-10T13:05:44.613459+00:00", "level": "info", "component": "operations", "event": "QUARANTINE_RESTORED_DELIVERIES", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 2868}
+{"timestamp": "2026-12-10T13:05:44.659290+00:00", "level": "info", "component": "operations", "event": "RESTORE_DATA_COMPLETE", "correlationId": "5913bc12-cd98-47b5-95d4-91dff7b2a8e1", "durationMs": 369488}

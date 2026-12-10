@@ -4,6 +4,30 @@
 
 ### Phase 12 — PR 4 : exploitation
 
+- Complément volumétrie avant merge : inventaire S3 clé/taille et SHA-256 repris
+  de la base, sans relecture de contenu ni hash physique pendant l'arrêt ; contrôle
+  restic par sept portions après reprise et contrôle mensuel des objets en service,
+  par lots avec curseur et rapports privés. Nouveau timer de vérification à 05:30.
+- Jeu synthétique de 5 Go, puis passages de référence à 5,2 Go et +200 Mo :
+  interruption 181,469 s puis 50,947 s ; passage supplémentaire à 5,6 Go avec cache
+  Linux écarté : 56,754 s, 5,604 Go de lectures bloc confirmées. Extrapolation
+  quotidienne prudente 20 Go : 2–4 min, selon disque/réseau/base ; pas un SLA.
+- Restauration réelle de 543 objets / 5,4 Go sur volumes vierges : comparaison
+  complète réussie, 369,488 s avant revue opérateur. Healthcheck PostgreSQL corrigé
+  en TCP après détection du serveur temporaire d'initdb. Contrôle en service des
+  543 objets : zéro écart, 73,179 s, application et worker disponibles.
+- Deux pannes rejouées sur le jeu volumineux : SIGTERM pendant un transfert réel
+  et code 3 après création d'un candidat ; services sains, aucun candidat publié,
+  suppression du candidat et snapshot complet précédent préservé.
+- Source maps Next/worker privées et résolution native des piles : erreurs réelles
+  vers `src/`, URL de maps en 404, aucune map publique. Image +63,55 Mio ; pic RSS
+  médian de diagnostic +11,10 Mio app et +5,95 Mio worker. Mesures, hypothèses,
+  limites et preuves : [PHASE12-04-VOLUME.md](PHASE12-04-VOLUME.md).
+- Validation locale finale de ces compléments : 1 104 tests Vitest / 51 fichiers,
+  14 tests Python, ShellCheck, lint, typecheck et build verts ; images finales
+  app/worker et migrate contrôlées. La CI de référence est celle du dernier commit
+  de la PR #18, suivie avant livraison du rapport.
+
 - Compléments avant merge de la PR #18 : erreurs structurées avec nom/code/appels
   et causes, messages exclus en info et filtrés en debug avec avertissement au
   démarrage. Treize tests supplémentaires, dont six injections dans les vrais
@@ -434,8 +458,9 @@
 - Phase 12 PR 4 : restic 0.20.0 (19 novembre 2026), mot de passe dans un fichier
   root, destination hors serveur SFTP ou S3. Snapshots `pending` interdits à la
   restauration ; `complete` seulement après redémarrage vérifié. Lectures de
-  contrôle par fractions quotidiennes, lecture complète mensuelle, exercice de
-  restauration trimestriel. Timer non persistant pour éviter une coupure surprise
+  contrôle restic par fractions quotidiennes après reprise, comparaison mensuelle
+  des objets à leurs empreintes en base pendant le service, exercice de restauration
+  trimestriel. Timer de sauvegarde non persistant pour éviter une coupure surprise
   en journée ; alerte obligatoire si le dernier succès dépasse 24 h.
 - Le registre d'effacement et son rejeu appartiennent à la PR RGPD. Le répertoire
   est inclus au snapshot ; un registre non vide exige une copie séparée, et bloque
@@ -664,6 +689,11 @@
 
 ## Points ouverts
 
+- Confirmer les mesures 20 Go et base 500 Mo sur le disque/réseau du serveur :
+  l'estimation 2–4 min n'est pas une garantie. Installer aussi le timer mensuel
+  des objets et surveiller l'âge d'un cycle terminé sans écart. Au-delà de cinq
+  minutes quotidiennes, réévaluer la stratégie ; sauvegarde en ligne seulement
+  documentée, aucune suspension globale des suppressions implémentée ici.
 - PR 4 : choisir la destination réellement hors serveur, déposer les clés dans
   le coffre du propriétaire, installer le timer et raccorder le verrou au script
   de déploiement. Aucun accès ni modification du serveur effectués. RPO 24 h à

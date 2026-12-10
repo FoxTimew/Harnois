@@ -1,0 +1,182 @@
+[
+  {
+    "kind": "app",
+    "enabled": false,
+    "iteration": 0,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 92856,
+    "rssBytes": 95084544,
+    "heapUsedBytes": 26794888
+  },
+  {
+    "kind": "app",
+    "enabled": false,
+    "iteration": 1,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 92804,
+    "rssBytes": 95031296,
+    "heapUsedBytes": 26700016
+  },
+  {
+    "kind": "app",
+    "enabled": false,
+    "iteration": 2,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 93000,
+    "rssBytes": 95232000,
+    "heapUsedBytes": 26756448
+  },
+  {
+    "kind": "app",
+    "enabled": false,
+    "iteration": 3,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 92108,
+    "rssBytes": 94318592,
+    "heapUsedBytes": 26696688
+  },
+  {
+    "kind": "app",
+    "enabled": false,
+    "iteration": 4,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 92636,
+    "rssBytes": 94859264,
+    "heapUsedBytes": 26758448
+  },
+  {
+    "kind": "app",
+    "enabled": true,
+    "iteration": 0,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104172,
+    "rssBytes": 104001536,
+    "heapUsedBytes": 29996896
+  },
+  {
+    "kind": "app",
+    "enabled": true,
+    "iteration": 1,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104104,
+    "rssBytes": 104734720,
+    "heapUsedBytes": 29998688
+  },
+  {
+    "kind": "app",
+    "enabled": true,
+    "iteration": 2,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104164,
+    "rssBytes": 104435712,
+    "heapUsedBytes": 29836720
+  },
+  {
+    "kind": "app",
+    "enabled": true,
+    "iteration": 3,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104508,
+    "rssBytes": 104333312,
+    "heapUsedBytes": 30103808
+  },
+  {
+    "kind": "app",
+    "enabled": true,
+    "iteration": 4,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104420,
+    "rssBytes": 104583168,
+    "heapUsedBytes": 30107736
+  },
+  {
+    "kind": "worker",
+    "enabled": false,
+    "iteration": 0,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104832,
+    "rssBytes": 107347968,
+    "heapUsedBytes": 22071760
+  },
+  {
+    "kind": "worker",
+    "enabled": false,
+    "iteration": 1,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104760,
+    "rssBytes": 107143168,
+    "heapUsedBytes": 21970136
+  },
+  {
+    "kind": "worker",
+    "enabled": false,
+    "iteration": 2,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 105284,
+    "rssBytes": 107659264,
+    "heapUsedBytes": 22012344
+  },
+  {
+    "kind": "worker",
+    "enabled": false,
+    "iteration": 3,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 104660,
+    "rssBytes": 107171840,
+    "heapUsedBytes": 22032600
+  },
+  {
+    "kind": "worker",
+    "enabled": false,
+    "iteration": 4,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 105120,
+    "rssBytes": 107642880,
+    "heapUsedBytes": 22029440
+  },
+  {
+    "kind": "worker",
+    "enabled": true,
+    "iteration": 0,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 110924,
+    "rssBytes": 109735936,
+    "heapUsedBytes": 25985856
+  },
+  {
+    "kind": "worker",
+    "enabled": true,
+    "iteration": 1,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 110572,
+    "rssBytes": 112132096,
+    "heapUsedBytes": 25903232
+  },
+  {
+    "kind": "worker",
+    "enabled": true,
+    "iteration": 2,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 110800,
+    "rssBytes": 109584384,
+    "heapUsedBytes": 26040064
+  },
+  {
+    "kind": "worker",
+    "enabled": true,
+    "iteration": 3,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 111304,
+    "rssBytes": 110321664,
+    "heapUsedBytes": 26052840
+  },
+  {
+    "kind": "worker",
+    "enabled": true,
+    "iteration": 4,
+    "measurement": "runtime-exit",
+    "peakRssKiB": 111380,
+    "rssBytes": 109801472,
+    "heapUsedBytes": 25989456
+  }
+]

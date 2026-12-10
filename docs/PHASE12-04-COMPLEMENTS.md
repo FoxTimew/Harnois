@@ -3,6 +3,11 @@
 Compléments demandés le 10 décembre 2026, sur `feat/12-operations`, sans merge,
 sans modification de workflow ni du serveur. Aucune migration ni dépendance ajoutée.
 
+Les mesures et l'estimation de ce premier complément sont historiques. Le retrait
+des relectures pendant l'arrêt, les essais de 5 Go et les piles sources privées
+sont détaillés dans [PHASE12-04-VOLUME.md](PHASE12-04-VOLUME.md), qui les remplace
+pour le dimensionnement de la sauvegarde.
+
 ## Erreurs diagnostiquables
 
 Le diagnostic commun conserve le nom/classe, le code éventuel, les appels structurés

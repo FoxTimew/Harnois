@@ -190,6 +190,11 @@ en français ; code, variables, branches et commits en anglais.
   d'hôte `flock`. Ne jamais déclarer un snapshot restic complet avant capture
   cohérente et redémarrage vérifié. Restaurer sur des volumes vierges, comparer
   base/objets/secrets puis mettre les anciens envois en quarantaine avant réouverture.
+  Pendant l'arrêt, inventorier S3 par clé/taille et reprendre les SHA-256 en base,
+  sans relire les contenus ni hacher les fichiers physiques. Contrôles restic par
+  sept portions après redémarrage ; contrôle mensuel des objets en service, par
+  lots avec curseur et rapport privé. La restauration conserve la relecture complète.
+  Les source maps serveur restent privées dans l'image ; jamais dans public/static.
 - Journaux app/worker : utiliser le schéma fermé de `src/server/operations/log.ts` ;
   jamais d'exception brute, de contenu HTTP, d'identifiant métier ou de donnée personnelle.
   Toute erreur journalisée passe par le diagnostic borné (nom, code, appels et
