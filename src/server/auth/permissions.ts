@@ -63,7 +63,14 @@ export function can(
   const target = typeof resource === "string" ? { type: resource } : resource;
   const type = target.type;
   const admin = user.role === "ADMIN";
-  if (["privacy:export", "privacy:retention"].includes(action))
+  if (
+    [
+      "privacy:export",
+      "privacy:retention",
+      "privacy:erase",
+      "privacy:archive",
+    ].includes(action)
+  )
     return type === "privacy" && admin;
   if (action === "operations:read") return type === "operations" && admin;
   const manager = user.role === "IT_MANAGER";

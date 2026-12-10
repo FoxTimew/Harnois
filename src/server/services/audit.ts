@@ -17,6 +17,10 @@ import { ticketEventSchemas } from "@/lib/ticket-events";
 import { log } from "@/server/operations/log";
 
 const securityActions = [
+  "PRIVACY_ERASURE_REVIEWED",
+  "PRIVACY_ERASURE_CONFIRMED",
+  "PRIVACY_ERASURE_COMPLETED",
+  "PRIVACY_ERASURE_REPLAYED",
   "PRIVACY_EXPORT_REVIEWED",
   "PRIVACY_EXPORTED",
   "PRIVACY_RETENTION_DECIDED",
@@ -218,6 +222,18 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  PRIVACY_ERASURE_REVIEWED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_ERASURE_CONFIRMED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_ERASURE_COMPLETED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_ERASURE_REPLAYED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
   PRIVACY_EXPORT_REVIEWED: z
     .object({ reviewCount: z.number().int().nonnegative() })
     .strict(),
@@ -662,6 +678,7 @@ export function writeAudit(
     entityType:
       | "Retention"
       | "RetentionHold"
+      | "PrivacyOperation"
       | "EncryptionRotation"
       | "User"
       | "Invitation"
