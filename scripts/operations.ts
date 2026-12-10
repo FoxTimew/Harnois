@@ -2,6 +2,13 @@ import "dotenv/config";
 import "../src/server/operations/command";
 import { logError } from "../src/server/operations/log";
 import { z } from "zod";
+import { readFileSync } from "node:fs";
+import {
+  objectReader,
+  verifyObjectBatch,
+  verificationScope,
+  verificationStateSchema,
+} from "../src/server/operations/object-integrity";
 import { getDb } from "../src/server/db";
 import { getStorage } from "../src/server/storage";
 import { cleanupStorageRow } from "../src/server/storage/cleanup";
@@ -11,13 +18,39 @@ import {
 } from "../src/server/operations/inventory";
 import { writeAudit } from "../src/server/services/audit";
 
+let database: ReturnType<typeof getDb> | undefined;
 async function main() {
   const command = z
-    .enum(["inventory", "prepare-backup", "quarantine-restore"])
+    .enum([
+      "inventory",
+      "inventory-verified",
+      "verify-objects",
+      "prepare-backup",
+      "quarantine-restore",
+    ])
     .parse(process.argv[2]);
-  if (command === "inventory") {
+  database = getDb();
+  if (command === "verify-objects") {
+    const input = readFileSync(0, "utf8");
+    if (input.length > 32768) throw new Error("INVALID_VERIFICATION_STATE");
+    const state = input.trim()
+      ? verificationStateSchema.parse(JSON.parse(input))
+      : undefined;
+    const reader = objectReader();
+    try {
+      process.stdout.write(
+        JSON.stringify(
+          await verifyObjectBatch(getDb(), reader, verificationScope(), state),
+        ) + "\n",
+      );
+    } finally {
+      reader.close();
+    }
+    return;
+  }
+  if (command === "inventory" || command === "inventory-verified") {
     const database = await databaseInventory();
-    const objects = await storageInventory();
+    const objects = await storageInventory(command === "inventory-verified");
     process.stdout.write(JSON.stringify({ database, objects }) + "\n");
     return;
   }
@@ -91,7 +124,9 @@ async function main() {
     await db.$disconnect();
   }
 }
-main().catch((error) => {
-  logError("COMMAND_FAILED", error, "command");
-  process.exitCode = 1;
-});
+main()
+  .finally(() => database?.$disconnect())
+  .catch((error) => {
+    logError("COMMAND_FAILED", error, "command");
+    process.exitCode = 1;
+  });

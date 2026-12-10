@@ -16,13 +16,16 @@ def digest(path):
     return value.hexdigest()
 
 
-def files(root):
+def files(root, hash_content=True):
     result = []
     for path in sorted(root.rglob("*")):
         if path.is_symlink():
             raise ValueError("Symlink forbidden")
         if path.is_file():
-            result.append({"path": path.relative_to(root).as_posix(), "size": path.stat().st_size, "sha256": digest(path)})
+            entry = {"path": path.relative_to(root).as_posix(), "size": path.stat().st_size}
+            if hash_content:
+                entry["sha256"] = digest(path)
+            result.append(entry)
         elif not path.is_dir():
             raise ValueError("Special file forbidden")
     return result
@@ -51,7 +54,9 @@ def main():
     elif command == "manifest":
         payload, storage, revision, image_file = args
         payload, storage = Path(payload), Path(storage)
-        write(payload / "manifest.json", {"format": 1, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "commit": revision, "postgresMajor": 17, "images": json.loads(Path(image_file).read_text()), "payloadPath": str(payload), "storagePath": str(storage), "files": files(payload), "storageFiles": files(storage), "privacyRegistryVersion": 0})
+        # Restic authenticates physical files. Stored immutable-object hashes come from PostgreSQL.
+        objects = json.loads((payload / "inventory.json").read_text())["objects"]
+        write(payload / "manifest.json", {"format": 2, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "commit": revision, "postgresMajor": 17, "images": json.loads(Path(image_file).read_text()), "payloadPath": str(payload), "storagePath": str(storage), "files": files(payload, False), "storageFiles": files(storage, False), "objects": objects, "privacyRegistryVersion": 0})
     elif command == "verify":
         target, snapshot_file = args
         target = Path(target).resolve()
@@ -64,16 +69,19 @@ def main():
             raise ValueError("Missing manifest")
         manifest_path = manifests[0]
         manifest = json.loads(manifest_path.read_text())
-        if manifest["format"] != 1 or manifest["postgresMajor"] != 17:
+        if manifest["format"] not in (1, 2) or manifest["postgresMajor"] != 17:
             raise ValueError("Unsupported format")
         payload = inside(target, manifest["payloadPath"].lstrip("/"))
         storage = inside(target, manifest["storagePath"].lstrip("/"))
         if payload not in candidates or storage not in candidates:
             raise ValueError("Unlisted source")
         expected = manifest["files"]
-        actual = [entry for entry in files(payload) if entry["path"] != "manifest.json"]
-        if actual != expected or files(storage) != manifest["storageFiles"]:
+        legacy = manifest["format"] == 1
+        actual = [entry for entry in files(payload, legacy) if entry["path"] != "manifest.json"]
+        if actual != expected or files(storage, legacy) != manifest["storageFiles"]:
             raise ValueError("Checksum mismatch")
+        if not legacy and manifest["objects"] != json.loads((payload / "inventory.json").read_text())["objects"]:
+            raise ValueError("Object manifest mismatch")
         # PR 6 will implement signed-ledger replay. Never reopen an old snapshot silently.
         if manifest["privacyRegistryVersion"] != 0 or any((payload / "erasure-ledger").iterdir()):
             raise ValueError("Ledger replay required")

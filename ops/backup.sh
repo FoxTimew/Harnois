@@ -11,7 +11,7 @@ INTERRUPTION_START=0 RESTARTED=false SUCCESS=false
 BACKUP_PID=
 WRITER_PIDS=()
 capture_snapshot() {
-  "$RESTIC_BIN" backup --json --host "$HARNOIS_BACKUP_ID" --tag harnois --tag pending --tag "run:$RUN_ID" "$PAYLOAD" "$STORAGE" &
+  "$RESTIC_BIN" backup --json --verbose=2 --host "$HARNOIS_BACKUP_ID" --tag harnois --tag pending --tag "run:$RUN_ID" "$PAYLOAD" "$STORAGE" &
   BACKUP_PID=$!
   local result=0
   wait "$BACKUP_PID" || result=$?
@@ -117,7 +117,8 @@ stage MANIFEST python3 "$OPS_ROOT/metadata.py" manifest "$PAYLOAD" "$STORAGE" "$
 stage RESTIC_BACKUP capture_snapshot >"$WORK/backup.jsonl" 2>"$WORK/backup.stderr"
 SNAPSHOT=$(jq -er 'select(.message_type=="summary") | .snapshot_id // empty' "$WORK/backup.jsonl")
 [[ "$SNAPSHOT" =~ ^[0-9a-f]{8,64}$ ]] || fail SNAPSHOT_MISSING
-jq 'select(.message_type=="summary") | {files_new,files_changed,files_unmodified,data_added,total_files_processed,total_bytes_processed,total_duration}' "$WORK/backup.jsonl" >"$HARNOIS_STATE_DIR/$RUN_ID-summary.json"
+jq 'select(.message_type=="summary") | {files_new,files_changed,files_unmodified,data_added,data_added_packed,total_files_processed,total_bytes_processed,total_duration}' "$WORK/backup.jsonl" >"$HARNOIS_STATE_DIR/$RUN_ID-summary.json"
+jq -s '[.[]|select(.message_type=="verbose_status")|{action,item,data_size,data_size_in_repo,duration}]' "$WORK/backup.jsonl" >"$HARNOIS_STATE_DIR/$RUN_ID-files.json"
 stage RESTART restart_services
 # A completed snapshot is published only after both data capture and verified recovery.
 stage PUBLISH "$RESTIC_BIN" tag --add complete --remove pending "$SNAPSHOT" >"$WORK/publish.log" 2>&1

@@ -65,7 +65,7 @@ restore_database() {
 stage POSTGRES_RESTORE restore_database
 start_storage() { compose up -d --no-build seaweedfs s3-bucket && wait_healthy seaweedfs; }
 stage START_STORAGE start_storage >"$WORK/start-storage.log" 2>&1
-stage RESTORED_INVENTORY operation_cli inventory >"$WORK/restored-inventory.json" 2>"$WORK/inventory.stderr"
+stage RESTORED_INVENTORY operation_cli inventory-verified >"$WORK/restored-inventory.json" 2>"$WORK/inventory.stderr"
 stage COMPARE_RESTORATION python3 "$OPS_ROOT/metadata.py" compare "$PAYLOAD/inventory.json" "$WORK/restored-inventory.json" "$HARNOIS_STATE_DIR/restore-comparison.json"
 stage QUARANTINE_RESTORED_DELIVERIES operation_cli quarantine-restore --writers-stopped >"$WORK/quarantine.jsonl" 2>"$WORK/quarantine.stderr"
 jq --arg project "$HARNOIS_PROJECT" --arg snapshot "$SNAPSHOT" --arg run "$RUN_ID" '{project:$project,snapshot:$snapshot,run:$run,commit:.commit,images:.images,reviewRequired:true}' "$RESTORE/verified.json" >"$HARNOIS_STATE_DIR/restore-review.json"

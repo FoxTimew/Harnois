@@ -1,11 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { Client } from "pg";
-import {
-  S3Client,
-  ListObjectsV2Command,
-  GetObjectCommand,
-} from "@aws-sdk/client-s3";
 import { getServerEnv } from "@/server/env";
 import { decryptSecret } from "@/server/crypto";
 
@@ -143,61 +138,4 @@ export async function databaseInventory() {
   }
 }
 
-/** Includes every object, not just Attachment references. No object content leaves this function. */
-export async function storageInventory() {
-  const env = getServerEnv();
-  if (
-    !env.S3_BUCKET ||
-    !env.S3_ENDPOINT ||
-    !env.S3_REGION ||
-    !env.S3_ACCESS_KEY ||
-    !env.S3_SECRET_KEY
-  )
-    throw new Error("STORAGE_UNAVAILABLE");
-  const client = new S3Client({
-    endpoint: env.S3_ENDPOINT,
-    region: env.S3_REGION,
-    forcePathStyle: env.S3_FORCE_PATH_STYLE,
-    credentials: {
-      accessKeyId: env.S3_ACCESS_KEY,
-      secretAccessKey: env.S3_SECRET_KEY,
-    },
-    maxAttempts: 2,
-  });
-  try {
-    const objects = [];
-    let continuation: string | undefined;
-    do {
-      const result = await client.send(
-        new ListObjectsV2Command({
-          Bucket: env.S3_BUCKET,
-          ContinuationToken: continuation,
-        }),
-        { abortSignal: AbortSignal.timeout(30000) },
-      );
-      for (const entry of result.Contents ?? []) {
-        if (!entry.Key) throw new Error("INVALID_OBJECT");
-        const response = await client.send(
-          new GetObjectCommand({ Bucket: env.S3_BUCKET, Key: entry.Key }),
-          { abortSignal: AbortSignal.timeout(120000) },
-        );
-        const digest = createHash("sha256");
-        let size = 0;
-        if (!response.Body) throw new Error("MISSING_OBJECT");
-        for await (const chunk of response.Body as AsyncIterable<Uint8Array>) {
-          digest.update(chunk);
-          size += chunk.length;
-        }
-        if (size !== entry.Size) throw new Error("OBJECT_CHANGED");
-        objects.push({ key: entry.Key, size, sha256: digest.digest("hex") });
-      }
-      continuation = result.IsTruncated
-        ? result.NextContinuationToken
-        : undefined;
-      if (result.IsTruncated && !continuation) throw new Error("INVALID_PAGE");
-    } while (continuation);
-    return objects.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
-  } finally {
-    client.destroy();
-  }
-}
+export { storageInventory } from "./object-integrity";
