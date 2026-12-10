@@ -85,6 +85,14 @@ export const retentionDecisionSchema = z
 
 export function privacyError(code: string) {
   const messages: Record<string, string> = {
+    PRIVACY_ARCHIVED:
+      "Ce dossier est réservé à l’archive de confidentialité ADMIN et ne peut plus être modifié.",
+    PRIVACY_ERASURE_BLOCKED:
+      "Des conditions empêchent encore l’effacement. Actualisez l’aperçu.",
+    PRIVACY_LEDGER_UNCONFIGURED:
+      "Le registre et sa copie indépendante doivent être configurés avant l’effacement.",
+    PRIVACY_STORAGE_PENDING:
+      "La suppression des fichiers reste à vérifier. Le traitement reprendra automatiquement.",
     REAUTHENTICATION_REQUIRED:
       "Vérifiez à nouveau votre identité avant de continuer.",
     PRIVACY_STALE:

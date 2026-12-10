@@ -1,4 +1,5 @@
 import "server-only";
+import { assertEmployeeVisible } from "@/server/privacy/access";
 import {
   Prisma,
   type PrismaClient,
@@ -60,7 +61,15 @@ const summarySelect = {
   createdAt: true,
   updatedAt: true,
   requester: { select: { id: true, firstName: true, lastName: true } },
-  assignee: { select: { id: true, name: true, isActive: true, role: true } },
+  assignee: {
+    select: {
+      id: true,
+      name: true,
+      isActive: true,
+      role: true,
+      erasedAt: true,
+    },
+  },
 } satisfies Prisma.TicketSelect;
 type Summary = Prisma.TicketGetPayload<{ select: typeof summarySelect }>;
 function summary(row: Summary, now: Date) {
@@ -76,7 +85,7 @@ function summary(row: Summary, now: Date) {
     assignee: row.assignee
       ? {
           id: row.assignee.id,
-          name: row.assignee.name,
+          name: row.assignee.erasedAt ? "Dossier effacé" : row.assignee.name,
           available: row.assignee.isActive && row.assignee.role !== "EMPLOYEE",
         }
       : null,
@@ -89,6 +98,7 @@ export async function ticketAccess(db: Database, actor: Actor, input: unknown) {
     where: { id, ...ownScope(user) },
   });
   if (!ticket) throw new ServiceError("NOT_FOUND", 404);
+  await assertEmployeeVisible(db, ticket.requesterId);
   assertPermission(user, "read", {
     type: "tickets",
     ownerEmployeeId: ticket.requesterId,
@@ -517,7 +527,10 @@ export async function listTickets(
 ) {
   const query = ticketQuerySchema.parse(input),
     { user } = await serviceAccess(db, actor);
-  const and: Prisma.TicketWhereInput[] = [ownScope(user)];
+  const and: Prisma.TicketWhereInput[] = [
+    ownScope(user),
+    { requester: { privacyState: "NORMAL" } },
+  ];
   if (query.mine === "true") and.push({ requesterId: user.employeeId ?? "" });
   if (query.assignedToMe === "true") and.push({ assigneeId: user.id });
   if (query.status) and.push(ticketStatusWhere(query.status, now));
@@ -600,6 +613,15 @@ export async function ticketDetail(
       ? { OR: [{ commentId: null }, { comment: { isInternal: false } }] }
       : {}),
   };
+  const archived = await db.privacyOperationItem.findMany({
+    where: {
+      kind: { in: ["TicketComment", "TicketEvent", "Attachment"] },
+      operation: { status: { not: "COMPLETE" } },
+    },
+    select: { kind: true, entityId: true },
+  });
+  const isHidden = (kind: string, id: string) =>
+    archived.some((i) => i.kind === kind && i.entityId === id);
   const [count, events] = await db.$transaction(
     [
       db.ticketEvent.count({ where: eventWhere }),
@@ -613,7 +635,7 @@ export async function ticketDetail(
           type: true,
           createdAt: true,
           metadata: true,
-          actor: { select: { name: true } },
+          actor: { select: { name: true, erasedAt: true } },
           comment: {
             select: {
               id: true,
@@ -648,7 +670,7 @@ export async function ticketDetail(
           id: ticket.softwareId,
           ...(!it ? ownedSoftware(user.employeeId ?? "") : {}),
         },
-        select: { id: true, name: true },
+        select: { id: true, name: true, erasedAt: true },
       })
     : null;
   const assignmentIds = events.flatMap((e) =>
@@ -662,22 +684,26 @@ export async function ticketDetail(
   const assignmentUsers = assignmentIds.length
     ? await db.user.findMany({
         where: { id: { in: assignmentIds } },
-        select: { id: true, name: true },
+        select: { id: true, name: true, erasedAt: true },
       })
     : [];
   const assignmentLabel = (id: string | null) =>
     id
-      ? (assignmentUsers.find((u) => u.id === id)?.name ??
-        "Compte indisponible")
+      ? assignmentUsers.find((u) => u.id === id)?.erasedAt
+        ? "Dossier effacé"
+        : (assignmentUsers.find((u) => u.id === id)?.name ??
+          "Compte indisponible")
       : "Non assigné";
   return {
     ...summary(row, now),
     description: row.description,
     cycleStartedAt: row.cycleStartedAt.toISOString(),
-    attachments: row.attachments.map((f) => ({
-      ...f,
-      createdAt: f.createdAt.toISOString(),
-    })),
+    attachments: row.attachments
+      .filter((f) => !isHidden("Attachment", f.id))
+      .map((f) => ({
+        ...f,
+        createdAt: f.createdAt.toISOString(),
+      })),
     equipment,
     software,
     it,
@@ -688,6 +714,10 @@ export async function ticketDetail(
       effectiveTicketStatus(ticket, now) === "CLOSED",
     events: events.map((e) => ({
       ...e,
+      actor: e.actor
+        ? { name: e.actor.erasedAt ? "Dossier effacé" : e.actor.name }
+        : null,
+      metadata: isHidden("TicketEvent", e.id) ? {} : e.metadata,
       assignment:
         e.type === "ASSIGNED"
           ? {
@@ -703,10 +733,15 @@ export async function ticketDetail(
       comment: e.comment
         ? {
             ...e.comment,
-            attachments: e.comment.attachments.map((f) => ({
-              ...f,
-              createdAt: f.createdAt.toISOString(),
-            })),
+            body: isHidden("TicketComment", e.comment.id)
+              ? "Contenu en cours d’effacement."
+              : e.comment.body,
+            attachments: e.comment.attachments
+              .filter((f) => !isHidden("Attachment", f.id))
+              .map((f) => ({
+                ...f,
+                createdAt: f.createdAt.toISOString(),
+              })),
           }
         : null,
     })),
@@ -726,6 +761,7 @@ export async function ticketOptions(
   const [employees, equipment, software, assignees] = await db.$transaction([
     db.employee.findMany({
       where: {
+        privacyState: "NORMAL",
         ...(mode === "create" ? { status: { not: "LEFT" as const } } : {}),
         ...(own ? { id: user.employeeId ?? "" } : {}),
         ...(q ? { searchText: { contains: q } } : {}),

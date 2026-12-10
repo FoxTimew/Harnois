@@ -1,4 +1,5 @@
 import "server-only";
+import { assertEmployeeWritable } from "@/server/privacy/access";
 import { lockStaff } from "@/server/locks";
 import { createHash, randomBytes } from "node:crypto";
 import type { PrismaClient, Prisma } from "@/generated/prisma/client";
@@ -38,6 +39,7 @@ export async function insertInvitation(
   if (await tx.user.findUnique({ where: { email: data.email } }))
     throw new ServiceError("USER_ALREADY_EXISTS");
   if (data.employeeId) {
+    await assertEmployeeWritable(tx, [data.employeeId]);
     const employee = await tx.employee.findUnique({
       where: { id: data.employeeId },
       include: { user: true },
@@ -253,7 +255,7 @@ export async function invitationOverview(db: PrismaClient, actorId: string) {
       },
     }),
     db.employee.findMany({
-      where: { user: null },
+      where: { user: null, privacyState: "NORMAL" },
       orderBy: { lastName: "asc" },
       select: { id: true, firstName: true, lastName: true },
     }),

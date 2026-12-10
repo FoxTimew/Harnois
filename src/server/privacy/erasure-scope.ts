@@ -168,7 +168,7 @@ export async function collectErasureScope(
     "Checklist",
     tx.checklist.findMany({ ...options, where: { employeeId } }),
   );
-  await add(
+  const checklistItems = await add(
     "ChecklistItem",
     tx.checklistItem.findMany({
       ...options,
@@ -318,5 +318,13 @@ export async function collectErasureScope(
     authoredElsewhere: comments
       .filter((c) => !tickets.some((t) => t.id === c.ticketId))
       .map((c) => ({ id: c.id, ticketId: c.ticketId, body: c.body })),
+    tasksElsewhere: checklistItems
+      .filter((i) => !checklists.some((c) => c.id === i.checklistId))
+      .map((i) => ({
+        id: i.id,
+        label: i.label,
+        description: i.description,
+        comment: i.comment,
+      })),
   };
 }

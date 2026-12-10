@@ -782,7 +782,17 @@ export async function listAudit(
         action: "read",
         resource: { type: "audit", category: "business" },
       });
-      const where = scope(query, user.role === "ADMIN");
+      const where = {
+        ...scope(query, user.role === "ADMIN"),
+        id: {
+          notIn: (
+            await tx.privacyOperationItem.findMany({
+              where: { kind: "AuditLog" },
+              select: { entityId: true },
+            })
+          ).map((i) => i.entityId),
+        },
+      };
       const total = await tx.auditLog.count({ where });
       const rows = await tx.auditLog.findMany({
         where,
@@ -806,6 +816,12 @@ export async function auditDetail(
     action: "read",
     resource: { type: "audit", category: "business" },
   });
+  if (
+    await db.privacyOperationItem.count({
+      where: { kind: "AuditLog", entityId: id },
+    })
+  )
+    throw new ServiceError("PRIVACY_ARCHIVED", 403);
   const row = await db.auditLog.findFirst({
     where: {
       id,
@@ -831,7 +847,17 @@ export async function exportAudit(
         action: "audit:export",
         resource: { type: "audit", category: "business" },
       });
-      const where = scope(query, user.role === "ADMIN");
+      const where = {
+        ...scope(query, user.role === "ADMIN"),
+        id: {
+          notIn: (
+            await tx.privacyOperationItem.findMany({
+              where: { kind: "AuditLog" },
+              select: { entityId: true },
+            })
+          ).map((i) => i.entityId),
+        },
+      };
       const count = await tx.auditLog.count({ where });
       if (count > 10_000) throw new ServiceError("EXPORT_TOO_LARGE", 422);
       let csv =

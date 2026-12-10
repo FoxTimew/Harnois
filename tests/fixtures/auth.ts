@@ -184,6 +184,12 @@ export function authFixture(
     async cleanup() {
       const ids = (model: string) => [...(records.get(model) ?? [])];
       // Every ID is captured by a Prisma query observer; no truncation or broad deletion.
+      await original.privacyOperationItem.deleteMany({
+        where: { operation: { employeeId: { in: ids("Employee") } } },
+      });
+      await original.privacyOperation.deleteMany({
+        where: { employeeId: { in: ids("Employee") } },
+      });
       await original.retentionHold.deleteMany({
         where: { id: { in: ids("RetentionHold") } },
       });

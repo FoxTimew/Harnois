@@ -35,6 +35,7 @@ export async function loadMfaContext(
   const session = await db.session.findUnique({ where: { id: sessionId } });
   if (
     !user?.isActive ||
+    user.erasedAt ||
     !session ||
     session.userId !== user.id ||
     session.expiresAt <= now

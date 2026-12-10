@@ -85,6 +85,7 @@ export async function previewErasure(
         files: scope.files,
         sharedAccounts: scope.sharedAccounts,
         authoredElsewhere: scope.authoredElsewhere,
+        tasksElsewhere: scope.tasksElsewhere,
         reviewItems: projection.reviewItems,
         counts: Object.fromEntries(
           [...new Set(scope.items.map((i) => i.kind))].map((kind) => [

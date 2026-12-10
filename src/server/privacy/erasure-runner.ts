@@ -1,6 +1,6 @@
 import "server-only";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
-import { lockStaff } from "@/server/locks";
+import { lockStaff, lockInventory } from "@/server/locks";
 import { lockUsers } from "@/server/auth/service-access";
 import { getStorage, type Storage } from "@/server/storage";
 import { writeAudit } from "@/server/services/audit";
@@ -14,6 +14,54 @@ import {
 import { erasedLabel } from "@/lib/privacy-erasure";
 
 const placeholderEmail = (id: string) => `erased-${id}@example.invalid`;
+/** Lock all parent tiers before dependent rows, including contributions to other dossiers. */
+async function lockScopeParents(
+  tx: Prisma.TransactionClient,
+  operationId: string,
+) {
+  const items = await tx.privacyOperationItem.findMany({
+    where: { operationId },
+  });
+  const ids = (kind: string) =>
+    items.filter((i) => i.kind === kind).map((i) => i.entityId);
+  const checklists = await tx.checklist.findMany({
+    where: {
+      OR: [
+        { id: { in: ids("Checklist") } },
+        { items: { some: { id: { in: ids("ChecklistItem") } } } },
+        { events: { some: { id: { in: ids("ChecklistEvent") } } } },
+      ],
+    },
+    select: { id: true },
+  });
+  const licenses = await tx.license.findMany({
+    where: { id: { in: ids("License") } },
+    select: { subscriptionId: true },
+  });
+  const accesses = await tx.accountAccess.findMany({
+    where: { id: { in: ids("AccountAccess") } },
+    select: { accountId: true },
+  });
+  const assignments = await tx.equipmentAssignment.findMany({
+    where: { id: { in: ids("EquipmentAssignment") } },
+    select: { equipmentId: true },
+  });
+  for (const [table, keys] of [
+    ["Checklist", checklists.map((c) => c.id)],
+    ["Subscription", licenses.map((l) => l.subscriptionId)],
+    [
+      "SoftwareAccount",
+      [...ids("SoftwareAccount"), ...accesses.map((a) => a.accountId)],
+    ],
+    ["Equipment", assignments.map((a) => a.equipmentId)],
+  ] as const) {
+    const sorted = [...new Set(keys)].sort();
+    if (sorted.length)
+      await tx.$queryRaw(
+        Prisma.sql`SELECT id FROM ${Prisma.raw(`"${table}"`)} WHERE id IN (${Prisma.join(sorted)}) ORDER BY id FOR UPDATE`,
+      );
+  }
+}
 /** Preserve only documented structural event values. No free text survives. */
 function structural(value: Prisma.JsonValue): Prisma.InputJsonObject {
   if (!value || Array.isArray(value) || typeof value !== "object") return {};
@@ -262,9 +310,11 @@ export async function runErasureBatch(
       });
       if (!operation) return null;
       await lockStaff(tx);
+      await lockInventory(tx);
       if (operation.subjectUserId)
         await lockUsers(tx, [operation.subjectUserId]);
       await tx.$queryRaw`SELECT id FROM "Employee" WHERE id=${operation.employeeId} FOR UPDATE`;
+      await lockScopeParents(tx, operation.id);
       // Staff excludes all business writes; user locking also excludes authentication writes.
       const persisted = await tx.privacyOperation.findMany({
         where: { ledgerDigest: { not: null } },

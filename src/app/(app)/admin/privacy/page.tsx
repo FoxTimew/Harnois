@@ -11,6 +11,7 @@ import { privacyNotice } from "@/server/privacy/notice";
 import { PageHeading } from "@/components/layout/page-heading";
 import { RetentionForm } from "@/components/privacy/retention-form";
 import { formatDate } from "@/lib/format";
+import { erasureLabels } from "@/lib/privacy-erasure";
 export default async function PrivacyAdministration({
   searchParams,
 }: {
@@ -85,6 +86,11 @@ export default async function PrivacyAdministration({
               {e.firstName} {e.lastName}
             </h3>
             <p className="my-2 text-sm">
+              {e.privacyOperations[0]
+                ? erasureLabels[e.privacyOperations[0].status]
+                : e.ageEligible
+                  ? "Durée de conservation atteinte · effacement à examiner. "
+                  : ""}
               {e.reviewRequired ? "À examiner" : "Revue à jour"}
               {e.retentionHolds[0]
                 ? ` · Prochain examen : ${formatDate(e.retentionHolds[0].reviewDueAt, false)}`
@@ -99,7 +105,7 @@ export default async function PrivacyAdministration({
               className="inline-block min-h-11 text-sm text-primary underline"
               href={`/employees/${e.id}/privacy`}
             >
-              Examiner / exporter le dossier
+              Examiner / exporter / effacer le dossier
             </Link>
           </article>
         ))}

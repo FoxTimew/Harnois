@@ -32,5 +32,5 @@ export function checklistFactsSql(today = todayInParis(), now = new Date()) {
       count(i.id) FILTER(WHERE c.status IN ('PENDING','IN_PROGRESS') AND NOT i.done AND i."dueDate"<${today}::date)::int AS "lateTasks",
       count(i.id) FILTER(WHERE c.status IN ('PENDING','IN_PROGRESS') AND i."isRequired" AND NOT i.done AND i."dueDate"<${today}::date)::int AS "lateRequired"
       FROM "Checklist" c JOIN "Employee" e ON e.id=c."employeeId" LEFT JOIN task_state i ON i."checklistId"=c.id
-      GROUP BY c.id,e.id)`;
+      WHERE e."privacyState"='NORMAL' GROUP BY c.id,e.id)`;
 }

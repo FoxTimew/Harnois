@@ -467,6 +467,7 @@ export async function equipmentDetail(
       const history = await tx.equipmentAssignment.findMany({
         where: {
           equipmentId: id,
+          employee: { privacyState: "NORMAL" },
           ...(employee ? { employeeId: user.employeeId! } : {}),
         },
         orderBy: [{ assignedAt: "desc" }, { id: "desc" }],

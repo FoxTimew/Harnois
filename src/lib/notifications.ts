@@ -12,6 +12,7 @@ export const preferenceEvents = [
   "DAILY_DIGEST",
 ] as const;
 export const notificationEvents = [
+  "PRIVACY_REVIEW",
   ...preferenceEvents,
   "INVITATION",
   "VERIFICATION",
@@ -23,6 +24,7 @@ export const notificationEvents = [
 ] as const;
 export type NotificationEvent = (typeof notificationEvents)[number];
 export const eventLabels: Record<NotificationEvent, string> = {
+  PRIVACY_REVIEW: "Dossiers partis à examiner pour effacement",
   TICKET_CREATED: "Ticket créé",
   TICKET_COMMENTED: "Nouveau commentaire public",
   TICKET_STATUS_CHANGED: "Statut du ticket modifié",
@@ -65,6 +67,7 @@ const id = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 export const notificationPayloadSchema = z
   .object({
     event: z.enum(notificationEvents),
+    privacyCount: z.number().int().nonnegative().optional(),
     at: z.iso.datetime(),
     entityId: id.optional(),
     number: z.number().int().positive().optional(),
@@ -87,6 +90,7 @@ export type NotificationPayload = z.infer<typeof notificationPayloadSchema>;
 export const mandatoryEvent = (event: string) =>
   !preferenceEvents.includes(event as (typeof preferenceEvents)[number]);
 export function notificationPath(p: NotificationPayload) {
+  if (p.event === "PRIVACY_REVIEW") return "/admin/privacy";
   if (p.event.startsWith("TICKET_")) return `/tickets/${p.entityId}`;
   if (p.event.startsWith("CHECKLIST_")) return `/checklists/${p.entityId}`;
   if (p.event === "DAILY_DIGEST") return "/dashboard";

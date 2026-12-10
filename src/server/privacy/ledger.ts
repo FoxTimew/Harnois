@@ -82,9 +82,13 @@ export async function ledgerConfiguration() {
   if (!/^[a-fA-F0-9]{64}$/.test(hex))
     throw new ServiceError("PRIVACY_LEDGER_KEY", 503);
   // Directories must already be mounted/configured: never silently create a missing remote mount.
-  for (const dir of dirs)
-    if (!(await stat(dir)).isDirectory())
+  for (const dir of dirs) {
+    const info = await stat(dir);
+    if (!info.isDirectory())
       throw new ServiceError("PRIVACY_LEDGER_UNCONFIGURED", 503);
+    if (process.platform !== "win32" && info.mode & 0o077)
+      throw new ServiceError("PRIVACY_LEDGER_PERMISSIONS", 503);
+  }
   return { dirs, key: Buffer.from(hex, "hex") };
 }
 async function durableWrite(path: string, value: unknown) {

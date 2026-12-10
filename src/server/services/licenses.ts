@@ -1,4 +1,9 @@
 import "server-only";
+import {
+  assertEmployeeVisible,
+  assertItemVisible,
+  publicPerson,
+} from "@/server/privacy/access";
 import { lockEmployeeChecklists } from "@/server/locks";
 import { generateProviderTask } from "@/server/checklists/generated-tasks";
 import { randomUUID } from "node:crypto";
@@ -120,6 +125,7 @@ export async function licenseDetail(
     select: { employeeId: true },
   });
   if (!row) throw new ServiceError("NOT_FOUND", 404);
+  await assertEmployeeVisible(db, row.employeeId);
   assertPermission(context.user, "read", {
     type: "licenses",
     ownerEmployeeId: row.employeeId,
@@ -141,6 +147,7 @@ export async function employeeLicenses(
     ownerEmployeeId: employeeId,
   });
   if (!employeeId) throw new ServiceError("FORBIDDEN", 403);
+  await assertEmployeeVisible(db, employeeId);
   return licenseRows(db, { employeeId }, context.user.role !== "EMPLOYEE");
 }
 async function licenseRows(
@@ -172,7 +179,12 @@ async function licenseRows(
     updatedAt: l.updatedAt.toISOString(),
     software: subscription.plan.software,
     planName: subscription.plan.name,
-    ...(internal ? { employee, hasKey: present.has(l.id) } : {}),
+    ...(internal
+      ? {
+          employee: publicPerson(employee),
+          hasKey: employee.privacyState === "NORMAL" && present.has(l.id),
+        }
+      : {}),
     ...subscriptionIndicators(subscription, today),
     active:
       l.revokedAt === null &&
@@ -300,6 +312,7 @@ export async function saveLicenseKey(
     actor,
     { action: "licenses:reveal-key", resource: "licenses" },
     async (tx) => {
+      await assertItemVisible(tx, "License", data.id);
       const row = await tx.license.findUnique({
         where: { id: data.id },
         select: { id: true, updatedAt: true },
@@ -337,6 +350,7 @@ export async function revealLicenseKey(
     actor,
     { action: "licenses:reveal-key", resource: "licenses" },
     async (tx) => {
+      await assertItemVisible(tx, "License", id);
       const row = await tx.license.findUnique({
         where: { id },
         select: { licenseKey: true },

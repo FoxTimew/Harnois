@@ -1,4 +1,5 @@
 import "server-only";
+import { assertItemVisible } from "@/server/privacy/access";
 import { randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
@@ -212,12 +213,15 @@ export async function listAttachments(
   input: unknown,
 ) {
   const target = await attachmentAccess(db, actor, input);
-  return (
-    await db.attachment.findMany({
-      where: whereParent(target),
-      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-    })
-  ).map(dto);
+  const rows = await db.attachment.findMany({
+    where: whereParent(target),
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+  });
+  const hidden = await db.privacyOperationItem.findMany({
+    where: { kind: "Attachment", entityId: { in: rows.map((r) => r.id) } },
+    select: { entityId: true },
+  });
+  return rows.filter((r) => !hidden.some((i) => i.entityId === r.id)).map(dto);
 }
 export async function readAttachment(
   db: PrismaClient,
@@ -228,6 +232,7 @@ export async function readAttachment(
   await serviceAccess(db, actor);
   const row = await db.attachment.findUnique({ where: { id } });
   if (!row) throw new ServiceError("NOT_FOUND", 404);
+  await assertItemVisible(db, "Attachment", id);
   await attachmentAccess(db, actor, attachmentParent(row));
   return row; // Server only; storageKey and digest never enter a client DTO.
 }
@@ -421,6 +426,7 @@ export async function deleteAttachment(
       await lockParent(tx, actor, target);
       const row = await tx.attachment.findUnique({ where: { id } });
       if (!row) throw new ServiceError("NOT_FOUND", 404);
+      await assertItemVisible(tx, "Attachment", id);
       await tx.attachment.delete({ where: { id } });
       await enqueue(tx, row.storageKey);
       await writeAudit(tx, {

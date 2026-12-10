@@ -12,6 +12,7 @@ import { runScheduledBatch } from "@/server/scheduler/runner";
 import { taskNames } from "@/server/scheduler/schedule";
 import { log, logError, announceLoggingMode } from "@/server/operations/log";
 import { writeWorkerIdentity } from "./identity";
+import { runErasureBatch } from "@/server/privacy/erasure-runner";
 
 export async function runWorker() {
   announceLoggingMode();
@@ -20,6 +21,7 @@ export async function runWorker() {
     id = randomUUID();
   let stopping = false,
     turn = 0;
+  let erasureRetryAt = 0;
   const controller = new AbortController();
   const stop = () => {
     stopping = true;
@@ -54,6 +56,14 @@ export async function runWorker() {
     while (!stopping) {
       try {
         await recoverAbandoned(db);
+        if (Date.now() >= erasureRetryAt) {
+          try {
+            await runErasureBatch(db);
+          } catch (error) {
+            erasureRetryAt = Date.now() + 60000;
+            logError("WORKER_CYCLE_FAILED", error);
+          }
+        }
         const deliveries = await Promise.allSettled(
           Array.from({ length: env.WORKER_CONCURRENCY }, async () => {
             if (stopping) return;

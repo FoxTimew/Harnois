@@ -1,4 +1,5 @@
 import "server-only";
+import { assertItemVisible } from "@/server/privacy/access";
 import { lockEmployeeChecklists } from "@/server/locks";
 import { generateProviderTask } from "@/server/checklists/generated-tasks";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
@@ -28,6 +29,7 @@ export async function grantAccountAccessesInTransaction(
 ) {
   const data = accessGrantSchema.parse(input);
   await serviceAccess(tx, actor, { action: "create", resource: "accounts" });
+  await assertItemVisible(tx, "SoftwareAccount", data.accountId);
   await lockEmployeeChecklists(tx, data.employeeIds);
 
   await tx.$queryRaw`SELECT "id" FROM "SoftwareAccount" WHERE "id"=${data.accountId} FOR UPDATE`;
