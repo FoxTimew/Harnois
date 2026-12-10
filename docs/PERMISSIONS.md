@@ -1,5 +1,14 @@
 # Permissions de Harnois
 
+Phase 12 PR 5 : `privacy:export` et `privacy:retention` (ressource `privacy`)
+sont réservées à ADMIN actif, session complète. Préparation et téléchargements
+JSON/PDF/fichiers, ainsi que décisions de conservation : preuve récente exigée
+au point d'entrée et dans le service. IT_MANAGER, TECHNICIAN et EMPLOYEE sont
+refusés, même pour leur propre fiche. `/privacy` est lisible par tous les rôles
+avec session complète. La revue des archives et ses motifs sont ADMIN uniquement.
+Les deux capacités sont testées pour les quatre rôles, l'inactivité et une
+mauvaise ressource (24 assertions), en plus des refus réels sur PostgreSQL.
+
 Exploitation : `operations:read` (ressource `operations`) est réservée à ADMIN
 actif avec session complète. Elle autorise `GET /api/health/ready` ; IT_MANAGER,
 TECHNICIAN, EMPLOYEE et les visiteurs anonymes sont refusés. `GET /api/health`

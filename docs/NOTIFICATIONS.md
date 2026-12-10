@@ -75,9 +75,12 @@ n'est nécessaire au build ou aux tests CI.
   secrets expirés, compteurs inactifs depuis 24 h.
 - Récapitulatif : 08 h, cinq destinataires par lot ; abonnements lus par pages de
   200 et écritures anti-doublon par groupes de 200.
+- Purge du journal d'audit : 00 h 50, après 12 mois civils par défaut, lots de 200.
 - Purge des notifications : lundi 03 h, 200 lignes par lot. Après 90 jours par
-  défaut : in-app lues ou messages externes envoyés. Non-lus, FAILED et UNCERTAIN
-  conservés. Les empreintes NotificationDedupe survivent à la purge.
+  défaut : in-app lues, messages externes envoyés ou envois annulés. Les non-lus
+  sont purgés après 12 mois civils ; FAILED et UNCERTAIN restent conservés.
+  Les gels ADMIN suspendent la purge concernée. Les empreintes NotificationDedupe
+  survivent à la purge. Détails et variables : [PRIVACY.md](PRIVACY.md).
 
 Un verrou transactionnel global `harnois:scheduler` précède tous les verrous métier.
 Le lot, ses effets et son curseur sont commités ensemble. Deux instances peuvent
@@ -95,7 +98,7 @@ n'est retenu. Les échéances « sous N jours » gardent les deux bornes incluse
 
 ## Exploitation et interfaces
 
-`npm run tasks:run -- <nom>` exécute les lots du créneau courant d'une des sept tâches
+`npm run tasks:run -- <nom>` exécute les lots du créneau courant d'une des huit tâches
 ci-dessus. En production, utiliser l'image d'outillage (app/worker n'ont pas npm) :
 
 ```bash

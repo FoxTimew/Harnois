@@ -1,0 +1,33 @@
+{
+  "json": {
+    "cache-control": "private, no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "content-disposition": "attachment; filename=\"harnois-donnees-personnelles.json\"",
+    "content-type": "application/json; charset=utf-8",
+    "content-encoding": "gzip",
+    "date": "Thu, 10 Dec 2026 14:59:54 GMT",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "attachment": {
+    "cache-control": "private, no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "content-disposition": "attachment; filename=\"piece-jointe.pdf\"",
+    "content-type": "application/pdf",
+    "date": "Thu, 10 Dec 2026 14:59:54 GMT",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "employeeId": "cmxhoo6q3000010u2sb3dgpcb",
+  "sections": [
+    {
+      "key": "employee",
+      "title": "Fiche de l’employé",
+      "records": [
+        {
+          "id": "cmxhoo6q3000010u2sb3dgpcb",
+          "fields": {
+            "Prénom": "Camille",
+            "Nom": "Exemple (fictif)",
+            "Email": "43c854c4-eced-4a1d-ae40-ebd402cb08d1@example.invalid",
+            "Téléphone": null,
+            "Fonction": null,
+            "Statut": "LEFT",
+            "Arrivée": null,
+            "Départ": "2023-01-15T00:00:00.000Z",
+            "Organisation": null,
+            "Pôle": null,
+            "Site": null,
+            "Manager": null,
+            "Création": "2026-12-10T14:59:51.435Z",
+            "Modification": "2026-12-10T14:59:51.435Z"
+          }
+        }
+      ]
+    },
+    {
+      "key": "user",
+      "title": "Compte Harnois",
+      "records": []
+    },
+    {
+      "key": "authentication",
+      "title": "Méthodes de connexion",
+      "records": []
+    },
+    {
+      "key": "sessions",
+      "title": "Connexions propres, sans jeton",
+      "records": []
+    },
+    {
+      "key": "factors",
+      "title": "Facteurs de sécurité, sans secrets",
+      "records": []
+    },
+    {
+      "key": "invitations",
+      "title": "Invitations propres",
+      "records": []
+    },
+    {
+      "key": "temporary",
+      "title": "Données techniques temporaires identifiables",
+      "records": []
+    },
+    {
+      "key": "assignments",
+      "title": "Historique des équipements propres",
+      "records": []
+    },
+    {
+      "key": "licenses",
+      "title": "Licences propres, sans clés",
+      "records": []
+    },
+    {
+      "key": "accesses",
+      "title": "Accès propres, sans autres bénéficiaires",
+      "records": []
+    },
+    {
+      "key": "tickets",
+      "title": "Tickets dont la personne est demandeuse",
+      "records": [
+        {
+          "id": "cmxhoo6r4000110u239528rv7",
+          "fields": {
+            "Numéro": 366,
+            "Titre": "Restitution du portable de démonstration",
+            "Description": "Le matériel a été restitué au service informatique.",
+            "Type": "INCIDENT",
+            "Statut": "OPEN",
+            "Priorité": "MEDIUM",
+            "Échéance": null,
+            "Résolution": null,
+            "Clôture": null,
+            "Cycle": "2026-12-10T14:59:51.469Z",
+            "Création": "2026-12-10T14:59:51.472Z"
+          }
+        }
+      ]
+    },
+    {
+      "key": "comments",
+      "title": "Commentaires et notes internes à examiner",
+      "records": [
+        {
+          "id": "cmxhoo6rb000210u2j9opfr3v",
+          "fields": {
+            "Ticket": "cmxhoo6r4000110u239528rv7",
+            "Texte": "Restitution confirmée.",
+            "Interne": true,
+            "Auteur": "Système",
+            "Date": "2026-12-10T14:59:51.479Z"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ticketEvents",
+      "title": "Chronologie des tickets",
+      "records": []
+    },
+    {
+      "key": "checklists",
+      "title": "Checklists de la personne",
+      "records": []
+    },
+    {
+      "key": "checklistItems",
+      "title": "Tâches et exécution",
+      "records": []
+    },
+    {
+      "key": "checklistEvents",
+      "title": "Historique des checklists",
+      "records": []
+    },
+    {
+      "key": "notifications",
+      "title": "Notifications propres et livraison",
+      "records": []
+    },
+    {
+      "key": "preferences",
+      "title": "Préférences de notification",
+      "records": []
+    },
+    {
+      "key": "retention",
+      "title": "Décisions de conservation du dossier",
+      "records": []
+    },
+    {
+      "key": "files",
+      "title": "Inventaire des pièces jointes à examiner",
+      "records": [
+        {
+          "id": "cmxhoo77k000201msmlr40w0f",
+          "fields": {
+            "Nom": "attestation-fictive.pdf",
+            "Type": "application/pdf",
+            "Octets": 12328,
+            "SHA256": "e3fc27d8dd04558a1204188ac61985feadd73a003f937a0ec35b877a42de92ed",
+            "Date": "2026-12-10T14:59:52.064Z",
+            "Copie autorisée": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "audit",
+      "title": "Opérations concernant la personne",
+      "records": [
+        {
+          "id": "cmxhoo77n000301mstz0u2zry",
+          "fields": {
+            "Action": "ATTACHMENT_CREATED",
+            "Domaine": "Attachment",
+            "Auteur": "Autre intervenant",
+            "Date": "2026-12-10T14:59:52.067Z"
+          }
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-10T14:59:53.268Z",
+  "exclusions": [
+    {
+      "key": "comments/cmxhoo6rb000210u2j9opfr3v/Texte",
+      "reason": "Données de tiers non nécessaires"
+    }
+  ],
+  "notice": "Export examiné par un administrateur. Les identités de tiers non nécessaires et les secrets sont exclus. Les copies de fichiers autorisées sont remises séparément par le parcours protégé. Les historiques restent des données personnelles."
+}

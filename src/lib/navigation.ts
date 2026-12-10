@@ -96,6 +96,14 @@ export const navigation: NavigationItem[] = [
 ];
 export const adminNavigation: NavigationItem[] = [
   {
+    id: "privacy-admin",
+    label: "Conservation des données",
+    href: "/admin/privacy",
+    icon: "shield",
+    enabled: true,
+    permission: { action: "privacy:retention", resource: { type: "privacy" } },
+  },
+  {
     id: "notifications-admin",
     label: "Notifications",
     href: "/admin/notifications",
@@ -147,6 +155,12 @@ export type NavigationLink = Pick<
   "id" | "label" | "href" | "icon"
 >;
 export const personalNavigation: NavigationLink[] = [
+  {
+    id: "privacy",
+    label: "Données personnelles",
+    href: "/privacy",
+    icon: "shield",
+  },
   {
     id: "notifications",
     label: "Notifications",

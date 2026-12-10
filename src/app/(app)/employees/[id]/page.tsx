@@ -110,6 +110,14 @@ export default async function EmployeePage({
         description={row.jobTitle ?? "Fiche professionnelle"}
       >
         <EmployeeStatusBadge status={row.status} />
+        {user.role === "ADMIN" && (
+          <Link
+            className={buttonVariants({ variant: "outline" })}
+            href={`/employees/${id}/privacy`}
+          >
+            Données personnelles
+          </Link>
+        )}
         {edit && (
           <Link
             className={buttonVariants({ variant: "outline" })}

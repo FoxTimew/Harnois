@@ -16,6 +16,9 @@ services:
       - app-modules:/app/node_modules
       - app-next:/app/.next
     environment: &app-environment
+      PRIVACY_NOTICE_PATH: ${PRIVACY_NOTICE_PATH:-}
+      AUDIT_RETENTION_MONTHS: ${AUDIT_RETENTION_MONTHS:-12}
+      NOTIFICATION_UNREAD_RETENTION_MONTHS: ${NOTIFICATION_UNREAD_RETENTION_MONTHS:-12}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       WORKER_HEALTH_MAX_AGE_SECONDS: ${WORKER_HEALTH_MAX_AGE_SECONDS:-90}
       SMS_PROVIDER: ${SMS_PROVIDER:-none}

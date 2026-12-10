@@ -173,17 +173,18 @@ enum MfaMethod {
 // ---------------------------------------------------------------------
 
 model User {
-  id            String    @id @default(cuid())
-  name          String
-  email         String    @unique // email de connexion (pro ou perso)
-  emailVerified Boolean   @default(false)
-  image         String?
-  role          UserRole  @default(EMPLOYEE)
-  isActive      Boolean   @default(true)
-  mfaEnforced   Boolean   @default(false) // force le 2FA pour cet utilisateur, quel que soit son rôle
-  lastLoginAt   DateTime?
-  employeeId    String?   @unique
-  employee      Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  retentionDecisions RetentionHold[]
+  id                 String          @id @default(cuid())
+  name               String
+  email              String          @unique // email de connexion (pro ou perso)
+  emailVerified      Boolean         @default(false)
+  image              String?
+  role               UserRole        @default(EMPLOYEE)
+  isActive           Boolean         @default(true)
+  mfaEnforced        Boolean         @default(false) // force le 2FA pour cet utilisateur, quel que soit son rôle
+  lastLoginAt        DateTime?
+  employeeId         String?         @unique
+  employee           Employee?       @relation(fields: [employeeId], references: [id], onDelete: SetNull)
 
   // Authentification
   sessions            Session[]
@@ -397,16 +398,17 @@ model Location {
 // ---------------------------------------------------------------------
 
 model Employee {
-  id         String         @id @default(cuid())
-  firstName  String
-  lastName   String
-  email      String         @unique
-  searchText String
-  phone      String? // format E.164 (+33...) pour les SMS
-  jobTitle   String? // poste
-  status     EmployeeStatus @default(ONBOARDING)
-  startDate  DateTime?      @db.Date
-  endDate    DateTime?      @db.Date
+  retentionHolds RetentionHold[]
+  id             String          @id @default(cuid())
+  firstName      String
+  lastName       String
+  email          String          @unique
+  searchText     String
+  phone          String? // format E.164 (+33...) pour les SMS
+  jobTitle       String? // poste
+  status         EmployeeStatus  @default(ONBOARDING)
+  startDate      DateTime?       @db.Date
+  endDate        DateTime?       @db.Date
 
   organizationId String?
   organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
@@ -1090,12 +1092,12 @@ enum WorkerState {
 }
 
 model WorkerHeartbeat {
-  id         String      @id
-  startedAt  DateTime    @default(now())
-  lastSeenAt DateTime    @default(now())
-  lastProgressAt DateTime @default(now())
-  stoppedAt  DateTime?
-  state      WorkerState @default(RUNNING)
+  id             String      @id
+  startedAt      DateTime    @default(now())
+  lastSeenAt     DateTime    @default(now())
+  lastProgressAt DateTime    @default(now())
+  stoppedAt      DateTime?
+  state          WorkerState @default(RUNNING)
 
   @@index([lastSeenAt])
 }
@@ -1180,6 +1182,37 @@ enum EncryptionRotationPhase {
   COMPLETE
 }
 
+enum RetentionScope {
+  BUSINESS_ARCHIVE
+  AUDIT
+  NOTIFICATIONS
+}
+
+enum RetentionDecision {
+  RETAIN
+  REFER_FOR_ERASURE
+  RELEASE
+}
+
+// ADMIN-only decisions. A hold never expires silently: reviewDueAt triggers review.
+model RetentionHold {
+  id          String            @id @default(cuid())
+  scope       RetentionScope
+  decision    RetentionDecision
+  employeeId  String?
+  employee    Employee?         @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  reason      String            @db.VarChar(2000)
+  decidedById String?
+  decidedBy   User?             @relation(fields: [decidedById], references: [id], onDelete: SetNull)
+  reviewDueAt DateTime          @db.Date
+  releasedAt  DateTime?
+  createdAt   DateTime          @default(now())
+
+  @@index([employeeId, createdAt])
+  @@index([scope, releasedAt])
+  @@index([reviewDueAt])
+}
+
 enum EncryptionRotationCategory {
   TOTP
   LICENSE
@@ -1188,16 +1221,16 @@ enum EncryptionRotationCategory {
 
 // Journal technique sans clé ni chiffré. Curseur et mise à jour CAS dans la même transaction.
 model EncryptionRotation {
-  id             String                     @id @default(cuid())
-  targetKeyId    String
-  keyFingerprint String
-  phase          EncryptionRotationPhase    @default(ROTATE)
-  category       EncryptionRotationCategory @default(TOTP)
-  cursor         String?
-  totpCount      Int                        @default(0)
-  licenseCount   Int                        @default(0)
-  notificationCount Int                    @default(0)
-  createdAt      DateTime                   @default(now())
-  updatedAt      DateTime                   @updatedAt
-  completedAt    DateTime?
+  id                String                     @id @default(cuid())
+  targetKeyId       String
+  keyFingerprint    String
+  phase             EncryptionRotationPhase    @default(ROTATE)
+  category          EncryptionRotationCategory @default(TOTP)
+  cursor            String?
+  totpCount         Int                        @default(0)
+  licenseCount      Int                        @default(0)
+  notificationCount Int                        @default(0)
+  createdAt         DateTime                   @default(now())
+  updatedAt         DateTime                   @updatedAt
+  completedAt       DateTime?
 }

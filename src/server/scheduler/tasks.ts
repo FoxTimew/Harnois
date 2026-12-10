@@ -11,7 +11,7 @@ import { checklistEvent } from "@/server/checklists/events";
 import { effectiveItemDoneSql } from "@/server/checklists/query";
 import { writeAudit } from "@/server/services/audit";
 import { lockStaff } from "@/server/locks";
-import { getServerEnv } from "@/server/env";
+import { purgeRetentionBatch } from "@/server/privacy/retention";
 import { getStorage, type Storage } from "@/server/storage";
 import { cleanupStorageRow } from "@/server/storage/cleanup";
 import { sendDigestBatch } from "./digest";
@@ -25,6 +25,9 @@ export async function runTaskBatch(
 ) {
   const today = todayInParis(now),
     after = cursor ?? "";
+  if (name === "purge-audit") return purgeRetentionBatch(tx, "audit", now);
+  if (name === "purge-notifications")
+    return purgeRetentionBatch(tx, "notifications", now);
   if (name === "daily-digest") return sendDigestBatch(tx, cursor, now);
   if (name === "expire-subscriptions") {
     await lockStaff(tx);
@@ -112,28 +115,6 @@ export async function runTaskBatch(
     for (const row of rows)
       await cleanupStorageRow(tx, row.id, storage ?? getStorage(), now);
     return { cursor: rows.at(-1)?.id ?? cursor, done: !rows.length };
-  }
-  if (name === "purge-notifications") {
-    const cutoff = new Date(
-      +now - getServerEnv().NOTIFICATION_RETENTION_DAYS * 86400000,
-    );
-    const rows = await tx.notification.findMany({
-      where: {
-        id: { gt: after },
-        status: "SENT",
-        OR: [
-          { channel: "IN_APP", readAt: { lt: cutoff } },
-          { channel: { in: ["EMAIL", "SMS"] }, sentAt: { lt: cutoff } },
-        ],
-      },
-      orderBy: { id: "asc" },
-      take: 200,
-      select: { id: true },
-    });
-    await tx.notification.deleteMany({
-      where: { id: { in: rows.map((r) => r.id) } },
-    });
-    return { cursor: rows.at(-1)?.id ?? cursor, done: rows.length < 200 };
   }
   // All current authentication namespaces have <=15 minute windows. Keep 24h conservatively;
   // recheck expiration in DELETE to preserve a concurrently renewed counter/session.

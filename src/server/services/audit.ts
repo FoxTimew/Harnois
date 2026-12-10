@@ -17,6 +17,10 @@ import { ticketEventSchemas } from "@/lib/ticket-events";
 import { log } from "@/server/operations/log";
 
 const securityActions = [
+  "PRIVACY_EXPORT_REVIEWED",
+  "PRIVACY_EXPORTED",
+  "PRIVACY_RETENTION_DECIDED",
+  "PRIVACY_RETENTION_PURGED",
   "OPERATIONS_RESTORE_PREPARED",
   "ENCRYPTION_ROTATION_STARTED",
   "ENCRYPTION_ROTATION_BATCH",
@@ -214,6 +218,29 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  PRIVACY_EXPORT_REVIEWED: z
+    .object({ reviewCount: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_EXPORTED: z
+    .object({
+      format: z.enum(["json", "pdf", "attachment"]),
+      recordCount: z.number().int().nonnegative(),
+      exclusionCount: z.number().int().nonnegative(),
+    })
+    .strict(),
+  PRIVACY_RETENTION_DECIDED: z
+    .object({
+      scope: z.enum(["BUSINESS_ARCHIVE", "AUDIT", "NOTIFICATIONS"]),
+      decision: z.enum(["RETAIN", "REFER_FOR_ERASURE", "RELEASE"]),
+      reviewDueAt: z.iso.date(),
+    })
+    .strict(),
+  PRIVACY_RETENTION_PURGED: z
+    .object({
+      scope: z.enum(["AUDIT", "NOTIFICATIONS"]),
+      count: z.number().int().nonnegative(),
+    })
+    .strict(),
   OPERATIONS_RESTORE_PREPARED: z
     .object({
       notifications: z.number().int().nonnegative(),
@@ -633,6 +660,8 @@ export function writeAudit(
     action: AuditAction;
     userId?: string;
     entityType:
+      | "Retention"
+      | "RetentionHold"
       | "EncryptionRotation"
       | "User"
       | "Invitation"
