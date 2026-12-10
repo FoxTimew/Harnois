@@ -1,5 +1,10 @@
 # Données personnelles : notice, export et conservation
 
+Depuis la PR 6, le parcours d'effacement, son registre indépendant et le rejeu sont
+documentés dans [PRIVACY-ERASURE.md](PRIVACY-ERASURE.md). Les mentions « future PR 6 »
+ci-dessous décrivent le périmètre historique de la PR 5 ; les gardes d'archive et
+l'effacement des fichiers sont désormais actifs après confirmation ADMIN.
+
 Cette politique initiale a été validée par le propriétaire. L'organisation qui
 installe Harnois complète sa justification et ses obligations particulières.
 Les historiques restent des données personnelles : il n'est pas revendiqué
