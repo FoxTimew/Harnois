@@ -290,3 +290,9 @@ docker compose -f compose.prod.yml --env-file <ENV_FILE> --profile tools \
 Même forme pour `auth:invite-admin`, `auth:reset-mfa`, `db:seed`,
 `db:seed:demo` (autorisation de démonstration obligatoire), `db:seed:checklists`
 et `crypto:rotate`. Les commandes de migration gardent leur point d’entrée Prisma.
+
+La sauvegarde quotidienne à 04:15 Europe/Paris utilise restic et une courte
+maintenance de l'application et du worker. Installation, destinations SFTP/S3,
+timer, secrets, restauration vérifiée et surveillance sont décrits dans
+[EXPLOITATION.md](docs/EXPLOITATION.md). Les mesures réelles de la PR d'exploitation
+sont regroupées dans [PHASE12-04-VALIDATION.md](docs/PHASE12-04-VALIDATION.md).

@@ -1,0 +1,8 @@
+{
+  "status": "unavailable",
+  "checks": {
+    "database": "unavailable",
+    "worker": "unavailable",
+    "storage": "unavailable"
+  }
+}

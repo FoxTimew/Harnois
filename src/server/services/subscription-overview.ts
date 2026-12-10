@@ -7,6 +7,7 @@ import {
 } from "@/lib/subscription-status";
 import { CostDecimal, subscriptionCosts } from "@/lib/subscription-costs";
 import { isWithinDays } from "@/lib/date-only";
+import { log } from "@/server/operations/log";
 
 type Projection = SubscriptionDates & {
   id: string;
@@ -50,13 +51,7 @@ export async function subscriptionOverview(
     ${id ? Prisma.sql`AND s.id=${id}` : Prisma.empty}
     ORDER BY sw.name,p.name,s.id`);
   if (raw.length > 2000)
-    console.warn(
-      JSON.stringify({
-        code: "DASHBOARD_SUBSCRIPTION_THRESHOLD",
-        count: raw.length,
-        threshold: 2000,
-      }),
-    );
+    log("warn", "DASHBOARD_SUBSCRIPTION_THRESHOLD", { count: raw.length });
   let annual = new CostDecimal(0),
     departedAnnual = new CostDecimal(0),
     oneTime = new CostDecimal(0);

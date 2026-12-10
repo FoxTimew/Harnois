@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
 import { getServerEnv } from "@/server/env";
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
       },
     });
   } catch (error) {
+    logRequestError(error);
     return importError(error);
   }
 }

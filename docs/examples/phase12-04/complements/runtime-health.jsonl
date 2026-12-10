@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-10T11:19:48.273Z","level":"warn","event":"DEBUG_LOGGING_ENABLED","component":"app","correlationId":"95929513-756f-43f6-8b57-fdd7d1db4e7b","warning":"Diagnostic temporaire : les messages filtrés peuvent encore exposer des données personnelles."}
+{"status":"ready","checks":{"database":"ok","worker":"ok","storage":"ok"}}
+{"timestamp":"2026-12-10T11:19:48.609Z","level":"warn","event":"DEBUG_LOGGING_ENABLED","component":"worker","correlationId":"c39ad7d1-41f4-4ab9-89e1-885c4d68e00e","warning":"Diagnostic temporaire : les messages filtrés peuvent encore exposer des données personnelles."}
+{"status":"ready","checks":{"database":"ok","worker":"ok"}}

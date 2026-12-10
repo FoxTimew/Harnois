@@ -1,4 +1,5 @@
 import "server-only";
+import { logError } from "@/server/operations/log";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Storage } from "./types";
 /** Hold the reservation through reference check/delete. Upload finalization requires this same row. */
@@ -20,7 +21,8 @@ export async function cleanupStorageRow(
   try {
     await storage.delete(key);
     await tx.storageCleanup.delete({ where: { id } });
-  } catch {
+  } catch (error) {
+    logError("STORAGE_CLEANUP_FAILED", error);
     await tx.storageCleanup.update({
       where: { id },
       data: {

@@ -1,4 +1,5 @@
 import "server-only";
+import { logError } from "@/server/operations/log";
 import { randomUUID } from "node:crypto";
 import {
   Prisma,
@@ -240,6 +241,7 @@ export async function dispatchNotification(
       await transport.email({ to: n.recipient!, ...message });
     else await transport.sms({ to: n.recipient!, text: message.text });
   } catch (e) {
+    logError("NOTIFICATION_FAILED", e);
     const failure =
       e instanceof DeliveryError
         ? e

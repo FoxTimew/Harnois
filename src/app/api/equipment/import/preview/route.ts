@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
 import { previewEquipmentImport } from "@/server/services/equipment-import";
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
     );
     return Response.json(result, { headers: privateHeaders });
   } catch (error) {
+    logRequestError(error);
     return importError(error);
   }
 }

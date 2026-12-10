@@ -1,0 +1,22 @@
+{
+  "first": {
+    "files_new": 106,
+    "files_changed": 0,
+    "files_unmodified": 0,
+    "data_added": 5203216607,
+    "data_added_packed": 5202999728,
+    "total_files_processed": 106,
+    "total_bytes_processed": 5202955676,
+    "total_duration": 111.31012274
+  },
+  "daily": {
+    "files_new": 16,
+    "files_changed": 46,
+    "files_unmodified": 44,
+    "data_added": 208299530,
+    "data_added_packed": 207877965,
+    "total_files_processed": 106,
+    "total_bytes_processed": 5402991361,
+    "total_duration": 7.110171568
+  }
+}

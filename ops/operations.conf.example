@@ -1,0 +1,16 @@
+# Copier hors du dépôt, propriétaire root:root, mode 0600. Aucun secret ici.
+HARNOIS_PROJECT=harnois-production
+HARNOIS_CHECKOUT=/srv/harnois
+HARNOIS_COMPOSE_FILES=(/srv/harnois/compose.prod.yml)
+HARNOIS_ENV_FILE=/etc/harnois/staging.env
+HARNOIS_LOCK_FILE=/run/lock/harnois-operations.lock
+# Identifiant stable de cette installation, sans nom de personne.
+HARNOIS_BACKUP_ID=harnois-production
+HARNOIS_TMP_DIR=/run/harnois-backup
+HARNOIS_STATE_DIR=/var/lib/harnois-operations
+HARNOIS_RESTORE_DIR=/var/lib/harnois-restore
+RESTIC_ENV_FILE=/etc/harnois/restic.env
+ERASURE_LEDGER_DIR=/var/lib/harnois-erasure-ledger
+# Obligatoire dès que le registre contient des fichiers : hook root:root 0700,
+# copie chiffrée hors serveur indépendante du snapshot restic, sortie non publiée.
+# ERASURE_LEDGER_COPY_HOOK=/etc/harnois/copy-erasure-ledger

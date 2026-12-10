@@ -9,10 +9,14 @@ await build({
   entryPoints: {
     worker: "src/server/worker/index.ts",
     task: "scripts/run-task.ts",
+    health: "scripts/healthcheck.ts",
+    "log-bootstrap": "scripts/log-bootstrap.ts",
   },
   outdir: output,
   outExtension: { ".js": ".mjs" },
   bundle: true,
+  sourcemap: "linked",
+  sourcesContent: true,
   platform: "node",
   target: "node24",
   format: "esm",
@@ -38,13 +42,20 @@ await build({
   ],
 });
 const { fileList, warnings } = await nodeFileTrace(
-  [path.join(output, "worker.mjs"), path.join(output, "task.mjs")],
+  ["worker", "task", "health", "log-bootstrap"].map((name) =>
+    path.join(output, name + ".mjs"),
+  ),
   {
     base: root,
     conditions: ["node", "react-server"],
   },
 );
 const destination = path.join(root, ".next/standalone");
+for (const name of ["worker", "task", "health", "log-bootstrap"]) {
+  const target = path.join(destination, ".next/worker", name + ".mjs.map");
+  await mkdir(path.dirname(target), { recursive: true });
+  await copyFile(path.join(output, name + ".mjs.map"), target);
+}
 for (const file of fileList) {
   if (file.startsWith("..") || path.isAbsolute(file))
     throw new Error("Worker trace escaped project");

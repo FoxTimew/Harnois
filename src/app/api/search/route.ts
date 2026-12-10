@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { requireUser } from "@/server/auth/require-user";
 import { readJson } from "@/server/auth/read-json";
 import { consumeRateLimit, privateRateKey } from "@/server/auth/rate-limit";
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
       },
     );
   } catch (error) {
+    logRequestError(error);
     return fileError(error);
   }
 }

@@ -1,5 +1,10 @@
 # Permissions de Harnois
 
+Exploitation : `operations:read` (ressource `operations`) est réservée à ADMIN
+actif avec session complète. Elle autorise `GET /api/health/ready` ; IT_MANAGER,
+TECHNICIAN, EMPLOYEE et les visiteurs anonymes sont refusés. `GET /api/health`
+reste public et ne retourne que la vivacité, sans version ni détail interne.
+
 Matrice de phase 03, complétée jusqu’à la phase 10. Source exécutable : `src/server/auth/permissions.ts`.
 `can(user, action, resource)` est réservé au serveur ; un utilisateur inactif,
 une action inconnue ou une ressource inconnue sont refusés.

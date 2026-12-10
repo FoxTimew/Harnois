@@ -1,0 +1,11 @@
+[Unit]
+Description=Déclenchement/reprise du contrôle mensuel Harnois
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 Europe/Paris
+Persistent=true
+AccuracySec=1min
+Unit=harnois-verify-objects.service
+
+[Install]
+WantedBy=timers.target

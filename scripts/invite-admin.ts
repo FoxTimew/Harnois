@@ -1,5 +1,8 @@
 import { config } from "dotenv";
+import "../src/server/operations/command";
+import { logError, announceLoggingMode } from "../src/server/operations/log";
 config({ quiet: true });
+announceLoggingMode("command");
 import { parseArgs } from "node:util";
 import { emailSchema } from "../src/lib/validation";
 import { getDb } from "../src/server/db";
@@ -24,7 +27,8 @@ try {
     await db.$disconnect();
   }
 } catch (error) {
-  process.stderr.write(
+  logError("COMMAND_FAILED", error, "command");
+  process.stdout.write(
     error instanceof ServiceError && error.code === "ADMIN_ALREADY_EXISTS"
       ? "Un administrateur existe déjà. Utilisez la page Invitations.\n"
       : "Invitation impossible. Vérifiez --email, la configuration et la connexion à la base.\n",

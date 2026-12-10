@@ -7,12 +7,15 @@ services:
       context: .
       target: runtime
     restart: unless-stopped
+    stop_grace_period: 60s
     networks: [default, storage]
     tmpfs:
       - /tmp/harnois-uploads:size=100663296,uid=65532,gid=65532,mode=0700,noexec,nosuid
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:?APP_PORT required}:3000"
     environment: &app-environment
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      WORKER_HEALTH_MAX_AGE_SECONDS: ${WORKER_HEALTH_MAX_AGE_SECONDS:-90}
       SMS_PROVIDER: ${SMS_PROVIDER:-none}
       NOTIFICATION_RETENTION_DAYS: ${NOTIFICATION_RETENTION_DAYS:-90}
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
@@ -57,6 +60,13 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    healthcheck:
+      test: ["CMD", "node", ".next/worker/health.mjs", "app"]
+      interval: 30s
+      timeout: 12s
+      start_period: 60s
+      start_interval: 1s
+      retries: 3
 
   worker:
     image: *application-image
@@ -64,19 +74,34 @@ services:
       context: .
       target: runtime
     # Direct child of init: SIGTERM must reach Node, without npm's shell wrapper.
-    command: ["node", ".next/worker/worker.mjs"]
+    command:
+      [
+        "node",
+        "--import",
+        "./.next/worker/log-bootstrap.mjs",
+        ".next/worker/worker.mjs",
+      ]
     restart: unless-stopped
     init: true
     stop_grace_period: 60s
     networks: [default, storage]
-    environment: *app-environment
+    environment:
+      <<: *app-environment
+      HARNOIS_PROCESS: worker
+    tmpfs:
+      - /tmp/harnois-worker:size=1048576,uid=65532,gid=65532,mode=0700,noexec,nosuid
     depends_on:
       db:
         condition: service_healthy
       s3-bucket:
         condition: service_completed_successfully
     healthcheck:
-      disable: true
+      test: ["CMD", "node", ".next/worker/health.mjs", "worker"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      start_interval: 1s
+      retries: 3
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
 
@@ -90,7 +115,12 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      # The initdb temporary server accepts Unix sockets only; wait for the final TCP server.
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
       interval: 2s
       timeout: 5s
       retries: 30
@@ -138,14 +168,17 @@ services:
 
   seaweedfs:
     image: chrislusf/seaweedfs:4.48@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
-    command:
-      [
+    restart: unless-stopped
+    command: [
         "server",
         "-s3",
         "-dir=/data",
         "-ip=seaweedfs",
         "-ip.bind=0.0.0.0",
         "-volume.max=32",
+        # Single embedded master/volume; no other master needs a heartbeat propagation delay.
+        # HTTP/gRPC shutdown and volume flush still complete before the process exits.
+        "-volume.preStopSeconds=0",
         "-s3.config=/configuration/s3.json",
         "-s3.allowedOrigins=",
         "-filer.allowedOrigins=",

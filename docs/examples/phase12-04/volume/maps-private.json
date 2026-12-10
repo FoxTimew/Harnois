@@ -1,0 +1,38 @@
+{
+  "privateServerMaps": 910,
+  "privateWorkerMaps": 4,
+  "mapBytes": 52653624,
+  "publicMaps": 0,
+  "responses": [
+    {
+      "route": "/login",
+      "status": 200,
+      "sourceMapHeader": null,
+      "xSourceMapHeader": null
+    },
+    {
+      "route": "/_next/server/instrumentation.js.map",
+      "status": 404,
+      "sourceMapHeader": null,
+      "xSourceMapHeader": null
+    },
+    {
+      "route": "/_next/worker/worker.mjs.map",
+      "status": 404,
+      "sourceMapHeader": null,
+      "xSourceMapHeader": null
+    },
+    {
+      "route": "/.next/server/instrumentation.js.map",
+      "status": 404,
+      "sourceMapHeader": null,
+      "xSourceMapHeader": null
+    },
+    {
+      "route": "/src/server/env.ts",
+      "status": 404,
+      "sourceMapHeader": null,
+      "xSourceMapHeader": null
+    }
+  ]
+}

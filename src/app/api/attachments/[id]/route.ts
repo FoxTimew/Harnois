@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { Readable } from "node:stream";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
@@ -31,6 +32,7 @@ async function download(request: Request, context: Context, head: boolean) {
       headers: fileHeaders(file),
     });
   } catch (e) {
+    logRequestError(e);
     return fileError(e);
   }
 }
@@ -53,6 +55,7 @@ export async function DELETE(request: Request, context: Context) {
       headers: { "Cache-Control": "private, no-store" },
     });
   } catch (e) {
+    logRequestError(e);
     return fileError(e);
   }
 }

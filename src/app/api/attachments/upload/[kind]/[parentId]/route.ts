@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import {
   attachmentTargetSchema,
   fileNameSchema,
@@ -32,6 +33,7 @@ export async function POST(
       headers: { "Cache-Control": "private, no-store" },
     });
   } catch (e) {
+    logRequestError(e);
     return fileError(e);
   }
 }

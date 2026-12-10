@@ -46,6 +46,13 @@ const serverEnvSchema = z
       .max(3650)
       .default(90),
     WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(4).default(2),
+    WORKER_HEALTH_MAX_AGE_SECONDS: z.coerce
+      .number()
+      .int()
+      .min(30)
+      .max(600)
+      .default(90),
+    LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
     SMTP_HOST: optionalString,
     SMTP_PORT: z.preprocess(
       (value) => (value === "" ? undefined : value),

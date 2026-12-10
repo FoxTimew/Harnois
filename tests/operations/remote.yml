@@ -1,0 +1,78 @@
+name: harnois-ops-remote
+services:
+  sftp:
+    image: harnois-operations-controller:local
+    command:
+      - bash
+      - -ceu
+      - |
+        id opsbackup >/dev/null 2>&1 || useradd --uid 1001 --create-home --shell /bin/sh opsbackup
+        passwd -d opsbackup
+        install -d -m 0755 /run/sshd /srv/sftp
+        chown opsbackup:opsbackup /srv/sftp/repo
+        ssh-keygen -A >/dev/null
+        exec /usr/sbin/sshd -D -e -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o AuthorizedKeysFile=/keys/backup.pub -o ForceCommand=internal-sftp -o ChrootDirectory=/srv/sftp
+    volumes:
+      - remote-repo:/srv/sftp/repo
+      - remote-keys:/keys:ro
+  s3-config:
+    image: node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
+    command: [node, /bootstrap/configure-s3.mjs]
+    network_mode: none
+    environment:
+      S3_BUCKET: harnois-backups
+      S3_BOOTSTRAP_ACCESS_KEY: backup-bootstrap
+      S3_BOOTSTRAP_SECRET_KEY: backup-bootstrap-fixture-only
+      S3_ACCESS_KEY: backup-app
+      S3_SECRET_KEY: backup-app-fixture-only
+    volumes:
+      - remote-s3-config:/configuration
+      - ../../docker/seaweedfs/configure-s3.mjs:/bootstrap/configure-s3.mjs:ro
+  store:
+    image: chrislusf/seaweedfs:4.48@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
+    command:
+      [
+        server,
+        -s3,
+        -dir=/data,
+        -ip=store,
+        -ip.bind=0.0.0.0,
+        -s3.config=/configuration/s3.json,
+        -s3.allowedOrigins=,
+        -filer.allowedOrigins=,
+        -s3.port.iceberg=0,
+        -s3.port.lance=0,
+      ]
+    working_dir: /data
+    depends_on:
+      s3-config: { condition: service_completed_successfully }
+    volumes:
+      - remote-s3-data:/data
+      - remote-s3-config:/configuration:ro
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          "wget -S -O /dev/null http://localhost:8333 2>&1 | grep -q '403 Forbidden'",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  bucket:
+    image: curlimages/curl:8.22.0@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
+    entrypoint: [sh, /bootstrap/create-bucket.sh]
+    environment:
+      S3_ENDPOINT: http://store:8333
+      S3_REGION: us-east-1
+      S3_BUCKET: harnois-backups
+      S3_BOOTSTRAP_ACCESS_KEY: backup-bootstrap
+      S3_BOOTSTRAP_SECRET_KEY: backup-bootstrap-fixture-only
+    depends_on:
+      store: { condition: service_healthy }
+    volumes:
+      - ../../docker/seaweedfs/create-bucket.sh:/bootstrap/create-bucket.sh:ro
+volumes:
+  remote-repo:
+  remote-keys:
+  remote-s3-data:
+  remote-s3-config:

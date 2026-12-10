@@ -1093,6 +1093,7 @@ model WorkerHeartbeat {
   id         String      @id
   startedAt  DateTime    @default(now())
   lastSeenAt DateTime    @default(now())
+  lastProgressAt DateTime @default(now())
   stoppedAt  DateTime?
   state      WorkerState @default(RUNNING)
 

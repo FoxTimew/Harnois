@@ -186,6 +186,23 @@ en français ; code, variables, branches et commits en anglais.
 - `npm run test` et le build fonctionnent avec ces seules variables ; aucun service externe requis.
 - Suivre `gh pr checks --watch`. En cas d'échec : `gh run view <id> --log-failed`, corriger et repousser.
 - Déploiement par le job du propriétaire après merge, avec compose.prod.yml et un env-file serveur.
+- Exploitation : déploiement, sauvegarde et restauration prennent le même verrou
+  d'hôte `flock`. Ne jamais déclarer un snapshot restic complet avant capture
+  cohérente et redémarrage vérifié. Restaurer sur des volumes vierges, comparer
+  base/objets/secrets puis mettre les anciens envois en quarantaine avant réouverture.
+  Pendant l'arrêt, inventorier S3 par clé/taille et reprendre les SHA-256 en base,
+  sans relire les contenus ni hacher les fichiers physiques. Contrôles restic par
+  sept portions après redémarrage ; contrôle mensuel des objets en service, par
+  lots avec curseur et rapport privé. La restauration conserve la relecture complète.
+  Les source maps serveur restent privées dans l'image ; jamais dans public/static.
+- Journaux app/worker : utiliser le schéma fermé de `src/server/operations/log.ts` ;
+  jamais d'exception brute, de contenu HTTP, d'identifiant métier ou de donnée personnelle.
+  Toute erreur journalisée passe par le diagnostic borné (nom, code, appels et
+  causes, sans message ni propriétés libres). Exception de diagnostic autorisée :
+  `LOG_LEVEL=debug` inclut les messages filtrés, avec avertissement au démarrage ;
+  ce mode peut encore exposer des données personnelles et doit rester temporaire.
+- Seule la vivacité minimale `/api/health` est publique ; la disponibilité détaillée
+  exige ADMIN. Le healthcheck worker vérifie son propre battement et sa progression.
 
 ## Méthode et définition de terminé
 

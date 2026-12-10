@@ -33,7 +33,13 @@ export type PermissionUser = {
 export type Resource =
   | ResourceType
   | {
-      type: ResourceType | "financials" | "sessions" | "ui" | "dashboard";
+      type:
+        | ResourceType
+        | "financials"
+        | "sessions"
+        | "ui"
+        | "dashboard"
+        | "operations";
       ownerEmployeeId?: string | null;
       recipientUserId?: string | null;
       ownerUserId?: string | null;
@@ -56,6 +62,7 @@ export function can(
   const target = typeof resource === "string" ? { type: resource } : resource;
   const type = target.type;
   const admin = user.role === "ADMIN";
+  if (action === "operations:read") return type === "operations" && admin;
   const manager = user.role === "IT_MANAGER";
   const employee = user.role === "EMPLOYEE";
   const owns = Boolean(

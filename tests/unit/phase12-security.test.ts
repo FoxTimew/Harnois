@@ -160,13 +160,14 @@ describe("response policies", () => {
 });
 describe("AST authorization coverage", () => {
   const sources = readGuardSources();
-  it("checks every handler/action and reviewed wrapper with three explicit public methods", () => {
+  it("checks every handler/action and reviewed wrapper with four explicit public methods", () => {
     const result = checkAuthGuards(sources);
     expect(result.errors).toEqual([]);
     expect(result.checked.length).toBeGreaterThan(50);
     expect(result.exceptions).toEqual([
       "src/app/api/auth/[...all]/route.ts#GET",
       "src/app/api/auth/[...all]/route.ts#POST",
+      "src/app/api/health/route.ts#GET",
       "src/app/api/invitations/prepare/route.ts#POST",
     ]);
   });

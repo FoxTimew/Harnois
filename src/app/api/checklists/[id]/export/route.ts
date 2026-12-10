@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { restrictiveCsp } from "@/lib/security-headers";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
@@ -29,6 +30,7 @@ export async function GET(
       },
     });
   } catch (e) {
+    logRequestError(e);
     return Response.json(
       { error: e instanceof ServiceError ? e.code : "INVALID_REQUEST" },
       {

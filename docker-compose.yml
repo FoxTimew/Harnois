@@ -16,6 +16,8 @@ services:
       - app-modules:/app/node_modules
       - app-next:/app/.next
     environment: &app-environment
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      WORKER_HEALTH_MAX_AGE_SECONDS: ${WORKER_HEALTH_MAX_AGE_SECONDS:-90}
       SMS_PROVIDER: ${SMS_PROVIDER:-none}
       NOTIFICATION_RETENTION_DAYS: ${NOTIFICATION_RETENTION_DAYS:-90}
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
@@ -72,7 +74,9 @@ services:
     init: true
     stop_grace_period: 60s
     networks: [default, storage]
-    environment: *app-environment
+    environment:
+      <<: *app-environment
+      HARNOIS_PROCESS: worker
     volumes:
       - .:/app
       - app-modules:/app/node_modules
@@ -94,7 +98,11 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./docker/postgres/init-test-db.sh:/docker-entrypoint-initdb.d/10-test-db.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
       interval: 2s
       timeout: 5s
       retries: 30

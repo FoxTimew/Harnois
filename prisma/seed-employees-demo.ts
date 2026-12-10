@@ -1,4 +1,6 @@
 import "dotenv/config";
+import "../src/server/operations/command";
+import { logError } from "../src/server/operations/log";
 import { getDb } from "../src/server/db";
 import {
   assertDemoSeedAllowed,
@@ -19,6 +21,7 @@ try {
     `Démonstration : ${result.created} employés créés, ${result.existing} déjà présents.`,
   );
 } catch (error) {
+  logError("COMMAND_FAILED", error, "command");
   const code = error instanceof ServiceError ? error.code : "DEMO_SEED_FAILED";
   const messages: Record<string, string> = {
     DEMO_SEED_NOT_ALLOWED:
@@ -30,7 +33,7 @@ try {
     DEMO_SEED_MANIFEST_CHANGED:
       "Refus : un référentiel du manifeste a été modifié.",
   };
-  console.error(
+  console.info(
     messages[code] ??
       "Échec du seed fictif. Vérifiez les migrations et la disponibilité de la base.",
   );

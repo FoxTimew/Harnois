@@ -1,0 +1,4 @@
+{
+  "status": "ready",
+  "checks": { "database": "ok", "worker": "ok", "storage": "ok" }
+}
