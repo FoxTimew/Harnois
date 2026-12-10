@@ -6,10 +6,10 @@ services:
       - bash
       - -ceu
       - |
-        useradd --uid 1001 --create-home --shell /bin/sh backup
-        passwd -d backup
+        id opsbackup >/dev/null 2>&1 || useradd --uid 1001 --create-home --shell /bin/sh opsbackup
+        passwd -d opsbackup
         install -d -m 0755 /run/sshd /srv/sftp
-        chown backup:backup /srv/sftp/repo
+        chown opsbackup:opsbackup /srv/sftp/repo
         ssh-keygen -A >/dev/null
         exec /usr/sbin/sshd -D -e -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o AuthorizedKeysFile=/keys/backup.pub -o ForceCommand=internal-sftp -o ChrootDirectory=/srv/sftp
     volumes:

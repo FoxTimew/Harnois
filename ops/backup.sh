@@ -8,6 +8,15 @@ PAYLOAD="$WORK/payload"
 mkdir -m 700 "$PAYLOAD"
 APP_WAS_RUNNING=false WORKER_WAS_RUNNING=false STORAGE_WAS_RUNNING=false
 INTERRUPTION_START=0 RESTARTED=false SUCCESS=false
+BACKUP_PID=
+capture_snapshot() {
+  "$RESTIC_BIN" backup --json --host "$HARNOIS_BACKUP_ID" --tag harnois --tag pending --tag "run:$RUN_ID" "$PAYLOAD" "$STORAGE" &
+  BACKUP_PID=$!
+  local result=0
+  wait "$BACKUP_PID" || result=$?
+  BACKUP_PID=
+  return "$result"
+}
 
 restart_services() {
   if [[ "$STORAGE_WAS_RUNNING" == true ]]; then compose start seaweedfs >>"$WORK/restart.log" 2>&1 || return 1; wait_healthy seaweedfs || return 1; fi
@@ -19,6 +28,15 @@ restart_services() {
 finish() {
   local code=$?
   trap - EXIT INT TERM
+  if [[ -n "$BACKUP_PID" ]]; then
+    kill -TERM "$BACKUP_PID" 2>/dev/null || true
+    for ((attempt=0; attempt<30; attempt++)); do
+      kill -0 "$BACKUP_PID" 2>/dev/null || break
+      sleep 1
+    done
+    kill -KILL "$BACKUP_PID" 2>/dev/null || true
+    wait "$BACKUP_PID" 2>/dev/null || true
+  fi
   if [[ "$SUCCESS" != true ]]; then
     # Exit 3 can have created a partial snapshot. It must never acquire the complete tag.
     "$RESTIC_BIN" forget --host "$HARNOIS_BACKUP_ID" --tag "harnois,run:$RUN_ID,pending" >"$WORK/discard.log" 2>&1 || true
@@ -59,7 +77,7 @@ cp -a -- "$ERASURE_LEDGER_DIR" "$PAYLOAD/erasure-ledger"
 image_inventory
 REVISION=$(git -C "$HARNOIS_CHECKOUT" rev-parse HEAD)
 stage MANIFEST python3 "$OPS_ROOT/metadata.py" manifest "$PAYLOAD" "$STORAGE" "$REVISION" "$WORK/images.json"
-stage RESTIC_BACKUP "$RESTIC_BIN" backup --json --host "$HARNOIS_BACKUP_ID" --tag harnois --tag pending --tag "run:$RUN_ID" "$PAYLOAD" "$STORAGE" >"$WORK/backup.jsonl" 2>"$WORK/backup.stderr"
+stage RESTIC_BACKUP capture_snapshot >"$WORK/backup.jsonl" 2>"$WORK/backup.stderr"
 SNAPSHOT=$(jq -er 'select(.message_type=="summary") | .snapshot_id // empty' "$WORK/backup.jsonl")
 [[ "$SNAPSHOT" =~ ^[0-9a-f]{8,64}$ ]] || fail SNAPSHOT_MISSING
 jq 'select(.message_type=="summary") | {files_new,files_changed,files_unmodified,data_added,total_files_processed,total_bytes_processed,total_duration}' "$WORK/backup.jsonl" >"$HARNOIS_STATE_DIR/$RUN_ID-summary.json"

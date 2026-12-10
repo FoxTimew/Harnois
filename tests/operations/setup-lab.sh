@@ -15,7 +15,7 @@ import json, os, secrets
 root=Path('/control')
 password=root/'secrets/restic-password'
 if not password.exists(): password.write_text(secrets.token_urlsafe(40)+'\n')
-(root/'secrets/restic-repository').write_text('sftp:backup@harnois-backup-test:/repo/harnois\n')
+(root/'secrets/restic-repository').write_text('sftp:opsbackup@harnois-backup-test:/repo/harnois\n')
 (root/'restic.config').write_text('RESTIC_PASSWORD_FILE=/control/secrets/restic-password\nRESTIC_REPOSITORY_FILE=/control/secrets/restic-repository\nRESTIC_CACHE_DIR=/control/restic-cache\n')
 code='/var/lib/docker/volumes/harnois-ops-code/_data'
 for name,port in [('source',3052),('restored',3053)]:
@@ -39,7 +39,7 @@ PY
 cat > /root/.ssh/config <<'EOF'
 Host harnois-backup-test
   HostName sftp
-  User backup
+  User opsbackup
   IdentityFile /root/.ssh/id_ed25519
   BatchMode yes
   StrictHostKeyChecking yes

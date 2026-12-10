@@ -8,7 +8,10 @@ SNAPSHOT=${2:?Explicit completed snapshot ID required}
 : "${HARNOIS_RESTORE_DIR:?}"
 [[ -z $(compose ps --all --quiet) ]] || fail FRESH_INSTALLATION_REQUIRED
 for volume in postgres-data s3-data s3-config; do
-  if docker volume inspect "${HARNOIS_PROJECT}_$volume" >/dev/null 2>&1; then fail FRESH_VOLUMES_REQUIRED; fi
+  if docker volume inspect "${HARNOIS_PROJECT}_$volume" >/dev/null 2>&1; then
+    path=$(docker volume inspect --format '{{.Mountpoint}}' "${HARNOIS_PROJECT}_$volume")
+    [[ -d "$path" && ! -L "$path" && -z $(find "$path" -mindepth 1 -print -quit) ]] || fail FRESH_VOLUMES_REQUIRED
+  fi
 done
 [[ -d "$ERASURE_LEDGER_DIR" && -z $(find "$ERASURE_LEDGER_DIR" -mindepth 1 -print -quit) ]] || fail CURRENT_LEDGER_REPLAY_REQUIRED
 private_tmp
