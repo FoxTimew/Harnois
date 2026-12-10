@@ -360,7 +360,7 @@ export class MfaService {
       const secret = generateSecret({ length: 20 });
       const secretEncrypted = encryptSecret(
         secret,
-        this.env.ENCRYPTION_KEY,
+        this.env,
         `totp:${actor.userId}`,
       );
       const factor = await tx.totpFactor.upsert({
@@ -478,7 +478,7 @@ export class MfaService {
     return verifyTotp({
       secret: decryptSecret(
         factor.secretEncrypted,
-        this.env.ENCRYPTION_KEY,
+        this.env,
         `totp:${factor.userId}`,
       ),
       token,

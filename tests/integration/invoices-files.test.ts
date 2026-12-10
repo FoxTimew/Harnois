@@ -453,7 +453,9 @@ it("emits all private PDF and image headers with safe filenames", async () => {
       ),
       h = fileHeaders(file);
     expect(h.get("X-Content-Type-Options")).toBe("nosniff");
-    expect(h.get("Content-Security-Policy")).toBe("sandbox");
+    expect(h.get("Content-Security-Policy")).toBe(
+      "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    );
     expect(h.get("Cache-Control")).toBe("private, no-store");
     expect(h.get("Content-Length")).toBe(String(file.sizeBytes));
     expect(h.get("Content-Disposition")).toMatch(

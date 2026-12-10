@@ -219,7 +219,7 @@ it("encrypts keys, requires recent proof and audits every reveal without leaking
     value,
   });
   row = await f.db.license.findUniqueOrThrow({ where: { id: row.id } });
-  expect(row.licenseKey).toMatch(/^v1:/);
+  expect(row.licenseKey).toMatch(/^v2:primary:/);
   expect(row.licenseKey).not.toContain(value);
   for (let i = 0; i < 2; i++)
     expect(await revealLicenseKey(f.db, s.actor, row.id)).toBe(value);

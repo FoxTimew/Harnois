@@ -3,7 +3,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type UserRole } from "../../src/generated/prisma/client";
@@ -145,7 +145,10 @@ async function signIn(page: Page, role: UserRole) {
     (
       await page.request.post("/api/auth/sign-in/email", {
         data: { email, password },
-        headers: { origin: "http://localhost:3041", "x-real-ip": ip },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+          "x-real-ip": ip,
+        },
       })
     ).ok(),
   ).toBe(true);
@@ -163,7 +166,7 @@ async function upload(
     {
       data: bytes,
       headers: {
-        origin: "http://localhost:3041",
+        origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
         "Content-Type": "application/octet-stream",
         "X-File-Name": encodeURIComponent(name),
       },
@@ -198,7 +201,10 @@ test.afterEach(async ({ page }) => {
   });
   for (const file of files) {
     const r = await page.request.delete(`/api/attachments/${file.id}`, {
-      headers: { cookie: adminCookie, origin: "http://localhost:3041" },
+      headers: {
+        cookie: adminCookie,
+        origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+      },
     });
     expect(r.status()).toBe(204);
     expect(
@@ -220,7 +226,13 @@ test.afterEach(async ({ page }) => {
       }`;
     execFileSync(
       "docker",
-      ["exec", "-i", "harnois-e2e-app-1", "node", "--input-type=module"],
+      [
+        "exec",
+        "-i",
+        process.env.HARNOIS_E2E_CONTAINER ?? "harnois-e2e-app-1",
+        "node",
+        "--input-type=module",
+      ],
       { input: code, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] },
     );
   }
@@ -314,7 +326,9 @@ test("ADMIN: VAT form, invoice list totals, files, payments and equipment links"
     expect(r.status()).toBe(200);
     const h = r.headers();
     expect(h["cache-control"]).toBe("private, no-store");
-    expect(h["content-security-policy"]).toBe("sandbox");
+    expect(h["content-security-policy"]).toBe(
+      "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    );
     expect(h["x-content-type-options"]).toBe("nosniff");
     if (info.project.name === "desktop") {
       writeFileSync(
@@ -406,7 +420,7 @@ test("IT_MANAGER: equipment photos and software logo remain private", async ({
     {
       data: Buffer.alloc(512001),
       headers: {
-        origin: "http://localhost:3041",
+        origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
         "X-File-Name": "too-big.jpg",
       },
     },
@@ -499,7 +513,7 @@ test("real storage: binary validation, HEIC guidance and cross-origin denial", a
       {
         data,
         headers: {
-          origin: "http://localhost:3041",
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
           "Content-Type": "image/jpeg",
           "X-File-Name": name,
         },
@@ -557,7 +571,7 @@ test("production memory: two concurrent 40-megapixel uploads", async ({
       "docker",
       [
         "exec",
-        "harnois-e2e-app-1",
+        process.env.HARNOIS_E2E_CONTAINER ?? "harnois-e2e-app-1",
         "sh",
         "-c",
         'cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.peak; grep -E "VmRSS|VmHWM" /proc/1/status; df -B1 /tmp/harnois-uploads',
@@ -581,7 +595,12 @@ test("production memory: two concurrent 40-megapixel uploads", async ({
         date: new Date().toISOString(),
         productionImage: execFileSync(
           "docker",
-          ["inspect", "harnois-e2e-app-1", "--format", "{{.Image}}"],
+          [
+            "inspect",
+            process.env.HARNOIS_E2E_CONTAINER ?? "harnois-e2e-app-1",
+            "--format",
+            "{{.Image}}",
+          ],
           { encoding: "utf8", windowsHide: true },
         ).trim(),
         image: "8000 × 5000 JPEG, 40,000,000 pixels each",

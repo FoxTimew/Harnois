@@ -156,3 +156,98 @@ présents ; le critère de cette PR est l'absence de l'entrée npm `cross-spawn`
 pas un audit global sans alerte. Inspecter aussi les copies imbriquées du verrou
 et les fichiers réellement présents dans les images. Résultats de livraison :
 [PHASE12-01-VALIDATION.md](PHASE12-01-VALIDATION.md).
+
+## Sécurité du navigateur et des points d'entrée — phase 12 PR 3
+
+Les documents HTML ont un nonce cryptographique de 24 octets par requête,
+transmis à Next.js dans les en-têtes de requête et de réponse. Une valeur fournie
+par le client est remplacée. Le layout dynamique lit ce nonce et le transmet au
+thème. Aucun HTML personnalisé n'est mis en cache. Les assets Next versionnés
+restent statiques. Les rafraîchissements RSC conservent côté navigateur le nonce
+**du document**, dont la CSP reste en vigueur.
+
+En production, scripts : self + nonce + strict-dynamic ; aucun unsafe-inline ni
+unsafe-eval. Zod utilise son mode `jitless` dans instrumentation-client avant
+l'interactivité : son test de disponibilité de Function() émettait une violation
+même lorsque l'exception était interceptée. Aucun validateur n'est désactivé.
+
+Styles : self + nonce, attributs style autorisés pour les positions Radix/React.
+Sonner 2.0.8 insère sans nonce une feuille vide, puis sa feuille fixe. Deux
+empreintes SHA-256 autorisent exactement ces contenus, avec un test contre le
+paquet installé ; elles n'autorisent pas une feuille arbitraire. `get-nonce@1.0.1`
+(déjà transitif, publié le 17 avril 2020) devient une dépendance directe pour
+transmettre le nonce aux styles de react-remove-scroll utilisés par Radix.
+
+Images : self/data/blob pour les QR et aperçus ; polices, connexions, manifest et
+workers limités à self. Objects, base-uri et frame-ancestors refusés. API et fichiers
+ont une CSP distincte : `default-src 'none'; base-uri 'none'; form-action 'none';
+frame-ancestors 'none'; sandbox`. Les photos autorisées restent utilisables comme
+ressources img ; le PDF est proposé en pièce jointe.
+
+En-têtes communs : X-Frame-Options DENY, X-Content-Type-Options nosniff,
+Referrer-Policy no-referrer, Cache-Control private/no-store. HSTS vaut un an,
+sans includeSubDomains ni preload, uniquement lorsque BETTER_AUTH_URL est HTTPS.
+Ce choix vient de la configuration, jamais d'un X-Forwarded-Proto librement fourni.
+Le modèle Nginx applique également les en-têtes à ses erreurs 413/502, sans
+remplacer le nonce de l'application par une seconde politique contradictoire.
+
+Caméra : Permissions-Policy l'autorise seulement sur /scan ; microphone et
+localisation sont toujours refusés. Les liens qui entrent/sortent du scan
+rechargent le document, y compris les liens du menu et les résultats de recherche.
+Le résultat d'un scan et le retour MFA vers /scan utilisent aussi une navigation
+complète. Le sélecteur natif de fichier ne dépend pas de getUserMedia.
+
+### Cookies
+
+Tous les cookies d'authentification observés sont HttpOnly, SameSite=Lax, Path=/,
+sans Domain ; Secure suit le protocole de BETTER_AUTH_URL, même sur localhost.
+Les valeurs ne figurent jamais dans les preuves. L'inventaire par parcours et les
+attributs réellement observés sont dans PHASE12-03-VALIDATION.md. Les parcours
+OAuth utilisent un fournisseur de test avec jetons signés, sans contact Google ou
+Microsoft. Le thème est conservé dans localStorage, sans cookie.
+
+### Contrôle des gardes
+
+`npm run security:guards` analyse l'AST TypeScript des méthodes HTTP exportées et
+Server Actions (y compris les déclarations inline). Il exige un appel attendu à
+requireUser, ou une délégation aux seuls wrappers relus : handleMfaRequest dans
+server/auth/mfa-http et ticketRead/ticketMutation dans server/tickets/http. Les
+wrappers sont eux-mêmes contrôlés ; le helper local download des pièces jointes
+est résolu dans son fichier. Les alias de méthodes HTTP sont suivis.
+
+Exceptions publiques **exhaustives** :
+
+- GET et POST `/api/auth/[...all]`, délégués uniquement à handleAuthRequest ;
+- POST `/api/invitations/prepare`, délégué uniquement à prepareInvitation.
+
+Cela ne rend pas tous les endpoints Better Auth publics : le hook central
+refuse les chemins inconnus. Ses chemins publics autorisés sont sign-in/email,
+sign-up/email (invitation obligatoire), sign-in/social, callback/:id, get-session,
+sign-out, send-verification-email, verify-email, request-password-reset,
+reset-password, reset-password/:token, error et ok. Les chemins link-social,
+unlink-account, list-accounts et change-password passent par requireUser et leurs
+contrôles spécifiques. Une session MFA incomplète reste limitée à get-session et
+sign-out, plus les routes MFA individuellement autorisées par état.
+
+Le test de mutation retire réellement un appel dans une copie en mémoire et
+vérifie l'erreur du contrôleur. Des leurres (commentaire, fonction inutilisée,
+appel sans await, branche conditionnelle, paramètre qui masque l'import et garde
+dans une autre méthode) sont refusés. Ce contrôle structurel ne prouve pas tous
+les flux de contrôle ni les droits métier ; il complète les tests de refus
+non authentifiés et par rôle. Toute nouvelle exception ou tout wrapper exige une
+revue explicite, sans wildcard.
+
+### Images d'exécution et outils
+
+App et worker lancent uniquement node. npm/npx/corepack et leurs shims sont
+retirés du système de fichiers final ; migrate garde npm et les scripts
+administratifs, dont tasks:run et crypto:rotate. Le healthcheck utilise fetch dans
+Node. Les commandes npm de développement continuent d'utiliser l'étape development.
+
+Le retrait se fait au-dessus d'une image de base immuable : les fichiers masqués
+restent dans sa couche inférieure. Il réduit le système de fichiers accessible,
+pas la taille téléchargée de cette couche. Les mesures d'image et l'inventaire
+final sont fournis séparément. La copie compilée tar de Next reste distincte du
+tar global livré avec npm ; sa présence n'est pas masquée dans l'audit.
+
+Rotation : voir [ENCRYPTION-ROTATION.md](ENCRYPTION-ROTATION.md).

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/browser-security";
 
 test("loads the French home page without horizontal overflow", async ({
   page,

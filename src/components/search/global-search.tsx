@@ -105,7 +105,9 @@ export function GlobalSearch() {
             onSubmit={(e) => {
               e.preventDefault();
               if (current?.data?.exactHref) {
-                router.push(current.data.exactHref);
+                if (location.pathname === "/scan")
+                  location.assign(current.data.exactHref);
+                else router.push(current.data.exactHref);
                 close();
               }
             }}

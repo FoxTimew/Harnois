@@ -96,7 +96,13 @@ n'est retenu. Les échéances « sous N jours » gardent les deux bornes incluse
 ## Exploitation et interfaces
 
 `npm run tasks:run -- <nom>` exécute les lots du créneau courant d'une des sept tâches
-ci-dessus. Dans le conteneur : `docker compose … exec worker npm run tasks:run -- daily-digest`.
+ci-dessus. En production, utiliser l'image d'outillage (app/worker n'ont pas npm) :
+
+```bash
+docker compose -f compose.prod.yml --env-file <ENV_FILE> --profile tools \
+  run --rm --entrypoint npm migrate run tasks:run -- daily-digest
+```
+
 La commande respecte le verrou et l'anti-doublon ; elle ne force pas un créneau déjà
 réussi et ne rattrape pas le récapitulatif d'hier. Les erreurs sont visibles dans
 l'administration ; ne jamais supprimer les empreintes pour « débloquer » un envoi.

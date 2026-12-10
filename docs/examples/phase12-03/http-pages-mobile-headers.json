@@ -1,0 +1,63 @@
+{
+  "page": {
+    "connection": "keep-alive",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Wed, 09 Dec 2026 16:43:15 GMT",
+    "keep-alive": "timeout=5",
+    "link": "</_next/static/chunks/1_n725ife7fcm.css>; rel=preload; as=\"style\"; nonce=\"eYWCDq+mtsllWmRzhd3eZCL8zHBOValn\"",
+    "transfer-encoding": "chunked",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "cache-control": "private, no-store",
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-eYWCDq+mtsllWmRzhd3eZCL8zHBOValn' 'strict-dynamic'; style-src 'self' 'nonce-eYWCDq+mtsllWmRzhd3eZCL8zHBOValn' 'sha256-StEaX+se6YS7pqjzrzMIA0KaX9zF/8zAhvQXZAe5epY=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+  },
+  "api": {
+    "referrer-policy": "no-referrer",
+    "cache-control": "private, no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "content-type": "application/json",
+    "content-encoding": "gzip",
+    "date": "Wed, 09 Dec 2026 16:43:16 GMT",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "pdf": {
+    "cache-control": "private, no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "content-disposition": "attachment; filename=\"facture-fictive.pdf\"; filename*=UTF-8''facture-fictive.pdf",
+    "content-type": "application/pdf",
+    "date": "Wed, 09 Dec 2026 16:43:16 GMT",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "image": {
+    "cache-control": "private, no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "content-disposition": "inline; filename=\"photo-fictive.jpg\"; filename*=UTF-8''photo-fictive.jpg",
+    "content-type": "image/jpeg",
+    "date": "Wed, 09 Dec 2026 16:43:16 GMT",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  }
+}

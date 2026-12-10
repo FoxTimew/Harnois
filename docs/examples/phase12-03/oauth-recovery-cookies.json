@@ -1,0 +1,2182 @@
+[
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=600", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=600", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/invitations/prepare",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Path=/",
+          "Expires=Wed, 09 Dec 2026 16:39:10 GMT",
+          "Max-Age=600",
+          "HttpOnly",
+          "SameSite=lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/invitations/prepare",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Path=/",
+          "Expires=Wed, 09 Dec 2026 16:39:10 GMT",
+          "Max-Age=600",
+          "HttpOnly",
+          "SameSite=lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=600", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "better-auth.session_data",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "better-auth.dont_remember",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=600", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=300", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "better-auth.state",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=600",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=600",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/invitations/prepare",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Path=/",
+          "Expires=Wed, 09 Dec 2026 16:39:14 GMT",
+          "Max-Age=600",
+          "Secure",
+          "HttpOnly",
+          "SameSite=lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/invitations/prepare",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Path=/",
+          "Expires=Wed, 09 Dec 2026 16:39:14 GMT",
+          "Max-Age=600",
+          "Secure",
+          "HttpOnly",
+          "SameSite=lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=600",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "__Secure-better-auth.session_data",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "__Secure-better-auth.dont_remember",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=600",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/link-social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/microsoft",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "cookies": [
+      {
+        "journey": "/sign-in/social",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=300",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      },
+      {
+        "journey": "/callback/google",
+        "name": "__Secure-better-auth.state",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.invitation",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/callback/google",
+        "name": "harnois.account-link",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/request-password-reset",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/request-password-reset",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/request-password-reset",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/reset-password",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/reset-password",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/get-session",
+    "cookies": [
+      {
+        "journey": "/get-session",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "better-auth.session_data",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "better-auth.dont_remember",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/send-verification-email",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/verify-email",
+    "cookies": []
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=604800", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": false
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/sign-out",
+    "cookies": [
+      {
+        "journey": "/sign-out",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "better-auth.session_data",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "better-auth.dont_remember",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "http://localhost:3000",
+    "journey": "/get-session",
+    "cookies": [
+      {
+        "journey": "/get-session",
+        "name": "better-auth.session_token",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "better-auth.session_data",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "better-auth.dont_remember",
+        "attributes": ["Max-Age=0", "Path=/", "HttpOnly", "SameSite=Lax"],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/request-password-reset",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/request-password-reset",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/request-password-reset",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/reset-password",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/reset-password",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/get-session",
+    "cookies": [
+      {
+        "journey": "/get-session",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "__Secure-better-auth.session_data",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "__Secure-better-auth.dont_remember",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/send-verification-email",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/verify-email",
+    "cookies": []
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/sign-in/email",
+    "cookies": [
+      {
+        "journey": "/sign-in/email",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=604800",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": false
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/sign-out",
+    "cookies": [
+      {
+        "journey": "/sign-out",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "__Secure-better-auth.session_data",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/sign-out",
+        "name": "__Secure-better-auth.dont_remember",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  },
+  {
+    "origin": "https://localhost:3000",
+    "journey": "/get-session",
+    "cookies": [
+      {
+        "journey": "/get-session",
+        "name": "__Secure-better-auth.session_token",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "__Secure-better-auth.session_data",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      },
+      {
+        "journey": "/get-session",
+        "name": "__Secure-better-auth.dont_remember",
+        "attributes": [
+          "Max-Age=0",
+          "Path=/",
+          "HttpOnly",
+          "Secure",
+          "SameSite=Lax"
+        ],
+        "cleared": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+HTTP/1.1 200
+cache-control: private, no-store
+content-security-policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-disposition: attachment; filename="facture-fictive.pdf"; filename*=UTF-8''facture-fictive.pdf
+content-type: application/pdf
+date: Wed, 09 Dec 2026 16:43:16 GMT
+connection: keep-alive
+keep-alive: timeout=5
+transfer-encoding: chunked

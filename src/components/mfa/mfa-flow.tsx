@@ -20,7 +20,12 @@ export function MfaFlow({
   const router = useRouter();
   const finish = () => {
     setCodes(null);
-    router.replace(safeReturnUrl(returnTo));
+    const target = safeReturnUrl(returnTo);
+    if (new URL(target, location.origin).pathname === "/scan") {
+      location.assign(target);
+      return;
+    }
+    router.replace(target);
     router.refresh();
   };
   if (codes) return <RecoveryCodes codes={codes} onDone={finish} />;

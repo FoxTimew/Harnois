@@ -1,0 +1,15 @@
+HTTP/1.1 200
+server: nginx/1.30.0
+date: Wed, 09 Dec 2026 16:48:54 GMT
+content-type: image/jpeg
+transfer-encoding: chunked
+connection: keep-alive
+cache-control: private, no-store
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-disposition: inline; filename="photo-fictive.jpg"; filename*=UTF-8''photo-fictive.jpg
+referrer-policy: no-referrer
+content-security-policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox
+permissions-policy: camera=(), microphone=(), geolocation=()
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY

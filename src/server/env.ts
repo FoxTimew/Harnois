@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { emailSchema } from "@/lib/validation";
 import { assetTagPrefixSchema } from "@/lib/asset-tag";
+import { keyIdSchema, keyHexSchema, decryptionKeysSchema } from "./crypto";
 
 const optionalString = z.preprocess(
   (value) => (value === "" ? undefined : value),
@@ -18,7 +19,9 @@ const serverEnvSchema = z
     DATABASE_URL: z.url().refine((value) => /^postgres(ql)?:\/\//.test(value)),
     BETTER_AUTH_SECRET: z.string().min(32),
     BETTER_AUTH_URL: z.url().refine((value) => /^https?:\/\//.test(value)),
-    ENCRYPTION_KEY: z.string().regex(/^[a-fA-F0-9]{64}$/),
+    ENCRYPTION_KEY: keyHexSchema,
+    ENCRYPTION_KEY_ID: keyIdSchema.default("primary"),
+    ENCRYPTION_DECRYPTION_KEYS: decryptionKeysSchema,
     ASSET_TAG_PREFIX: assetTagPrefixSchema.default("HRN"),
     TRUSTED_PROXY_IP_HEADER: z
       .enum(["none", "x-real-ip", "x-forwarded-for"])
@@ -93,6 +96,13 @@ const serverEnvSchema = z
     POSTGRES_PORT: port.optional(),
   })
   .superRefine((env, ctx) => {
+    if (Object.hasOwn(env.ENCRYPTION_DECRYPTION_KEYS, env.ENCRYPTION_KEY_ID)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["ENCRYPTION_DECRYPTION_KEYS"],
+        message: "Active key identifier must not be repeated",
+      });
+    }
     if (env.SMS_PROVIDER === "brevo") {
       for (const key of ["BREVO_API_KEY", "BREVO_SMS_SENDER"] as const)
         if (!env[key])
@@ -171,7 +181,7 @@ export function parseServerEnv(
   const result = serverEnvSchema.safeParse(input);
   if (!result.success) {
     const fields = [
-      ...new Set(result.error.issues.map((issue) => issue.path.join("."))),
+      ...new Set(result.error.issues.map((issue) => String(issue.path[0]))),
     ];
     // Never include supplied values or the original Zod error in logs.
     throw new Error(`Invalid server configuration: ${fields.join(", ")}`);

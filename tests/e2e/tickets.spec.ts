@@ -2,7 +2,7 @@ import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type UserRole } from "../../src/generated/prisma/client";
@@ -10,7 +10,7 @@ const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
   log: [],
 });
-const origin = "http://localhost:3041",
+const origin = process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
   password = "Ticket-browser-password-42";
 const users = new Map<string, { id: string; email: string }>();
 let employeeId: string,
@@ -410,7 +410,13 @@ test.afterEach(async ({ page }) => {
       for(const Key of ${JSON.stringify(files.map((f) => f.storageKey))}) await client.send(new DeleteObjectCommand({Bucket:process.env.S3_BUCKET,Key}));`;
     execFileSync(
       "docker",
-      ["exec", "-i", "harnois-e2e-app-1", "node", "--input-type=module"],
+      [
+        "exec",
+        "-i",
+        process.env.HARNOIS_E2E_CONTAINER ?? "harnois-e2e-app-1",
+        "node",
+        "--input-type=module",
+      ],
       { input: script, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] },
     );
   }

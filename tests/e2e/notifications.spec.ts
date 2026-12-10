@@ -1,7 +1,7 @@
 import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import {

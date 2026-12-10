@@ -132,7 +132,7 @@ export async function enqueue(
               create: {
                 ciphertext: encryptSecret(
                   input.secretUrl,
-                  env.ENCRYPTION_KEY,
+                  env,
                   `notification:${id}`,
                 ),
                 expiresAt: input.expiresAt!,

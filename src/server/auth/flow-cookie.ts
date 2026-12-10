@@ -61,9 +61,7 @@ export function readFlowCookie(
 export function flowCookieOptions(baseURL: string) {
   return {
     httpOnly: true,
-    secure: !["localhost", "127.0.0.1", "[::1]"].includes(
-      new URL(baseURL).hostname,
-    ),
+    secure: new URL(baseURL).protocol === "https:",
     sameSite: "lax" as const,
     path: "/",
     maxAge: 600,

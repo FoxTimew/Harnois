@@ -1,6 +1,6 @@
 import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type UserRole } from "../../src/generated/prisma/client";
@@ -55,7 +55,10 @@ async function signIn(page: Page, role: UserRole) {
   ip = `198.18.${Math.floor(Math.random() * 200)}.${Math.floor(Math.random() * 200) + 1}`;
   await page.setExtraHTTPHeaders({ "x-real-ip": ip });
   const response = await page.request.post("/api/auth/sign-in/email", {
-    headers: { origin: "http://localhost:3041", "x-real-ip": ip },
+    headers: {
+      origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+      "x-real-ip": ip,
+    },
     data: { email, password },
   });
   expect(response.ok()).toBe(true);

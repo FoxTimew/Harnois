@@ -137,7 +137,10 @@ export function AppShell({
     try {
       const result = await authClient.signOut();
       if (result.error) throw new Error("SIGN_OUT_FAILED");
-      router.replace("/login");
+      // The camera policy changes only on a full document navigation.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      if (path === "/scan") window.location.assign("/login");
+      else router.replace("/login");
       router.refresh();
     } catch {
       toast.error("La déconnexion a échoué. Réessayez.");

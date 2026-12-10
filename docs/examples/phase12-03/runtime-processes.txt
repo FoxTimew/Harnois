@@ -1,0 +1,2 @@
+/harnois-phase12-03-app-1 image=sha256:ef07adcea764eb5bd6d668f10545453597be0ecf750d9205bb0c075bcac2a9e2 user=node command=["node","server.js"] running=true
+/harnois-phase12-03-worker-1 image=sha256:ef07adcea764eb5bd6d668f10545453597be0ecf750d9205bb0c075bcac2a9e2 user=node command=["node",".next/worker/worker.mjs"] running=true

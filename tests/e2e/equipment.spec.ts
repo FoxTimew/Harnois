@@ -1,7 +1,7 @@
 import { verifyBrowserFixtureSession } from "../fixtures/browser-session";
 import { randomUUID, createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "../fixtures/browser-security";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type UserRole } from "../../src/generated/prisma/client";
@@ -176,7 +176,10 @@ async function signIn(page: Page, role: UserRole) {
     (
       await page.request.post("/api/auth/sign-in/email", {
         data: { email, password },
-        headers: { origin: "http://localhost:3041", "x-real-ip": ip },
+        headers: {
+          origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+          "x-real-ip": ip,
+        },
       })
     ).ok(),
   ).toBe(true);
@@ -269,7 +272,9 @@ test("ADMIN: equipment list, history, typed form, labels and scan", async ({
   await capture(page, "equipment-detail", info.project.name);
   const pdf = await page.request.post("/api/equipment/certificate", {
     data: { assignmentIds: [assignmentId], kind: "handover" },
-    headers: { origin: "http://localhost:3041" },
+    headers: {
+      origin: process.env.HARNOIS_E2E_ORIGIN ?? "http://localhost:3041",
+    },
   });
   expect(pdf.status()).toBe(200);
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");

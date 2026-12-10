@@ -12,7 +12,7 @@ const key = "ab".repeat(32);
 describe("MFA security primitives", () => {
   it("encrypts with a random IV and binds the owner and purpose", () => {
     const value = encryptSecret("test secret", key, "totp:user-a");
-    expect(value).toMatch(/^v1:[\w-]{16}:[\w-]{22}:[\w-]+$/);
+    expect(value).toMatch(/^v2:primary:[\w-]{16}:[\w-]{22}:[\w-]+$/);
     expect(value).not.toContain("test secret");
     expect(decryptSecret(value, key, "totp:user-a")).toBe("test secret");
     expect(encryptSecret("test secret", key, "totp:user-a")).not.toBe(value);

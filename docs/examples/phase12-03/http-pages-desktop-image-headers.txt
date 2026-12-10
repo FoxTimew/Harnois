@@ -1,0 +1,14 @@
+HTTP/1.1 200
+cache-control: private, no-store
+content-security-policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-disposition: inline; filename="photo-fictive.jpg"; filename*=UTF-8''photo-fictive.jpg
+content-type: image/jpeg
+date: Wed, 09 Dec 2026 16:43:42 GMT
+connection: keep-alive
+keep-alive: timeout=5
+transfer-encoding: chunked

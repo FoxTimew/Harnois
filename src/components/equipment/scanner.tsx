@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { IScannerControls } from "@zxing/browser";
 import { scannedEquipmentPath } from "@/lib/equipment-qr";
 import { Button } from "@/components/ui/button";
@@ -8,8 +7,7 @@ import { Camera, ScanLine } from "lucide-react";
 export function EquipmentScanner({ origin }: { origin: string }) {
   const video = useRef<HTMLVideoElement>(null),
     controls = useRef<IScannerControls | null>(null),
-    generation = useRef(0),
-    router = useRouter();
+    generation = useRef(0);
   const [running, setRunning] = useState(false),
     [error, setError] = useState("");
   function stop() {
@@ -43,7 +41,7 @@ export function EquipmentScanner({ origin }: { origin: string }) {
           try {
             const target = scannedEquipmentPath(result.getText(), origin);
             stop();
-            router.push(target);
+            window.location.assign(target);
           } catch (e) {
             setError(e instanceof Error ? e.message : "QR non reconnu.");
           }

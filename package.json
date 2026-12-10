@@ -28,7 +28,9 @@
     "db:seed:checklists": "node --conditions=react-server --import tsx prisma/seed-checklists.ts",
     "checklists:scan-overdue": "node --conditions=react-server --import tsx scripts/scan-checklist-overdue.ts",
     "worker": "node --conditions=react-server --import tsx src/server/worker/index.ts",
-    "tasks:run": "node --conditions=react-server --import tsx scripts/run-task.ts"
+    "tasks:run": "node --conditions=react-server --import tsx scripts/run-task.ts",
+    "crypto:rotate": "node --conditions=react-server --import tsx scripts/rotate-encryption-key.ts",
+    "security:guards": "node --import tsx scripts/check-auth-guards.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1177.0",
@@ -52,6 +54,7 @@
     "csv-parse": "7.0.3",
     "dotenv": "18.0.10",
     "file-type": "22.3.0",
+    "get-nonce": "1.0.1",
     "libphonenumber-js": "1.13.17",
     "lucide-react": "1.79.0",
     "next": "16.4.6",

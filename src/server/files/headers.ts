@@ -1,4 +1,5 @@
 import "server-only";
+import { restrictiveCsp } from "@/lib/security-headers";
 const extensions: Record<string, string> = {
   "application/pdf": "pdf",
   "image/jpeg": "jpg",
@@ -29,7 +30,7 @@ export function fileHeaders(file: {
     "Content-Type": file.mimeType,
     "Content-Length": String(file.sizeBytes),
     "X-Content-Type-Options": "nosniff",
-    "Content-Security-Policy": "sandbox",
+    "Content-Security-Policy": restrictiveCsp,
     "Cache-Control": "private, no-store",
     "Referrer-Policy": "no-referrer",
     "Content-Disposition": `${file.mimeType === "application/pdf" ? "attachment" : "inline"}; filename="${fallback}"; filename*=UTF-8''${encodeURIComponent(name).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`,

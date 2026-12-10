@@ -213,11 +213,7 @@ export async function dispatchNotification(
       return;
     }
     try {
-      secretUrl = decryptSecret(
-        secret.ciphertext,
-        env.ENCRYPTION_KEY,
-        `notification:${n.id}`,
-      );
+      secretUrl = decryptSecret(secret.ciphertext, env, `notification:${n.id}`);
       if (new URL(secretUrl).origin !== new URL(env.BETTER_AUTH_URL).origin)
         throw new Error();
     } catch {

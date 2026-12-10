@@ -28,6 +28,7 @@ export function authFixture(
   providers?: BetterAuthOptions["socialProviders"],
   enableOAuth = false,
   ipMode: "none" | "x-real-ip" | "x-forwarded-for" = "x-real-ip",
+  baseURL = "http://localhost:3000",
 ) {
   const original = getDb();
   const records = new Map<string, Set<string>>();
@@ -70,7 +71,7 @@ export function authFixture(
   const env = parseServerEnv({
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: "harnois-integration-only-secret-32-characters",
-    BETTER_AUTH_URL: "http://localhost:3000",
+    BETTER_AUTH_URL: baseURL,
     ENCRYPTION_KEY: "ab".repeat(32),
     TRUSTED_PROXY_IP_HEADER: ipMode,
     ...(enableOAuth

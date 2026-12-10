@@ -1,0 +1,16 @@
+HTTP/1.1 200
+connection: keep-alive
+content-encoding: gzip
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-R03LOdqogTKYVuLXYMeQo1bDZbDBjdj+' 'strict-dynamic'; style-src 'self' 'nonce-R03LOdqogTKYVuLXYMeQo1bDZbDBjdj+' 'sha256-StEaX+se6YS7pqjzrzMIA0KaX9zF/8zAhvQXZAe5epY=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-type: text/html; charset=utf-8
+date: Wed, 09 Dec 2026 16:47:02 GMT
+link: </_next/static/chunks/1_n725ife7fcm.css>; rel=preload; as="style"; nonce="R03LOdqogTKYVuLXYMeQo1bDZbDBjdj+"
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+server: nginx/1.30.0
+strict-transport-security: max-age=31536000
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+cache-control: private, no-store

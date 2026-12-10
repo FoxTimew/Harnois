@@ -145,7 +145,11 @@ export function createAuth(dependencies: {
     telemetry: { enabled: false },
     // Native messages sometimes include an email. Only our closed AuditLog payload is recorded.
     logger: { disabled: true },
-    advanced: { ipAddress: { ipAddressHeaders: [trustedIpHeader] } },
+    advanced: {
+      useSecureCookies: new URL(env.BETTER_AUTH_URL).protocol === "https:",
+      defaultCookieAttributes: { httpOnly: true, sameSite: "lax", path: "/" },
+      ipAddress: { ipAddressHeaders: [trustedIpHeader] },
+    },
     socialProviders: dependencies.socialProviders ?? configuredProviders,
     emailAndPassword: {
       enabled: true,
