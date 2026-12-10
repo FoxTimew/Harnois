@@ -1,0 +1,1585 @@
+{
+  "phase": "after",
+  "name": "migrate",
+  "image": "harnois-base-images-migrate:latest",
+  "id": "sha256:784613884d7409b9ec48da1ec53a09cf8be8010d2ebadc7f0ddda27a8ddd2edb",
+  "bytes": 1950399769,
+  "created": "2026-12-10T07:15:59.709800327Z",
+  "scanner": {
+    "Version": "0.76.2"
+  },
+  "os": {
+    "Family": "debian",
+    "Name": "13.8"
+  },
+  "counts": {
+    "CRITICAL": 0,
+    "HIGH": 91,
+    "MEDIUM": 62,
+    "LOW": 68,
+    "UNKNOWN": 17
+  },
+  "byTarget": {
+    "debian": {
+      "LOW": 67,
+      "HIGH": 46,
+      "MEDIUM": 55,
+      "UNKNOWN": 17
+    },
+    "node-pkg": {
+      "HIGH": 45,
+      "MEDIUM": 7,
+      "LOW": 1
+    }
+  },
+  "criticalAndHigh": [
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-54369",
+      "pkg": "libacl1",
+      "version": "2.3.2-2+b1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "acl: Symlink traversal privilege escalation via libacl functions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54369",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-119373",
+      "pkg": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119373",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-119374",
+      "pkg": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119374",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-119379",
+      "pkg": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119379",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-16742",
+      "pkg": "libsystemd0",
+      "version": "257.13-1~deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-16742",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2025-69720",
+      "pkg": "libtinfo6",
+      "version": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-69720",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-16742",
+      "pkg": "libudev1",
+      "version": "257.13-1~deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-16742",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2025-69720",
+      "pkg": "ncurses-base",
+      "version": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-69720",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2025-69720",
+      "pkg": "ncurses-bin",
+      "version": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-69720",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-9538",
+      "pkg": "perl-base",
+      "version": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-9538",
+      "status": "fix_deferred",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "pkg": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "pkg": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "pkg": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "debian",
+      "path": "/input/base-after-migrate.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "pkg": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410",
+      "status": "affected",
+      "source": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/@prisma/config/node_modules/effect/package.json",
+      "id": "CVE-2026-121707",
+      "pkg": "effect",
+      "version": "3.20.0",
+      "fixed": "3.22.1",
+      "severity": "HIGH",
+      "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121707",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140118",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140118",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140118",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140118",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140119",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140119",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140119",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140119",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140229",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140229",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140229",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140229",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140230",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "tar: node-tar: Denial of Service via deeply nested symbolic link path",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140230",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140230",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "tar: node-tar: Denial of Service via deeply nested symbolic link path",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140230",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140231",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140231",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140231",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140231",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140234",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140234",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140234",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140234",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140235",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140235",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140235",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140235",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140236",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140236",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140236",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140236",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140238",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140238",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140238",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140238",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140239",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140239",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140239",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140239",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140240",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.2",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140240",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140240",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.2",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140240",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140241",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140241",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140241",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140241",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140242",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "7.5.24",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140242",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140242",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "7.5.24",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140242",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140244",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140244",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140244",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140244",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140245",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140245",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140245",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140245",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140246",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140246",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140246",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140246",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140247",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140247",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140247",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140247",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140248",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140248",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140248",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140248",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140249",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140249",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140249",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140249",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140250",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140250",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140250",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140250",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140251",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140251",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140251",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140251",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "app/node_modules/tar/package.json",
+      "id": "CVE-2026-140252",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140252",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    },
+    {
+      "target": "node-pkg",
+      "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+      "id": "CVE-2026-140252",
+      "pkg": "tar",
+      "version": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-140252",
+      "status": "fixed",
+      "source": {
+        "ID": "ghsa",
+        "Name": "GitHub Security Advisory npm",
+        "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      }
+    }
+  ],
+  "findingsSha256": "9ef4b4ecd36812dca2a39944e14f4a02332648008571695f09b1a734254964f3"
+}

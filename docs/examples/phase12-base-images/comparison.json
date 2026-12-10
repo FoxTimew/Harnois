@@ -1,0 +1,138 @@
+[
+  {
+    "phase": "before",
+    "name": "app",
+    "image": "harnois-phase12-03:latest",
+    "id": "sha256:ef07adcea764eb5bd6d668f10545453597be0ecf750d9205bb0c075bcac2a9e2",
+    "bytes": 471006045,
+    "created": "2026-12-10T06:58:37.68091251Z",
+    "scanner": {
+      "Version": "0.76.2"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "12.13"
+    },
+    "counts": {
+      "CRITICAL": 6,
+      "HIGH": 38,
+      "MEDIUM": 149,
+      "LOW": 108,
+      "UNKNOWN": 21
+    },
+    "byTarget": {
+      "debian": {
+        "HIGH": 38,
+        "LOW": 108,
+        "MEDIUM": 149,
+        "UNKNOWN": 21,
+        "CRITICAL": 6
+      }
+    },
+    "findingsSha256": "c05964fda5d3ca5a186e7e683ffba652ff61e7e78c8ff7ee9a0adba54fba2074"
+  },
+  {
+    "phase": "before",
+    "name": "migrate",
+    "image": "harnois-phase12-03-migrate:latest",
+    "id": "sha256:954449fe2705bf2ddacded89f99a1a5bab2f877c67c0b785429ca7c1d4e202d3",
+    "bytes": 3179398482,
+    "created": "2026-12-10T07:09:10.922380351Z",
+    "scanner": {
+      "Version": "0.76.2"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "12.13"
+    },
+    "counts": {
+      "CRITICAL": 172,
+      "HIGH": 2472,
+      "MEDIUM": 7892,
+      "LOW": 3007,
+      "UNKNOWN": 233
+    },
+    "byTarget": {
+      "debian": {
+        "HIGH": 2420,
+        "LOW": 3005,
+        "MEDIUM": 7874,
+        "UNKNOWN": 233,
+        "CRITICAL": 171
+      },
+      "node-pkg": {
+        "HIGH": 52,
+        "MEDIUM": 18,
+        "LOW": 2,
+        "CRITICAL": 1
+      }
+    },
+    "findingsSha256": "8a73ecc33054f2cede0b35938cbb5bf48f213a4ce8866135560b72228f0d5126"
+  },
+  {
+    "phase": "after",
+    "name": "app",
+    "image": "harnois-base-images:latest",
+    "id": "sha256:0761c8eea623c6e215d00b6afd65a9d1df96bb4587dec03f46c140374fa55971",
+    "bytes": 352669467,
+    "created": "2026-12-10T07:15:50.005349498Z",
+    "scanner": {
+      "Version": "0.76.2"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 25,
+      "LOW": 12,
+      "UNKNOWN": 3
+    },
+    "byTarget": {
+      "debian": {
+        "MEDIUM": 25,
+        "LOW": 12,
+        "UNKNOWN": 3
+      }
+    },
+    "findingsSha256": "62bf43e892fc35b20b2c798486f05654113f3882b453ad2efc88f2fa0377c24a"
+  },
+  {
+    "phase": "after",
+    "name": "migrate",
+    "image": "harnois-base-images-migrate:latest",
+    "id": "sha256:784613884d7409b9ec48da1ec53a09cf8be8010d2ebadc7f0ddda27a8ddd2edb",
+    "bytes": 1950399769,
+    "created": "2026-12-10T07:15:59.709800327Z",
+    "scanner": {
+      "Version": "0.76.2"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "counts": {
+      "CRITICAL": 0,
+      "HIGH": 91,
+      "MEDIUM": 62,
+      "LOW": 68,
+      "UNKNOWN": 17
+    },
+    "byTarget": {
+      "debian": {
+        "LOW": 67,
+        "HIGH": 46,
+        "MEDIUM": 55,
+        "UNKNOWN": 17
+      },
+      "node-pkg": {
+        "HIGH": 45,
+        "MEDIUM": 7,
+        "LOW": 1
+      }
+    },
+    "findingsSha256": "9ef4b4ecd36812dca2a39944e14f4a02332648008571695f09b1a734254964f3"
+  }
+]

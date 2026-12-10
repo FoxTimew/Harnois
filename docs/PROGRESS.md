@@ -2,6 +2,19 @@
 
 ## Fait
 
+### Phase 12 — images de base, avant PR 4
+
+- PR #16 mergée sur autorisation explicite ; `chore/12-base-images` depuis main
+  `6ca0531`. Node 24.22.3 partout dans les images, Debian 13 Trixie, npm 11.21.3
+  dans l'outillage slim ; correctifs APT disponibles intégrés.
+- Runtime app/worker distroless, même binaire Node officiel ; npm/npx/corepack
+  absents de toutes les couches, healthcheck exec Node, UID et tmpfs 65532.
+- Photos sans EXIF via S3 réel, PDF d'attestation/étiquettes, 14 emails Mailpit,
+  arrêts SIGTERM et toutes les commandes migrate vérifiés ; 1054 tests verts.
+- Audit Trivy avant/après, limites des bundles compilés et analyse des alertes
+  restantes dans [PHASE12-BASE-IMAGES.md](PHASE12-BASE-IMAGES.md).
+  Maintenance mensuelle et commandes d'audit dans [EXPLOITATION.md](EXPLOITATION.md).
+
 ### Phase 12 — PR 3 : sécurité
 
 - PR #15 passée en Ready for review puis mergée sur autorisation explicite ;
@@ -379,6 +392,11 @@
 
 ## Décisions
 
+- Phase 12 images : distroless Debian 13 + binaire officiel Node 24.22.3, car
+  l'image distroless Node directe embarque une version trop récente ; aucune
+  couche npm dans le runtime. migrate reste slim avec npm 11.21.3 et correctifs
+  Debian lors du build. Réviser les digests chaque mois et aux alertes critiques.
+
 - Phase 12 PR 3 : deux hashes CSS fixes pour Sonner ; get-nonce 1.0.1 déjà
   transitif devient direct pour Radix. Zod client jitless évite sa sonde eval.
   Aucun unsafe-eval ni script unsafe-inline en production. Le nonce du document
@@ -594,11 +612,13 @@
 
 ## Points ouverts
 
-- Audit images du 9 décembre 2026 : Trivy trouve 6 occurrences critiques Debian
-  dans app/worker, 172 critiques dans migrate (36 avis distincts, dont tar global
-  npm 7.5.4). Prévoir une mise à jour validée des bases Node/Debian et de npm
-  d'outillage, puis refaire le scan ; aucune exemption d'exploitabilité supposée.
-  Les cinq entrées npm du verrou restent distinctes de cet inventaire.
+- Audit images du 10 décembre 2026 : zéro critique/élevée détectée dans le
+  runtime distroless ; migrate n'a plus de critique mais conserve des alertes
+  élevées Debian et npm. Attendre les correctifs Trixie et les mises à jour
+  compatibles de npm/Prisma/nft ; ne pas forcer leurs transitives. Détail complet
+  et réserves d'analyse dans PHASE12-BASE-IMAGES.md. Bundles Next toujours suivis.
+- Images actualisées testées en amd64 seulement ; arm64 et déploiement réel
+  restent à vérifier. La PR 4 n'a pas été commencée.
 - PR 3 : staging HTTPS, appareils réels, OAuth et Brevo réels non retestés ;
   modèle Nginx à installer par l'exploitant. Pause/reprise entre lots testée,
   pas d'arrêt électrique/SIGKILL pendant COMMIT ni restauration ancienne réelle.
@@ -609,11 +629,9 @@
 - Les montées de la PR 2 sont livrées ; Effect/tar et l’avis faible minimatch
   restent suivis dans SECURITY.md. Aucune résolution
   forcée d'Effect ou de tar. Aucun changement de serveur ou de workflow en PR 1.
-- Inspection élargie de phase 12 PR 1 : npm fourni par l'image Node 24.13.1
-  contient aussi tar 7.5.4, hors du verrou Harnois et de son audit npm ; la PR 2
-  relève également minimatch 10.1.1 dans ce npm global. Les points
-  d'entrée utilisent Node directement ; suivre cette copie avec l'image de base,
-  ainsi que la copie compilée Next non versionnée. Détails dans SECURITY.md.
+- Ancienne copie globale tar 7.5.4 remplacée par tar 7.5.22 dans npm 11.21.3
+  (migrate seulement), sans supprimer ses avis élevés plus récents. Suivre
+  cette copie hors verrou et la copie compilée Next non versionnée dans SECURITY.md.
 
 - Phase 11 : relais SMTP public, SMS Brevo réel, délivrabilité, HTTPS/appareils réels
   et déploiement serveur non vérifiés. Script deploy.sh absent sur VMGIT d'après le

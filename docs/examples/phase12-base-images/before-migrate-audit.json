@@ -1,0 +1,38 @@
+{
+  "phase": "before",
+  "name": "migrate",
+  "image": "harnois-phase12-03-migrate:latest",
+  "id": "sha256:954449fe2705bf2ddacded89f99a1a5bab2f877c67c0b785429ca7c1d4e202d3",
+  "bytes": 3179398482,
+  "created": "2026-12-10T07:09:10.922380351Z",
+  "scanner": {
+    "Version": "0.76.2"
+  },
+  "os": {
+    "Family": "debian",
+    "Name": "12.13"
+  },
+  "counts": {
+    "CRITICAL": 172,
+    "HIGH": 2472,
+    "MEDIUM": 7892,
+    "LOW": 3007,
+    "UNKNOWN": 233
+  },
+  "byTarget": {
+    "debian": {
+      "HIGH": 2420,
+      "LOW": 3005,
+      "MEDIUM": 7874,
+      "UNKNOWN": 233,
+      "CRITICAL": 171
+    },
+    "node-pkg": {
+      "HIGH": 52,
+      "MEDIUM": 18,
+      "LOW": 2,
+      "CRITICAL": 1
+    }
+  },
+  "findingsSha256": "8a73ecc33054f2cede0b35938cbb5bf48f213a4ce8866135560b72228f0d5126"
+}

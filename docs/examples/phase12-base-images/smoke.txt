@@ -1,0 +1,3 @@
+handover 10726 bytes
+labels 11528 bytes
+Photo EXIF removed; original dimensions preserved; real S3; PDFs; browsers 375/1280: OK.

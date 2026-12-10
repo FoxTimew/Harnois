@@ -1,0 +1,131 @@
+Datasource "db": PostgreSQL database "harnois_test", schema "public" at "harnois-base-images-cli-final:5432"
+
+12 migrations found in prisma/migrations
+
+Applying migration `20261105160024_init`
+Applying migration `20261116145842_auth_rate_limit`
+Applying migration `20261127103847_session_last_seen`
+Applying migration `20261127132955_employee_search_text`
+Applying migration `20261127155619_equipment_foundation`
+Applying migration `20261130145727_software_subscription_accounts`
+Applying migration `20261202102317_invoice_files_storage`
+Applying migration `20261202122633_dashboard_global_search`
+Applying migration `20261202152040_ticketing`
+Applying migration `20261204160738_checklist_workflows`
+Applying migration `20261208123405_notifications_scheduler`
+Applying migration `20261209161604_encryption_rotation`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261105160024_init/
+    └─ migration.sql
+  └─ 20261116145842_auth_rate_limit/
+    └─ migration.sql
+  └─ 20261127103847_session_last_seen/
+    └─ migration.sql
+  └─ 20261127132955_employee_search_text/
+    └─ migration.sql
+  └─ 20261127155619_equipment_foundation/
+    └─ migration.sql
+  └─ 20261130145727_software_subscription_accounts/
+    └─ migration.sql
+  └─ 20261202102317_invoice_files_storage/
+    └─ migration.sql
+  └─ 20261202122633_dashboard_global_search/
+    └─ migration.sql
+  └─ 20261202152040_ticketing/
+    └─ migration.sql
+  └─ 20261204160738_checklist_workflows/
+    └─ migration.sql
+  └─ 20261208123405_notifications_scheduler/
+    └─ migration.sql
+  └─ 20261209161604_encryption_rotation/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+> harnois@0.0.0 db:seed
+> node --conditions=react-server --import tsx prisma/seed.ts
+
+[
+  { name: 'Arrivée', result: 'created' },
+  { name: 'Départ', result: 'created' }
+]
+Seed complete: 1 organization, 2 departments, 1 location, 5 categories.
+
+> harnois@0.0.0 db:seed
+> node --conditions=react-server --import tsx prisma/seed.ts
+
+[
+  { name: 'Arrivée', result: 'preserved' },
+  { name: 'Départ', result: 'preserved' }
+]
+Seed complete: 1 organization, 2 departments, 1 location, 5 categories.
+
+> harnois@0.0.0 db:seed:demo
+> node --conditions=react-server --import tsx prisma/seed-employees-demo.ts --confirm-demo
+
+Démonstration : 50 employés créés, 0 déjà présents.
+
+> harnois@0.0.0 db:seed:demo
+> node --conditions=react-server --import tsx prisma/seed-employees-demo.ts --confirm-demo
+
+Démonstration : 0 employés créés, 50 déjà présents.
+
+auth:invite-admin: sortie confidentielle supprimée ; code 0, présence vérifiée en base.
+
+Fixtures créées : TOTP v1, licence v2:primary, notification v1.
+
+> harnois@0.0.0 crypto:rotate
+> node --conditions=react-server --import tsx scripts/rotate-encryption-key.ts --batch-size 1 --max-batches 1
+
+Rotation cmxh8414300000jtbrve7fnwj vers fixture-next
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"ROTATE","category":"TOTP","totp":1,"licenses":0,"notifications":0}
+Rotation interrompue ; reprendre avec --resume cmxh8414300000jtbrve7fnwj. Conserver toutes les clés de lecture.
+
+> harnois@0.0.0 crypto:rotate
+> node --conditions=react-server --import tsx scripts/rotate-encryption-key.ts --resume cmxh8414300000jtbrve7fnwj --batch-size 1
+
+Rotation cmxh8414300000jtbrve7fnwj vers fixture-next
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"ROTATE","category":"LICENSE","totp":1,"licenses":0,"notifications":0}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"ROTATE","category":"LICENSE","totp":1,"licenses":1,"notifications":0}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"ROTATE","category":"NOTIFICATION","totp":1,"licenses":1,"notifications":0}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"ROTATE","category":"NOTIFICATION","totp":1,"licenses":1,"notifications":1}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"ROTATE","category":"NOTIFICATION","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"TOTP","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"TOTP","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"LICENSE","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"LICENSE","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"NOTIFICATION","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"NOTIFICATION","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"VERIFY","category":"NOTIFICATION","totp":1,"licenses":1,"notifications":2}
+{"id":"cmxh8414300000jtbrve7fnwj","phase":"COMPLETE","category":"TOTP","totp":1,"licenses":1,"notifications":2}
+
+Trois catégories lisibles avec la nouvelle clé seule ; identifiant inconnu et chiffré altéré refusés.
+
+> harnois@0.0.0 auth:reset-mfa
+> node --conditions=react-server --import tsx scripts/reset-mfa.ts --email phase12-cli@example.invalid
+
+Cette opération supprime les facteurs et codes de secours, révoque toutes les sessions et avertit l’utilisateur.
+Tapez REINITIALISER pour confirmer : Double authentification réinitialisée ; toutes les sessions sont révoquées. Vérifiez l’audit MFA_NOTIFICATION_FAILED si l’email n’est pas reçu.
+
+Réinitialisation MFA confirmée : facteur supprimé, sessions révoquées, notification durable créée.
+
+> harnois@0.0.0 db:seed:checklists
+> node --conditions=react-server --import tsx prisma/seed-checklists.ts
+
+[
+  { name: 'Arrivée', result: 'preserved' },
+  { name: 'Départ', result: 'preserved' }
+]
+
+> harnois@0.0.0 checklists:scan-overdue
+> node --conditions=react-server --import tsx scripts/scan-checklist-overdue.ts
+
+{ examined: 0, emitted: 0 }
+
+> harnois@0.0.0 tasks:run
+> node --conditions=react-server --import tsx scripts/run-task.ts storage-cleanup
+
+storage-cleanup: SUCCEEDED

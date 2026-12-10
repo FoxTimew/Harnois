@@ -1,0 +1,32 @@
+{
+  "phase": "before",
+  "name": "app",
+  "image": "harnois-phase12-03:latest",
+  "id": "sha256:ef07adcea764eb5bd6d668f10545453597be0ecf750d9205bb0c075bcac2a9e2",
+  "bytes": 471006045,
+  "created": "2026-12-10T06:58:37.68091251Z",
+  "scanner": {
+    "Version": "0.76.2"
+  },
+  "os": {
+    "Family": "debian",
+    "Name": "12.13"
+  },
+  "counts": {
+    "CRITICAL": 6,
+    "HIGH": 38,
+    "MEDIUM": 149,
+    "LOW": 108,
+    "UNKNOWN": 21
+  },
+  "byTarget": {
+    "debian": {
+      "HIGH": 38,
+      "LOW": 108,
+      "MEDIUM": 149,
+      "UNKNOWN": 21,
+      "CRITICAL": 6
+    }
+  },
+  "findingsSha256": "c05964fda5d3ca5a186e7e683ffba652ff61e7e78c8ff7ee9a0adba54fba2074"
+}

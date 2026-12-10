@@ -1,0 +1,8 @@
+Harnois
+
+Facteur de sécurité ajouté
+Date : 10 déc. 2026, 08:14
+Si vous n’êtes pas à l’origine de cette opération, contactez votre administrateur et changez votre mot de passe.
+
+Ouvrir : http://localhost:3041/profile/security
+Préférences : http://localhost:3041/profile/notifications

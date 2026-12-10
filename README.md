@@ -16,7 +16,7 @@ en plus de lint, test et build. La configuration Vitest reste séquentielle.
 
 ## Prérequis
 
-- Node.js **24.x** et npm (développement vérifié avec Node 24.13.1, npm 11.8.0).
+- Node.js **24.x** et npm (images Docker : Node 24.22.3, npm d'outillage 11.21.3).
 - Docker Engine / Docker Desktop avec Docker Compose v2 ou ultérieur.
 - Git. Le client PostgreSQL local n'est pas nécessaire : `psql` est inclus dans le conteneur.
 - Ports locaux disponibles : 5433 (PostgreSQL), 1025/8025 (Mailpit), 3000 (Next.js).
@@ -276,7 +276,9 @@ Préférences dans `/profile/notifications`, exploitation ADMIN dans
 ### Image applicative et commandes de production
 
 App et worker exécutent uniquement Node ; npm, npx et corepack sont retirés de
-l’image finale. Le healthcheck utilise également Node. Les commandes npm indiquées
+l’image finale, désormais construite sur distroless sans aucune couche npm.
+Le healthcheck utilise également Node. Maintenance et audit des bases :
+[EXPLOITATION.md](docs/EXPLOITATION.md). Les commandes npm indiquées
 pour `docker compose` sans `-f compose.prod.yml` concernent le développement.
 En production, toute commande d’administration passe par migrate, qui conserve npm :
 
