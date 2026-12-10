@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { buildSync } from "esbuild";
 import { ServiceError } from "@/server/services/errors";
 import {
   errorDiagnostic,
@@ -7,6 +11,44 @@ import {
 } from "@/server/operations/diagnostics";
 
 describe("bounded error diagnostics", () => {
+  it("maps compiled frames even when a framework replaces Error.prepareStackTrace", () => {
+    const directory = mkdtempSync(path.join(tmpdir(), "harnois-source-map-"));
+    try {
+      const output = path.join(directory, "probe.cjs");
+      buildSync({
+        stdin: {
+          contents: `import { errorDiagnostic } from "./src/server/operations/diagnostics";
+Error.prepareStackTrace = (error, sites) => error.name + "\\n" + sites.map(site => "    at " + site.toString()).join("\\n");
+function deliberateFailure() { return new Error("message excluded"); }
+process.stdout.write(JSON.stringify(errorDiagnostic(deliberateFailure(), false)));`,
+          resolveDir: process.cwd(),
+          sourcefile: "tests/source-map-probe.ts",
+          loader: "ts",
+        },
+        outfile: output,
+        bundle: true,
+        platform: "node",
+        sourcemap: "linked",
+      });
+      const child = spawnSync(
+        process.execPath,
+        ["--enable-source-maps", output],
+        {
+          encoding: "utf8",
+          timeout: 12000,
+        },
+      );
+      expect(child.status, child.stderr).toBe(0);
+      const result = JSON.parse(child.stdout);
+      expect(result.stack[0]).toMatchObject({
+        file: "tests/source-map-probe.ts",
+        line: 3,
+      });
+      expect(result.message).toBeUndefined();
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
   it("retains Prisma class names and the original S3 code after translation", () => {
     expect(
       errorDiagnostic(Object.assign(new Error(), { code: "23505" }), false)

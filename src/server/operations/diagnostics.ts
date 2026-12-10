@@ -1,4 +1,5 @@
 import path from "node:path";
+import { findSourceMap } from "node:module";
 
 /** Best effort only: debug messages can still contain names or unrecognised personal data. */
 export function redactErrorMessage(input: string) {
@@ -79,6 +80,18 @@ function frames(stack: unknown): Frame[] {
     const match = /^\s+at (?:(.+?) \()?(.+?):(\d+):(\d+)\)?$/.exec(line);
     if (!match) continue;
     let file = match[2].replace(/^file:\/\//, "").replaceAll("\\", "/");
+    let lineNumber = Number(match[3]),
+      column = Number(match[4]),
+      fn = match[1];
+    // Next installs an unsourcemapped Error.prepareStackTrace. Consult Node's in-process
+    // source-map cache explicitly instead of overriding Next's formatter or reading arbitrary files.
+    const origin = findSourceMap(file)?.findOrigin(lineNumber, column);
+    if (origin && "fileName" in origin) {
+      file = origin.fileName.replace(/^file:\/\//, "").replaceAll("\\", "/");
+      lineNumber = origin.lineNumber;
+      column = origin.columnNumber;
+      fn = origin.name || fn;
+    }
     const cwd = process.cwd().replaceAll("\\", "/");
     if (file.startsWith(cwd + "/")) file = file.slice(cwd.length + 1);
     else if (!file.startsWith("node:")) {
@@ -96,11 +109,10 @@ function frames(stack: unknown): Frame[] {
       /[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:\d{1,3}\.){3}\d{1,3}\b/i.test(file)
     )
       continue;
-    const fn = match[1];
     result.push({
       file,
-      line: Number(match[3]),
-      column: Number(match[4]),
+      line: lineNumber,
+      column,
       ...(fn &&
       fn.length <= 120 &&
       /^(?:async |new )?[\w.$<>]+(?: \[as [\w$]+\])?$/.test(fn)

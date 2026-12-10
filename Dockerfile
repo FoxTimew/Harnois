@@ -68,6 +68,7 @@ FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+ENV NODE_OPTIONS=--enable-source-maps
 COPY --from=node-verifier /verified/node /usr/local/bin/node
 COPY --from=builder --chown=65532:65532 /app/.next/standalone ./
 USER 65532:65532
