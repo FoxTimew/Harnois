@@ -18,6 +18,9 @@ export function notificationText(payload: NotificationPayload) {
   const p = notificationPayloadSchema.parse(payload);
   return [
     eventLabels[p.event],
+    p.privacyCount !== undefined
+      ? `${p.privacyCount} dossier(s) à examiner. Aucun effacement automatique.`
+      : null,
     p.number ? `Ticket #${p.number}` : null,
     p.ticketType
       ? `Type : ${{ INCIDENT: "Incident", REQUEST: "Demande", QUESTION: "Question" }[p.ticketType]}`

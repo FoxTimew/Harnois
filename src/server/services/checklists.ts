@@ -1,4 +1,5 @@
 import "server-only";
+import { assertEmployeeVisible } from "@/server/privacy/access";
 import type {
   Prisma,
   PrismaClient,
@@ -41,6 +42,7 @@ export async function checklistLaunchOptions(db: PrismaClient, actor: Actor) {
       orderBy: { name: "asc" },
     }),
     employees: await db.employee.findMany({
+      where: { privacyState: "NORMAL" },
       select: { id: true, firstName: true, lastName: true, status: true },
       orderBy: [{ lastName: "asc" }, { id: "asc" }],
     }),
@@ -368,6 +370,7 @@ export async function mutateChecklist(
       });
       assertVersion(row, data.version);
       if (!row) throw new ServiceError("NOT_FOUND", 404);
+      await assertEmployeeVisible(tx, row.employeeId);
       if (data.operation === "reopen") {
         await serviceAccess(tx, actor, {
           action: "checklists:reopen",
@@ -510,18 +513,61 @@ export async function checklistDetail(
             orderBy: [{ position: "asc" }, { id: "asc" }],
             include: {
               assignee: {
-                select: { id: true, name: true, isActive: true, role: true },
+                select: {
+                  id: true,
+                  name: true,
+                  isActive: true,
+                  role: true,
+                  erasedAt: true,
+                },
               },
-              doneBy: { select: { name: true } },
+              doneBy: { select: { name: true, erasedAt: true } },
             },
           },
           events: {
             orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-            include: { actor: { select: { name: true } } },
+            include: { actor: { select: { name: true, erasedAt: true } } },
           },
         },
       });
       if (!row) throw new ServiceError("NOT_FOUND", 404);
+      await assertEmployeeVisible(tx, row.employeeId);
+      const hidden = new Set(
+        (
+          await tx.privacyOperationItem.findMany({
+            where: {
+              kind: { in: ["ChecklistItem", "ChecklistEvent"] },
+              entityId: {
+                in: [
+                  ...row.items.map((i) => i.id),
+                  ...row.events.map((e) => e.id),
+                ],
+              },
+            },
+            select: { entityId: true },
+          })
+        ).map((i) => i.entityId),
+      );
+      const person = <T extends { name: string; erasedAt: Date | null }>(
+        u: T | null,
+      ): T | null => (u?.erasedAt ? { ...u, name: "Dossier effacé" } : u);
+      for (const i of row.items) {
+        i.assignee = person(i.assignee);
+        i.doneBy = person(i.doneBy);
+        if (hidden.has(i.id)) {
+          i.label = "Tâche archivée";
+          i.description = null;
+          i.comment = null;
+          i.actionEvidence = null;
+        }
+      }
+      for (const e of row.events) {
+        e.actor = person(e.actor);
+        if (hidden.has(e.id)) {
+          e.message = null;
+          e.metadata = {};
+        }
+      }
       const state = await employeeActionState(tx, row.employeeId),
         today = todayInParis();
       const items = row.items.map((i) => {

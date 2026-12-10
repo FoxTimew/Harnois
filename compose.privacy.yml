@@ -1,0 +1,45 @@
+# Optional production overlay. Configure private host paths before enabling erasure.
+# The mirror must be a mounted independent/off-server filesystem, never another local directory.
+services:
+  app:
+    environment: &privacy-environment
+      PRIVACY_LEDGER_DIR: /run/harnois/privacy/ledger
+      PRIVACY_LEDGER_MIRROR_DIR: /run/harnois/privacy/mirror
+      PRIVACY_LEDGER_KEY_PATH: /run/harnois/privacy/key
+    volumes:
+      - type: bind
+        source: ${PRIVACY_LEDGER_HOST_DIR:?Private ledger directory required}
+        target: /run/harnois/privacy/ledger
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${PRIVACY_LEDGER_MIRROR_HOST_DIR:?Independent mounted mirror required}
+        target: /run/harnois/privacy/mirror
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${PRIVACY_LEDGER_KEY_HOST_PATH:?Private ledger signing key required}
+        target: /run/harnois/privacy/key
+        read_only: true
+        bind: { create_host_path: false }
+  worker:
+    environment: *privacy-environment
+    volumes: &privacy-volumes
+      - type: bind
+        source: ${PRIVACY_LEDGER_HOST_DIR:?Private ledger directory required}
+        target: /run/harnois/privacy/ledger
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${PRIVACY_LEDGER_MIRROR_HOST_DIR:?Independent mounted mirror required}
+        target: /run/harnois/privacy/mirror
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${PRIVACY_LEDGER_KEY_HOST_PATH:?Private ledger signing key required}
+        target: /run/harnois/privacy/key
+        read_only: true
+        bind: { create_host_path: false }
+  migrate:
+    # Match the runtime UID for the shared private ledger; npm administrative tools remain available.
+    user: "65532:65532"
+    environment: *privacy-environment
+    volumes: *privacy-volumes

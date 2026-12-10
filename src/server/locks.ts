@@ -1,5 +1,6 @@
 import "server-only";
 import { Prisma } from "@/generated/prisma/client";
+import { assertEmployeeWritable } from "@/server/privacy/access";
 
 /** Global order: administrators -> staff -> inventory (when needed) -> sorted users
  * -> references -> employees -> checklists -> subscriptions -> accounts -> equipment
@@ -21,6 +22,7 @@ export async function lockEmployeeChecklists(
 ) {
   const ids = [...new Set(employeeIds)].sort();
   if (!ids.length) return;
+  await assertEmployeeWritable(tx, ids);
   await tx.$queryRaw(
     Prisma.sql`SELECT id FROM "Employee" WHERE id IN (${Prisma.join(ids)}) ORDER BY id FOR UPDATE`,
   );

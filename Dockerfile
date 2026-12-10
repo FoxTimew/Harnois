@@ -55,7 +55,7 @@ COPY --chown=node:node scripts/invite-admin.ts ./scripts/invite-admin.ts
 COPY --chown=node:node scripts/reset-mfa.ts ./scripts/reset-mfa.ts
 COPY --chown=node:node scripts/scan-checklist-overdue.ts ./scripts/scan-checklist-overdue.ts
 COPY --chown=node:node scripts/run-task.ts scripts/rotate-encryption-key.ts ./scripts/
-COPY --chown=node:node scripts/operations.ts ./scripts/
+COPY --chown=node:node scripts/operations.ts scripts/privacy-erasure.ts ./scripts/
 COPY --from=builder --chown=node:node /app/src ./src
 USER node
 ENTRYPOINT ["node", "node_modules/prisma/build/index.js"]

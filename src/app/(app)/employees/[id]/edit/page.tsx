@@ -3,7 +3,7 @@ import { employeeLicenses } from "@/server/services/licenses";
 import { employeeAccounts } from "@/server/services/account-accesses";
 import { DepartureChecklist } from "@/components/software/departure-checklist";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
 import { employeeOptions, employeeDetail } from "@/server/services/employees";
@@ -27,6 +27,8 @@ export default async function EditEmployeePage({
     row = await employeeDetail(getDb(), actor, id);
   } catch (error) {
     if (error instanceof ServiceError && error.status === 404) notFound();
+    if (error instanceof ServiceError && error.status === 403)
+      redirect("/forbidden");
     throw error;
   }
   const [options, initialMfa] = await Promise.all([

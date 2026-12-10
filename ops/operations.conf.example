@@ -11,6 +11,8 @@ HARNOIS_STATE_DIR=/var/lib/harnois-operations
 HARNOIS_RESTORE_DIR=/var/lib/harnois-restore
 RESTIC_ENV_FILE=/etc/harnois/restic.env
 ERASURE_LEDGER_DIR=/var/lib/harnois-erasure-ledger
-# Obligatoire dès que le registre contient des fichiers : hook root:root 0700,
-# copie chiffrée hors serveur indépendante du snapshot restic, sortie non publiée.
-# ERASURE_LEDGER_COPY_HOOK=/etc/harnois/copy-erasure-ledger
+# Après activation de compose.privacy.yml, ce chemin doit désigner le registre
+# primaire monté dans les conteneurs. Le worker exige une seconde copie indépendante.
+# Pour restaurer : récupérer le head.json le plus récent sur la copie HORS serveur,
+# avec propriétaire root:root et mode 0600. Ne pas prendre celui du snapshot.
+# ERASURE_LEDGER_CHECKPOINT_FILE=/etc/harnois/erasure-latest-head.json

@@ -94,6 +94,9 @@ remove_work() {
 operation_cli() {
   compose --profile tools run --rm --no-deps --entrypoint node migrate --conditions=react-server --import tsx scripts/operations.ts "$@"
 }
+privacy_cli() {
+  compose --profile tools run --rm --no-deps -T --entrypoint node migrate --conditions=react-server --import tsx scripts/privacy-erasure.ts "$@"
+}
 dump_database() {
   # Variables belong to the container, not the host shell.
   # shellcheck disable=SC2016

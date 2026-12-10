@@ -2,6 +2,21 @@
 
 ## Fait
 
+### Phase 12 — PR 6 : effacement des données identifiantes
+
+- PR #19 passée en Ready for review et mergée sur autorisation explicite ; branche
+  `feat/12-privacy-erasure` depuis `d2941e8`. Revue ADMIN avec preuve récente,
+  blocages métier, confirmation irréversible, traitement par lots et archive restreinte.
+- Registre minimal signé, deux copies durables avant suppression ; reprise et
+  rejeu courant obligatoires après restauration. Fichiers supprimés après commit,
+  état terminé seulement après vérification d'absence S3.
+- Migrations `privacy_erasure` et `privacy_erasure_lookup` ; second migrate dev
+  sans dérive, six index partiels et deux CHECK conservés. Aucun changement de stack.
+- Validation : 1 158 tests, 12 parcours navigateur à 375/1280 px, vrai worker et
+  SeaweedFS, sauvegarde SFTP puis restauration de 50 tables/4 objets sur volumes
+  vierges et rejeu. Checkpoint altéré : réouverture refusée. Compaction testée sans
+  promesse d'effacement matériel. Détails : [PHASE12-06-VALIDATION.md](PHASE12-06-VALIDATION.md).
+
 ### Phase 12 — PR 5 : notice, export et conservation
 
 - PR #18 passée en Ready for review et mergée sur autorisation explicite ; branche
@@ -477,6 +492,10 @@
 
 ## Décisions
 
+- PR 6 : miroir POSIX synchrone hors serveur obligatoire pour activer l'effacement ;
+  clé indépendante détenue par le propriétaire. L'archive conserve des données
+  personnelles structurées et n'est pas présentée comme anonyme.
+
 - PR 5 : seules les capacités `privacy:export` et `privacy:retention` ADMIN
   ouvrent les opérations de confidentialité. Les textes tiers nécessitent une
   décision explicite ; les copies de fichiers restent séparées. Refus complet
@@ -718,6 +737,15 @@
 
 ## Points ouverts
 
+- PR 6 : installer et éprouver le montage indépendant du registre en production,
+  sa durabilité et ses pannes réseau. Le laboratoire utilise des volumes distincts
+  sur le même ordinateur. Répéter séparément une restauration interversions d'un
+  snapshot antérieur au schéma de confidentialité avant toute réouverture.
+- PR 6 : les mentions libres hors relations connues requièrent un contrôle ADMIN ;
+  prévoir un traitement ciblé validé lorsqu'un parcours existant ne permet pas
+  leur correction. Ni la compaction ni l'effacement applicatif ne garantissent
+  l'effacement physique des disques et sauvegardes.
+
 - PR 5 : le propriétaire doit compléter la notice, la monter en lecture seule
   et fixer `PRIVACY_NOTICE_PATH`. Vérifier les durées selon les obligations de
   l'installation et examiner les archives ; aucun avis de conformité juridique
@@ -887,9 +915,8 @@
 
 ## Plus tard
 
-- Phase 12, PR 6 : effacement des identifiants, archives restreintes après
-  effacement et registre de réapplication après restauration. Les décisions
-  « Soumettre à une future revue d'effacement » de PR 5 ne modifient aucune donnée.
+- Répéter l'exercice d'effacement/restauration sur l'infrastructure hors serveur
+  de l'installation et sur un snapshot antérieur au schéma de confidentialité.
 
 - Phase 11 : mesurer la croissance du registre anti-doublon et des notifications
   non lues/échouées ; aucune purge automatique de ces données sans politique validée.

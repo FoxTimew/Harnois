@@ -1,4 +1,7 @@
 import "server-only";
+import { getServerEnv } from "@/server/env";
+import { monthsBefore } from "@/server/privacy/retention";
+import { enqueue } from "@/server/notifications/enqueue";
 import { Prisma } from "@/generated/prisma/client";
 import { todayInParis } from "@/lib/date-only";
 import { effectiveSubscriptionStatus } from "@/lib/subscription-status";
@@ -25,6 +28,45 @@ export async function runTaskBatch(
 ) {
   const today = todayInParis(now),
     after = cursor ?? "";
+  if (name === "privacy-candidates") {
+    const count = await tx.employee.count({
+      where: {
+        status: "LEFT",
+        privacyState: "NORMAL",
+        endDate: {
+          lte: new Date(
+            todayInParis(
+              monthsBefore(now, getServerEnv().PRIVACY_ERASURE_AFTER_MONTHS),
+            ) + "T00:00:00Z",
+          ),
+        },
+      },
+    });
+    if (!count) return { cursor: null, done: true };
+    const users = await tx.user.findMany({
+      where: {
+        id: { gt: after },
+        role: "ADMIN",
+        isActive: true,
+        erasedAt: null,
+      },
+      orderBy: { id: "asc" },
+      take: 50,
+      select: { id: true },
+    });
+    for (const user of users)
+      await enqueue(tx, {
+        key: `privacy-review:${today}`,
+        channel: "IN_APP",
+        userId: user.id,
+        payload: {
+          event: "PRIVACY_REVIEW",
+          at: now.toISOString(),
+          privacyCount: count,
+        },
+      });
+    return { cursor: users.at(-1)?.id ?? null, done: users.length < 50 };
+  }
   if (name === "purge-audit") return purgeRetentionBatch(tx, "audit", now);
   if (name === "purge-notifications")
     return purgeRetentionBatch(tx, "notifications", now);

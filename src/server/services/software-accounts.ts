@@ -1,4 +1,5 @@
 import "server-only";
+import { assertItemVisible, publicPerson } from "@/server/privacy/access";
 import { normalizeSearch, escapeSearchPattern } from "@/lib/search-text";
 import { type PrismaClient, Prisma } from "@/generated/prisma/client";
 import {
@@ -34,6 +35,7 @@ const select = {
   updatedAt: true,
   software: { select: { id: true, name: true } },
   accesses: {
+    where: { employee: { privacyState: "NORMAL" } },
     select: {
       id: true,
       employeeId: true,
@@ -54,6 +56,8 @@ function dto(r: Row, reasons: string[]) {
     lastReviewedAt: r.lastReviewedAt?.toISOString() ?? null,
     accesses: r.accesses.map((a) => ({
       ...a,
+      employee: publicPerson(a.employee),
+      role: a.employee.privacyState === "NORMAL" ? a.role : null,
       grantedAt: a.grantedAt.toISOString(),
       revokedAt: a.revokedAt?.toISOString() ?? null,
     })),
@@ -80,7 +84,7 @@ async function rows(
       : q.reviewReason === "SHARED_NO_MFA"
         ? review.shared
         : review.overdue;
-  const where = Prisma.sql`${review.scope}
+  const where = Prisma.sql`${review.scope} AND NOT EXISTS(SELECT 1 FROM "PrivacyOperationItem" pi WHERE pi.kind='SoftwareAccount' AND pi."entityId"=a.id)
     ${q.softwareId ? Prisma.sql`AND a."softwareId"=${q.softwareId}` : Prisma.empty}
     ${q.q ? Prisma.sql`AND (a."searchText" LIKE ${"%" + escapeSearchPattern(q.q) + "%"} OR sw."searchText" LIKE ${"%" + escapeSearchPattern(q.q) + "%"})` : Prisma.empty}
     ${q.status ? Prisma.sql`AND a.status::text=${q.status}` : Prisma.empty}
@@ -133,6 +137,7 @@ export async function softwareAccountDetail(
   id: string,
 ) {
   await serviceAccess(db, actor, { action: "read", resource: "accounts" });
+  await assertItemVisible(db, "SoftwareAccount", id);
   const row = await db.softwareAccount.findUnique({ where: { id }, select });
   if (!row) throw new ServiceError("NOT_FOUND", 404);
   const review = accountReviewSql(todayInParis());
@@ -152,6 +157,7 @@ export async function mutateSoftwareAccount(
     actor,
     { action: data.id ? "update" : "create", resource: "accounts" },
     async (tx) => {
+      if (data.id) await assertItemVisible(tx, "SoftwareAccount", data.id);
       if (data.id)
         await tx.$queryRaw`SELECT "id" FROM "SoftwareAccount" WHERE "id"=${data.id} FOR UPDATE`;
       const old = data.id
@@ -212,6 +218,7 @@ export async function reviewSoftwareAccount(
     actor,
     { action: "accounts:review", resource: "accounts" },
     async (tx) => {
+      await assertItemVisible(tx, "SoftwareAccount", id);
       const row = await tx.softwareAccount.findUnique({
         where: { id },
         select: { status: true },

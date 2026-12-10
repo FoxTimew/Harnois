@@ -47,6 +47,8 @@ export async function equipmentCertificate(
       if (assignments.length !== data.assignmentIds.length)
         throw new ServiceError("NOT_FOUND", 404);
       const employee = assignments[0].employee;
+      if (employee.privacyState !== "NORMAL")
+        throw new ServiceError("PRIVACY_ARCHIVED", 403);
       if (!employee.organization)
         throw new ServiceError("ORGANIZATION_REQUIRED");
       if (assignments.some((a) => a.employeeId !== employee.id))

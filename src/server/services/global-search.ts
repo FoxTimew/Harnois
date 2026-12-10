@@ -24,7 +24,7 @@ export async function globalSearch(
   const clauses: Prisma.Sql[] = [];
   if (own || can(user, "read", "employees"))
     clauses.push(
-      Prisma.sql`(SELECT 'employees' AS type,e.id,e."firstName" || ' ' || e."lastName" AS label,e."jobTitle" AS detail,'/employees/' || e.id AS href,false AS exact FROM "Employee" e WHERE e."searchText" LIKE ${pattern} ${own ? Prisma.sql`AND e.id=${employeeId}` : Prisma.empty} ORDER BY e."lastName",e."firstName",e.id LIMIT 5)`,
+      Prisma.sql`(SELECT 'employees' AS type,e.id,e."firstName" || ' ' || e."lastName" AS label,e."jobTitle" AS detail,'/employees/' || e.id AS href,false AS exact FROM "Employee" e WHERE e."privacyState"='NORMAL' AND e."searchText" LIKE ${pattern} ${own ? Prisma.sql`AND e.id=${employeeId}` : Prisma.empty} ORDER BY e."lastName",e."firstName",e.id LIMIT 5)`,
     );
   if (own || can(user, "read", "equipment")) {
     const number = /^\d{1,9}$/.test(q) ? Number(q) : null;
@@ -40,7 +40,7 @@ export async function globalSearch(
     );
   if (own || can(user, "read", "accounts"))
     clauses.push(
-      Prisma.sql`(SELECT 'accounts' AS type,a.id,a.identifier AS label,sw.name AS detail,${own ? Prisma.sql`'/my-space?accountId='` : Prisma.sql`'/accounts/'`} || a.id AS href,false AS exact FROM "SoftwareAccount" a JOIN "Software" sw ON sw.id=a."softwareId" WHERE (a."searchText" LIKE ${pattern} OR sw."searchText" LIKE ${pattern}) ${own ? Prisma.sql`AND EXISTS(SELECT 1 FROM "AccountAccess" ac WHERE ac."accountId"=a.id AND ac."employeeId"=${employeeId} AND ac."revokedAt" IS NULL)` : Prisma.empty} ORDER BY sw.name,a.identifier,a.id LIMIT 5)`,
+      Prisma.sql`(SELECT 'accounts' AS type,a.id,a.identifier AS label,sw.name AS detail,${own ? Prisma.sql`'/my-space?accountId='` : Prisma.sql`'/accounts/'`} || a.id AS href,false AS exact FROM "SoftwareAccount" a JOIN "Software" sw ON sw.id=a."softwareId" WHERE NOT EXISTS(SELECT 1 FROM "PrivacyOperationItem" pi WHERE pi.kind='SoftwareAccount' AND pi."entityId"=a.id) AND (a."searchText" LIKE ${pattern} OR sw."searchText" LIKE ${pattern}) ${own ? Prisma.sql`AND EXISTS(SELECT 1 FROM "AccountAccess" ac WHERE ac."accountId"=a.id AND ac."employeeId"=${employeeId} AND ac."revokedAt" IS NULL)` : Prisma.empty} ORDER BY sw.name,a.identifier,a.id LIMIT 5)`,
     );
   if (can(user, "read", "invoices"))
     clauses.push(
@@ -49,7 +49,7 @@ export async function globalSearch(
   if (own || can(user, "read", "tickets")) {
     const number = /^#?\d{1,9}$/.test(q) ? Number(q.replace("#", "")) : null;
     clauses.push(
-      Prisma.sql`(SELECT 'tickets' AS type,t.id,'#' || t.number || ' · ' || t.title AS label,NULL::text AS detail,'/tickets/' || t.id AS href,COALESCE(t.number=${number},false) AS exact FROM "Ticket" t WHERE (t."searchText" LIKE ${pattern} OR t.number=${number}) ${own ? Prisma.sql`AND t."requesterId"=${employeeId}` : Prisma.empty} ORDER BY exact DESC,t."createdAt" DESC,t.id LIMIT 5)`,
+      Prisma.sql`(SELECT 'tickets' AS type,t.id,'#' || t.number || ' · ' || t.title AS label,NULL::text AS detail,'/tickets/' || t.id AS href,COALESCE(t.number=${number},false) AS exact FROM "Ticket" t WHERE EXISTS(SELECT 1 FROM "Employee" pe WHERE pe.id=t."requesterId" AND pe."privacyState"='NORMAL') AND (t."searchText" LIKE ${pattern} OR t.number=${number}) ${own ? Prisma.sql`AND t."requesterId"=${employeeId}` : Prisma.empty} ORDER BY exact DESC,t."createdAt" DESC,t.id LIMIT 5)`,
     );
   }
   if (!clauses.length) return { results: [], exactHref: null };

@@ -54,6 +54,15 @@ const serverEnvSchema = z
       .default(90),
     LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
     PRIVACY_NOTICE_PATH: optionalString,
+    PRIVACY_ERASURE_AFTER_MONTHS: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(1200)
+      .default(24),
+    PRIVACY_LEDGER_DIR: optionalString,
+    PRIVACY_LEDGER_MIRROR_DIR: optionalString,
+    PRIVACY_LEDGER_KEY_PATH: optionalString,
     AUDIT_RETENTION_MONTHS: z.coerce.number().int().min(1).max(120).default(12),
     NOTIFICATION_UNREAD_RETENTION_MONTHS: z.coerce
       .number()

@@ -17,6 +17,10 @@ import { ticketEventSchemas } from "@/lib/ticket-events";
 import { log } from "@/server/operations/log";
 
 const securityActions = [
+  "PRIVACY_ERASURE_REVIEWED",
+  "PRIVACY_ERASURE_CONFIRMED",
+  "PRIVACY_ERASURE_COMPLETED",
+  "PRIVACY_ERASURE_REPLAYED",
   "PRIVACY_EXPORT_REVIEWED",
   "PRIVACY_EXPORTED",
   "PRIVACY_RETENTION_DECIDED",
@@ -218,6 +222,18 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  PRIVACY_ERASURE_REVIEWED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_ERASURE_CONFIRMED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_ERASURE_COMPLETED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
+  PRIVACY_ERASURE_REPLAYED: z
+    .object({ count: z.number().int().nonnegative() })
+    .strict(),
   PRIVACY_EXPORT_REVIEWED: z
     .object({ reviewCount: z.number().int().nonnegative() })
     .strict(),
@@ -662,6 +678,7 @@ export function writeAudit(
     entityType:
       | "Retention"
       | "RetentionHold"
+      | "PrivacyOperation"
       | "EncryptionRotation"
       | "User"
       | "Invitation"
@@ -765,7 +782,17 @@ export async function listAudit(
         action: "read",
         resource: { type: "audit", category: "business" },
       });
-      const where = scope(query, user.role === "ADMIN");
+      const where = {
+        ...scope(query, user.role === "ADMIN"),
+        id: {
+          notIn: (
+            await tx.privacyOperationItem.findMany({
+              where: { kind: "AuditLog" },
+              select: { entityId: true },
+            })
+          ).map((i) => i.entityId),
+        },
+      };
       const total = await tx.auditLog.count({ where });
       const rows = await tx.auditLog.findMany({
         where,
@@ -789,6 +816,12 @@ export async function auditDetail(
     action: "read",
     resource: { type: "audit", category: "business" },
   });
+  if (
+    await db.privacyOperationItem.count({
+      where: { kind: "AuditLog", entityId: id },
+    })
+  )
+    throw new ServiceError("PRIVACY_ARCHIVED", 403);
   const row = await db.auditLog.findFirst({
     where: {
       id,
@@ -814,7 +847,17 @@ export async function exportAudit(
         action: "audit:export",
         resource: { type: "audit", category: "business" },
       });
-      const where = scope(query, user.role === "ADMIN");
+      const where = {
+        ...scope(query, user.role === "ADMIN"),
+        id: {
+          notIn: (
+            await tx.privacyOperationItem.findMany({
+              where: { kind: "AuditLog" },
+              select: { entityId: true },
+            })
+          ).map((i) => i.entityId),
+        },
+      };
       const count = await tx.auditLog.count({ where });
       if (count > 10_000) throw new ServiceError("EXPORT_TOO_LARGE", 422);
       let csv =

@@ -1,5 +1,6 @@
 import { addCivilDays, todayInParis } from "@/lib/date-only";
 export const taskNames = [
+  "privacy-candidates",
   "expire-subscriptions",
   "close-tickets",
   "checklist-overdue",
@@ -11,6 +12,7 @@ export const taskNames = [
 ] as const;
 export type TaskName = (typeof taskNames)[number];
 const minutes: Record<TaskName, number> = {
+  "privacy-candidates": 60,
   "expire-subscriptions": 10,
   "close-tickets": 5,
   "checklist-overdue": 20,
@@ -74,6 +76,7 @@ export function taskSlot(
 }
 
 export const taskLabels: Record<TaskName, string> = {
+  "privacy-candidates": "Dossiers à examiner pour effacement",
   "expire-subscriptions": "Expiration des abonnements",
   "close-tickets": "Clôture des tickets résolus",
   "checklist-overdue": "Tâches de checklist en retard",

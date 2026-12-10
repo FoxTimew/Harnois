@@ -1,4 +1,5 @@
 import "server-only";
+import { assertEmployeeWritable } from "@/server/privacy/access";
 import { z } from "zod";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { retentionDecisionSchema } from "@/lib/privacy-validation";
@@ -9,6 +10,8 @@ import {
 } from "@/server/auth/service-access";
 import { lockStaff } from "@/server/locks";
 import { todayInParis, addCivilDays } from "@/lib/date-only";
+import { getServerEnv } from "@/server/env";
+import { monthsBefore } from "@/server/privacy/retention";
 import { writeAudit } from "./audit";
 import { ServiceError } from "./errors";
 export const retentionPermission = {
@@ -34,6 +37,8 @@ export async function listRetention(
         firstName: true,
         lastName: true,
         endDate: true,
+        privacyState: true,
+        privacyOperations: { select: { status: true } },
         retentionHolds: {
           orderBy: [{ createdAt: "desc" }, { id: "desc" }],
           take: 1,
@@ -60,6 +65,13 @@ export async function listRetention(
     holds,
     employees: employees.map((e) => ({
       ...e,
+      ageEligible:
+        e.privacyState === "NORMAL" &&
+        !!e.endDate &&
+        e.endDate.toISOString().slice(0, 10) <=
+          todayInParis(
+            monthsBefore(now, getServerEnv().PRIVACY_ERASURE_AFTER_MONTHS),
+          ),
       reviewRequired:
         !e.retentionHolds[0] ||
         e.retentionHolds[0].reviewDueAt.toISOString().slice(0, 10) <=
@@ -80,6 +92,7 @@ export async function decideRetention(
   return db.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('harnois:scheduler',0))`;
     await lockStaff(tx);
+    if (data.employeeId) await assertEmployeeWritable(tx, [data.employeeId]);
     await lockUsers(tx, [actor.userId]);
     await serviceAccess(tx, actor, retentionPermission, true);
     if (data.employeeId) {

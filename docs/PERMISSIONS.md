@@ -1,5 +1,13 @@
 # Permissions de Harnois
 
+Phase 12 PR 6 : `privacy:erase` et `privacy:archive` sont réservées à ADMIN.
+L'aperçu et la confirmation exigent une preuve récente, recontrôlée dans le service.
+Le suivi de traitement exige une session ADMIN complète. Les dossiers ERASING et
+ERASED sont exclus des listes, recherches et lectures ordinaires, même ADMIN ;
+l'archive se consulte dans le parcours explicite de confidentialité existant,
+dont les exports exigent une preuve récente. Aucune réactivation ni attribution
+n'est permise. Les contributions dans d'autres dossiers sont masquées dès confirmation.
+
 Phase 12 PR 5 : `privacy:export` et `privacy:retention` (ressource `privacy`)
 sont réservées à ADMIN actif, session complète. Préparation et téléchargements
 JSON/PDF/fichiers, ainsi que décisions de conservation : preuve récente exigée

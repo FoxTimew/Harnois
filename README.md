@@ -301,3 +301,10 @@ maintenance de l'application et du worker. Installation, destinations SFTP/S3,
 timer, secrets, restauration vérifiée et surveillance sont décrits dans
 [EXPLOITATION.md](docs/EXPLOITATION.md). Les mesures réelles de la PR d'exploitation
 sont regroupées dans [PHASE12-04-VALIDATION.md](docs/PHASE12-04-VALIDATION.md).
+
+L'effacement des données identifiantes exige un registre signé et un miroir
+synchrone hors serveur. Activer `compose.privacy.yml` selon
+[EXPLOITATION.md](docs/EXPLOITATION.md#registre-deffacement-et-restauration), puis
+suivre le [parcours ADMIN](docs/PRIVACY-ERASURE.md). La restauration rejoue le registre
+courant avant de rouvrir l'application. Les historiques conservés ne sont pas
+anonymes et restent sous accès restreint.

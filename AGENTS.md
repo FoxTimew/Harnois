@@ -116,6 +116,21 @@ en français ; code, variables, branches et commits en anglais.
 
 ## Sécurité
 
+- Confidentialité : `ERASING` et `ERASED` interdisent toute réactivation, nouvelle
+  attribution ou lecture ordinaire du dossier. Seul ADMIN utilise l'archive de
+  confidentialité. Ne pas appeler cette opération « anonymisation » : les faits,
+  dates et identifiants conservés restent des données personnelles.
+- Toute nouvelle table contenant des données d'une personne doit être évaluée dans
+  les collecteurs d'export et d'effacement, les gardes d'archive et le rejeu après
+  restauration. Les nouvelles contributions dans un dossier figé sont refusées.
+- Aucun effacement de contenu avant écriture durable du registre signé dans ses
+  deux emplacements ; aucun état COMPLETE avant DELETE et vérification d'absence
+  S3. Un registre inaccessible, incomplet ou altéré bloque l'opération.
+- Une restauration compare d'abord l'inventaire sauvegardé, puis rejoue le registre
+  courant indépendant (pas celui du snapshot). La réouverture exige le checkpoint
+  hors serveur actuel. Ne jamais ignorer une erreur de rejeu ou réactiver un écrivain
+  ancien qui ne connaît pas les états de confidentialité.
+
 - CSP de production : nonce serveur par document, scripts sans unsafe-inline ni
   unsafe-eval. Zod navigateur en mode jitless ; garder le nonce du document lors
   des rafraîchissements RSC. Les deux empreintes CSS Sonner (vide et contenu fixe)

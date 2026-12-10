@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
 import { userDetail } from "@/server/services/users";
@@ -26,6 +26,8 @@ export default async function UserPage({
     target = await userDetail(getDb(), actor, id);
   } catch (error) {
     if (error instanceof ServiceError && error.status === 404) notFound();
+    if (error instanceof ServiceError && error.status === 403)
+      redirect("/forbidden");
     throw error;
   }
   const [sessions, status] = await Promise.all([

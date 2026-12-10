@@ -1,4 +1,8 @@
 import "server-only";
+import {
+  assertEmployeeVisible,
+  assertEmployeeWritable,
+} from "@/server/privacy/access";
 import { randomUUID } from "node:crypto";
 import {
   Prisma,
@@ -71,6 +75,7 @@ const privateSelect = { phone: true, startDate: true, endDate: true } as const;
 export function employeeScope(query: EmployeeQuery): Prisma.EmployeeWhereInput {
   const search = normalizeSearch(query.q).replace(/[\\%_]/g, "\\$&");
   return {
+    privacyState: "NORMAL",
     ...(search ? { searchText: { contains: search } } : {}),
     ...(query.status ? { status: query.status } : {}),
     ...Object.fromEntries(
@@ -135,6 +140,7 @@ export async function employeeDetail(
   const id = recordId.parse(input);
   const { user } = await serviceAccess(db, actor);
   assertPermission(user, "read", { type: "employees", ownerEmployeeId: id });
+  await assertEmployeeVisible(db, id);
   const privateFields = user.role !== "TECHNICIAN";
   const row = await db.employee.findFirst({
     where: {
@@ -231,6 +237,13 @@ export async function validateEmployeeChanges(
   changes: EmployeeChange[],
   options: { immediateDepartureConfirmed: boolean; deactivateAccount: boolean },
 ) {
+  await assertEmployeeWritable(
+    tx,
+    changes.flatMap((c) => [
+      c.id,
+      ...(c.fields.managerId ? [c.fields.managerId] : []),
+    ]),
+  );
   const { user } = await serviceAccess(tx, actor, {
     action: "update",
     resource: "employees",

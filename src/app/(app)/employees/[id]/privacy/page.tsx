@@ -3,6 +3,7 @@ import { privacyPermission } from "@/server/services/privacy-export";
 import { PageHeading } from "@/components/layout/page-heading";
 import { ExportReview } from "@/components/privacy/export-review";
 import { MfaService } from "@/server/services/mfa";
+import { ErasureReview } from "@/components/privacy/erasure-review";
 export default async function EmployeePrivacyPage({
   params,
 }: {
@@ -24,6 +25,7 @@ export default async function EmployeePrivacyPage({
         description="Une copie JSON et un PDF issus du même périmètre revu."
       />
       <ExportReview employeeId={id} initialMfa={initialMfa} />
+      <ErasureReview employeeId={id} initialMfa={initialMfa} />
     </section>
   );
 }

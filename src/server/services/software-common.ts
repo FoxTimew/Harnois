@@ -65,6 +65,7 @@ export function exportLimit(rows: unknown[]) {
   if (rows.length > 10000) throw new ServiceError("EXPORT_LIMIT", 422);
 }
 export const personSelect = {
+  privacyState: true,
   id: true,
   firstName: true,
   lastName: true,

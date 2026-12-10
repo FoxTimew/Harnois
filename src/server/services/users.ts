@@ -1,4 +1,5 @@
 import "server-only";
+import { assertEmployeeWritable } from "@/server/privacy/access";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { userMutationSchema, recordId } from "@/lib/admin-validation";
 import { userQuerySchema } from "@/lib/table-query";
@@ -35,6 +36,7 @@ export async function listUsers(
     async (tx) => {
       await serviceAccess(tx, actor, { action: "read", resource: "users" });
       const where: Prisma.UserWhereInput = {
+        erasedAt: null,
         ...(query.q
           ? {
               OR: [
@@ -79,10 +81,15 @@ export async function userDetail(
 ) {
   const id = recordId.parse(input);
   await serviceAccess(db, actor, { action: "read", resource: "users" });
+  if (await db.user.count({ where: { id, erasedAt: { not: null } } }))
+    throw new ServiceError("PRIVACY_ARCHIVED", 403);
   const row = await db.user.findUnique({ where: { id }, select: userSelect });
   if (!row) throw new ServiceError("NOT_FOUND", 404);
   const employees = await db.employee.findMany({
-    where: { OR: [{ user: null }, { id: row.employeeId ?? "" }] },
+    where: {
+      privacyState: "NORMAL",
+      OR: [{ user: null }, { id: row.employeeId ?? "" }],
+    },
     select: { id: true, firstName: true, lastName: true },
     orderBy: [{ lastName: "asc" }, { id: "asc" }],
   });
@@ -131,6 +138,9 @@ export async function mutateUserInTransaction(
     throw new ServiceError("SELF_CHANGE_FORBIDDEN", 403);
   const target = await tx.user.findUnique({ where: { id: data.userId } });
   if (!target) throw new ServiceError("NOT_FOUND", 404);
+  if (target.erasedAt) throw new ServiceError("PRIVACY_ARCHIVED", 409);
+  if (data.operation === "employee" && data.employeeId)
+    await assertEmployeeWritable(tx, [data.employeeId]);
   if (
     target.role === "ADMIN" &&
     target.isActive &&

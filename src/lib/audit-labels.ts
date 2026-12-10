@@ -2,6 +2,11 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  PRIVACY_ERASURE_REVIEWED: "Aperçu d’effacement examiné",
+  PRIVACY_ERASURE_CONFIRMED: "Effacement des données identifiantes confirmé",
+  PRIVACY_ERASURE_COMPLETED:
+    "Effacement terminé, fichiers supprimés et vérifiés",
+  PRIVACY_ERASURE_REPLAYED: "Effacement rejoué après restauration",
   PRIVACY_EXPORT_REVIEWED: "Dossier préparé pour revue de confidentialité",
   PRIVACY_EXPORTED: "Export de données personnelles préparé",
   PRIVACY_RETENTION_DECIDED: "Décision de conservation enregistrée",
