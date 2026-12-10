@@ -9,6 +9,8 @@ await build({
   entryPoints: {
     worker: "src/server/worker/index.ts",
     task: "scripts/run-task.ts",
+    health: "scripts/healthcheck.ts",
+    "log-bootstrap": "scripts/log-bootstrap.ts",
   },
   outdir: output,
   outExtension: { ".js": ".mjs" },
@@ -38,7 +40,9 @@ await build({
   ],
 });
 const { fileList, warnings } = await nodeFileTrace(
-  [path.join(output, "worker.mjs"), path.join(output, "task.mjs")],
+  ["worker", "task", "health", "log-bootstrap"].map((name) =>
+    path.join(output, name + ".mjs"),
+  ),
   {
     base: root,
     conditions: ["node", "react-server"],

@@ -2,6 +2,8 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  OPERATIONS_RESTORE_PREPARED:
+    "Restauration : sessions révoquées et envois mis en attente de revue",
   ENCRYPTION_ROTATION_STARTED: "Rotation de chiffrement démarrée",
   ENCRYPTION_ROTATION_BATCH: "Lot de chiffrement migré",
   ENCRYPTION_ROTATION_COMPLETED: "Rotation de chiffrement terminée",

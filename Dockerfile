@@ -55,6 +55,7 @@ COPY --chown=node:node scripts/invite-admin.ts ./scripts/invite-admin.ts
 COPY --chown=node:node scripts/reset-mfa.ts ./scripts/reset-mfa.ts
 COPY --chown=node:node scripts/scan-checklist-overdue.ts ./scripts/scan-checklist-overdue.ts
 COPY --chown=node:node scripts/run-task.ts scripts/rotate-encryption-key.ts ./scripts/
+COPY --chown=node:node scripts/operations.ts ./scripts/
 COPY --from=builder --chown=node:node /app/src ./src
 USER node
 ENTRYPOINT ["node", "node_modules/prisma/build/index.js"]
@@ -72,5 +73,5 @@ COPY --from=builder --chown=65532:65532 /app/.next/standalone ./
 USER 65532:65532
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
-  CMD ["node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-CMD ["node", "server.js"]
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/api/health',{signal:AbortSignal.timeout(2000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+CMD ["node", "--import", "./.next/worker/log-bootstrap.mjs", "server.js"]

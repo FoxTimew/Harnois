@@ -10,6 +10,8 @@ import {
 } from "@/server/notifications/dispatch";
 import { runScheduledBatch } from "@/server/scheduler/runner";
 import { taskNames } from "@/server/scheduler/schedule";
+import { log } from "@/server/operations/log";
+import { writeWorkerIdentity } from "./identity";
 
 export async function runWorker() {
   const env = getServerEnv(),
@@ -25,6 +27,7 @@ export async function runWorker() {
   process.once("SIGTERM", stop);
   process.once("SIGINT", stop);
   await db.workerHeartbeat.create({ data: { id } });
+  await writeWorkerIdentity(id);
   const heartbeat = setInterval(() => {
     void db.workerHeartbeat
       .updateMany({
@@ -34,7 +37,7 @@ export async function runWorker() {
           state: stopping ? "DRAINING" : "RUNNING",
         },
       })
-      .catch(() => process.stderr.write("WORKER_HEARTBEAT_FAILED\n"));
+      .catch(() => log("error", "WORKER_HEARTBEAT_FAILED"));
   }, 30000);
   const drain = () => {
     void db.workerHeartbeat
@@ -45,7 +48,7 @@ export async function runWorker() {
       .catch(() => undefined);
   };
   controller.signal.addEventListener("abort", drain, { once: true });
-  process.stdout.write("WORKER_STARTED\n");
+  log("info", "WORKER_STARTED");
   try {
     while (!stopping) {
       try {
@@ -61,8 +64,15 @@ export async function runWorker() {
           if (stopping) break;
           await runScheduledBatch(db, task);
         }
+        if (!stopping) {
+          await db.workerHeartbeat.update({
+            where: { id },
+            data: { lastProgressAt: new Date() },
+          });
+          log("debug", "WORKER_CYCLE_COMPLETED");
+        }
       } catch {
-        process.stderr.write("WORKER_CYCLE_FAILED\n");
+        log("error", "WORKER_CYCLE_FAILED");
       }
       if (!stopping)
         await sleep(2000, undefined, { signal: controller.signal }).catch(
@@ -76,10 +86,10 @@ export async function runWorker() {
       data: { state: "STOPPED", lastSeenAt: new Date(), stoppedAt: new Date() },
     });
     await db.$disconnect();
-    process.stdout.write("WORKER_STOPPED\n");
+    log("info", "WORKER_STOPPED");
   }
 }
 runWorker().catch(() => {
-  process.stderr.write("WORKER_START_FAILED\n");
+  log("error", "WORKER_START_FAILED");
   process.exitCode = 1;
 });

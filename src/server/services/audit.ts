@@ -14,8 +14,10 @@ import {
 import { ServiceError } from "./errors";
 import { checklistEventMetadata } from "@/lib/checklist-events";
 import { ticketEventSchemas } from "@/lib/ticket-events";
+import { log } from "@/server/operations/log";
 
 const securityActions = [
+  "OPERATIONS_RESTORE_PREPARED",
   "ENCRYPTION_ROTATION_STARTED",
   "ENCRYPTION_ROTATION_BATCH",
   "ENCRYPTION_ROTATION_COMPLETED",
@@ -212,6 +214,12 @@ export function sanitizeAudit(
 const beforeAfter = (schema: z.ZodType) =>
   z.object({ before: schema, after: schema });
 const payloadSchemas: Partial<Record<AuditAction, z.ZodType>> = {
+  OPERATIONS_RESTORE_PREPARED: z
+    .object({
+      notifications: z.number().int().nonnegative(),
+      sessions: z.number().int().nonnegative(),
+    })
+    .strict(),
   ENCRYPTION_ROTATION_STARTED: z.object({ targetKeyId: z.string() }).strict(),
   ENCRYPTION_ROTATION_BATCH: z
     .object({
@@ -672,6 +680,9 @@ export function writeAudit(
     ...(input.method ? { method: input.method } : {}),
     ...(input.reason ? { reason: input.reason } : {}),
   };
+  // This trace records the attempt, not the surrounding transaction's commit.
+  // Never pass the audit input (identities and domain values) to operational logs.
+  log("info", "AUDIT_WRITE");
   return db.auditLog.create({
     data: {
       action: input.action,

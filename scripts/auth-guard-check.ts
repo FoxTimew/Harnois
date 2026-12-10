@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, posix } from "node:path";
 
 export const publicGuardExceptions = {
+  "src/app/api/health/route.ts": { GET: "liveness" },
   "src/app/api/auth/[...all]/route.ts": {
     GET: "handleAuthRequest",
     POST: "handleAuthRequest",
@@ -177,7 +178,9 @@ export function checkAuthGuards(sources: Map<string, string>) {
             ((publicDelegate === "handleAuthRequest" &&
               ref.module === "@/server/auth/http") ||
               (publicDelegate === "prepareInvitation" &&
-                ref.module === "@/server/auth/prepare-invitation"))
+                ref.module === "@/server/auth/prepare-invitation") ||
+              (publicDelegate === "liveness" &&
+                ref.module === "@/server/operations/health"))
           )
             found = true;
           // One reviewed local wrapper: download is also checked independently below.

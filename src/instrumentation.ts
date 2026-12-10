@@ -4,21 +4,23 @@ export async function register() {
     process.env.NEXT_PHASE !== "phase-production-build"
   ) {
     const { getServerEnv } = await import("./server/env");
+    const { log } = await import("./server/operations/log");
     try {
       const env = getServerEnv();
       if (env.TRUSTED_PROXY_IP_HEADER === "none") {
-        const { missingIpWarning } = await import("./server/auth/client-ip");
-        console.warn(missingIpWarning);
+        log("warn", "PROXY_IP_UNCONFIGURED");
       }
-    } catch (error) {
+      log("info", "SERVER_STARTED");
+    } catch {
       // Next can keep listening after a rejected instrumentation hook.
       // A bad configuration must terminate the server before accepting requests.
-      console.error(
-        error instanceof Error
-          ? error.message
-          : "Invalid server configuration.",
-      );
+      log("error", "SERVER_CONFIGURATION_INVALID");
       process.exit(1);
     }
   }
+}
+
+export async function onRequestError() {
+  const { log } = await import("./server/operations/log");
+  log("error", "REQUEST_FAILED");
 }

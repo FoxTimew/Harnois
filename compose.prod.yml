@@ -7,12 +7,15 @@ services:
       context: .
       target: runtime
     restart: unless-stopped
+    stop_grace_period: 60s
     networks: [default, storage]
     tmpfs:
       - /tmp/harnois-uploads:size=100663296,uid=65532,gid=65532,mode=0700,noexec,nosuid
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:?APP_PORT required}:3000"
     environment: &app-environment
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      WORKER_HEALTH_MAX_AGE_SECONDS: ${WORKER_HEALTH_MAX_AGE_SECONDS:-90}
       SMS_PROVIDER: ${SMS_PROVIDER:-none}
       NOTIFICATION_RETENTION_DAYS: ${NOTIFICATION_RETENTION_DAYS:-90}
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
@@ -57,6 +60,12 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    healthcheck:
+      test: ["CMD", "node", ".next/worker/health.mjs", "app"]
+      interval: 30s
+      timeout: 12s
+      start_period: 60s
+      retries: 3
 
   worker:
     image: *application-image
@@ -64,19 +73,33 @@ services:
       context: .
       target: runtime
     # Direct child of init: SIGTERM must reach Node, without npm's shell wrapper.
-    command: ["node", ".next/worker/worker.mjs"]
+    command:
+      [
+        "node",
+        "--import",
+        "./.next/worker/log-bootstrap.mjs",
+        ".next/worker/worker.mjs",
+      ]
     restart: unless-stopped
     init: true
     stop_grace_period: 60s
     networks: [default, storage]
-    environment: *app-environment
+    environment:
+      <<: *app-environment
+      HARNOIS_PROCESS: worker
+    tmpfs:
+      - /tmp/harnois-worker:size=1048576,uid=65532,gid=65532,mode=0700,noexec,nosuid
     depends_on:
       db:
         condition: service_healthy
       s3-bucket:
         condition: service_completed_successfully
     healthcheck:
-      disable: true
+      test: ["CMD", "node", ".next/worker/health.mjs", "worker"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
 
