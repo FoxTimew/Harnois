@@ -1,0 +1,315 @@
+{
+  "environment": "Disposable Docker Desktop laboratory; SFTP repository and separate ledger volumes on one host",
+  "fixtureCommit": "ae921be",
+  "backup": [
+    {
+      "timestamp": "2026-12-10T16:18:23.717707+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_APP",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 765
+    },
+    {
+      "timestamp": "2026-12-10T16:18:23.835605+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_WORKER",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 881
+    },
+    {
+      "timestamp": "2026-12-10T16:18:23.862338+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_WRITERS",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 910
+    },
+    {
+      "timestamp": "2026-12-10T16:18:26.219629+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "VERIFY_LEDGER_MIRRORS",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 2044
+    },
+    {
+      "timestamp": "2026-12-10T16:18:28.442813+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STORAGE_CLEANUP",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 2154
+    },
+    {
+      "timestamp": "2026-12-10T16:18:30.986278+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "LOGICAL_INVENTORY",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 2504
+    },
+    {
+      "timestamp": "2026-12-10T16:18:31.336684+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "POSTGRES_DUMP",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 319
+    },
+    {
+      "timestamp": "2026-12-10T16:18:46.829544+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_STORAGE",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 15465
+    },
+    {
+      "timestamp": "2026-12-10T16:18:47.842296+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "MANIFEST",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 39
+    },
+    {
+      "timestamp": "2026-12-10T16:18:48.744444+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTIC_BACKUP",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 873
+    },
+    {
+      "timestamp": "2026-12-10T16:18:49.170868+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_STORAGE",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 387
+    },
+    {
+      "timestamp": "2026-12-10T16:19:05.486890+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "WAIT_STORAGE_HEALTH",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 16284
+    },
+    {
+      "timestamp": "2026-12-10T16:19:05.949810+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_WORKER",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 433
+    },
+    {
+      "timestamp": "2026-12-10T16:19:07.426772+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "WAIT_WORKER_HEALTH",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 1445
+    },
+    {
+      "timestamp": "2026-12-10T16:19:07.958504+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_APP",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 501
+    },
+    {
+      "timestamp": "2026-12-10T16:19:09.510024+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "WAIT_APP_HEALTH",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 1520
+    },
+    {
+      "timestamp": "2026-12-10T16:19:09.543870+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "SERVICE_INTERRUPTION",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 46588
+    },
+    {
+      "timestamp": "2026-12-10T16:19:09.572189+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTART",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 20790
+    },
+    {
+      "timestamp": "2026-12-10T16:19:10.361330+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "PUBLISH",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 764
+    },
+    {
+      "timestamp": "2026-12-10T16:19:12.010948+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RETENTION",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 827
+    },
+    {
+      "timestamp": "2026-12-10T16:19:13.098492+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "INTEGRITY",
+      "correlationId": "e708725d-800c-4e32-8ec0-9bb919ad6a2d",
+      "durationMs": 1061
+    }
+  ],
+  "restore": [
+    {
+      "timestamp": "2026-12-10T16:20:59.163505+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTIC_RESTORE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 820
+    },
+    {
+      "timestamp": "2026-12-10T16:20:59.227419+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "VERIFY_ARCHIVE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 36
+    },
+    {
+      "timestamp": "2026-12-10T16:21:00.815910+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "CREATE_INSTALLATION",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 1537
+    },
+    {
+      "timestamp": "2026-12-10T16:21:01.839780+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTORE_STORAGE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 11
+    },
+    {
+      "timestamp": "2026-12-10T16:21:04.277423+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_DATABASE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 2413
+    },
+    {
+      "timestamp": "2026-12-10T16:21:05.204710+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "POSTGRES_RESTORE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 745
+    },
+    {
+      "timestamp": "2026-12-10T16:21:23.305178+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_STORAGE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 18072
+    },
+    {
+      "timestamp": "2026-12-10T16:21:25.610198+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTORED_INVENTORY",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 2269
+    },
+    {
+      "timestamp": "2026-12-10T16:21:25.687957+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "COMPARE_RESTORATION",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 38
+    },
+    {
+      "timestamp": "2026-12-10T16:21:27.829387+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "VERIFY_CURRENT_LEDGER",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 2107
+    },
+    {
+      "timestamp": "2026-12-10T16:21:30.374112+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "REPLAY_ERASURES",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 2494
+    },
+    {
+      "timestamp": "2026-12-10T16:21:32.517020+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "QUARANTINE_RESTORED_DELIVERIES",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 2107
+    },
+    {
+      "timestamp": "2026-12-10T16:21:32.550505+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTORE_DATA_COMPLETE",
+      "correlationId": "c85400e1-351d-49cd-8f76-c2b974443fb6",
+      "durationMs": 35023
+    }
+  ],
+  "comparison": {
+    "amounts": true,
+    "checkConstraints": true,
+    "migrations": true,
+    "objectCount": 4,
+    "objects": true,
+    "partialIndexes": true,
+    "passed": true,
+    "secrets": true,
+    "sequences": true,
+    "tableCount": 50,
+    "tables": true
+  },
+  "afterReplay": {
+    "operation": "COMPLETE",
+    "authenticationRemoved": true,
+    "s3Absent": true,
+    "unrelatedObjectPresent": true,
+    "unrelatedSecretDecrypts": true,
+    "ledgerRecords": 1
+  },
+  "staleCheckpoint": {
+    "exitCode": 1,
+    "event": "LEDGER_FRESHNESS_UNCONFIRMED",
+    "appRunning": false,
+    "workerRunning": false
+  },
+  "compaction": {
+    "volumeFiles": 14,
+    "beforeBytes": 2095144,
+    "afterBytes": 2053952,
+    "markerFilesBefore": 1,
+    "markerFilesAfter": 0,
+    "postCompactionInventoryVerified": true
+  }
+}

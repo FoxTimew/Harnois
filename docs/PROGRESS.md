@@ -12,7 +12,7 @@
   état terminé seulement après vérification d'absence S3.
 - Migrations `privacy_erasure` et `privacy_erasure_lookup` ; second migrate dev
   sans dérive, six index partiels et deux CHECK conservés. Aucun changement de stack.
-- Validation : 1 158 tests, 10 parcours navigateur à 375/1280 px, vrai worker et
+- Validation : 1 158 tests, 12 parcours navigateur à 375/1280 px, vrai worker et
   SeaweedFS, sauvegarde SFTP puis restauration de 50 tables/4 objets sur volumes
   vierges et rejeu. Checkpoint altéré : réouverture refusée. Compaction testée sans
   promesse d'effacement matériel. Détails : [PHASE12-06-VALIDATION.md](PHASE12-06-VALIDATION.md).
@@ -915,9 +915,8 @@
 
 ## Plus tard
 
-- Phase 12, PR 6 : effacement des identifiants, archives restreintes après
-  effacement et registre de réapplication après restauration. Les décisions
-  « Soumettre à une future revue d'effacement » de PR 5 ne modifient aucune donnée.
+- Répéter l'exercice d'effacement/restauration sur l'infrastructure hors serveur
+  de l'installation et sur un snapshot antérieur au schéma de confidentialité.
 
 - Phase 11 : mesurer la croissance du registre anti-doublon et des notifications
   non lues/échouées ; aucune purge automatique de ces données sans politique validée.
