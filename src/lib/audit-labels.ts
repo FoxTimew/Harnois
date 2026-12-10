@@ -2,6 +2,10 @@ import type { AuditAction } from "@/server/services/audit";
 import { roleLabels } from "./auth-messages";
 
 export const auditActionLabels: Record<AuditAction, string> = {
+  PRIVACY_EXPORT_REVIEWED: "Dossier préparé pour revue de confidentialité",
+  PRIVACY_EXPORTED: "Export de données personnelles préparé",
+  PRIVACY_RETENTION_DECIDED: "Décision de conservation enregistrée",
+  PRIVACY_RETENTION_PURGED: "Lot de données arrivées à échéance purgé",
   OPERATIONS_RESTORE_PREPARED:
     "Restauration : sessions révoquées et envois mis en attente de revue",
   ENCRYPTION_ROTATION_STARTED: "Rotation de chiffrement démarrée",

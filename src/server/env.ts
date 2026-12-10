@@ -53,6 +53,14 @@ const serverEnvSchema = z
       .max(600)
       .default(90),
     LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+    PRIVACY_NOTICE_PATH: optionalString,
+    AUDIT_RETENTION_MONTHS: z.coerce.number().int().min(1).max(120).default(12),
+    NOTIFICATION_UNREAD_RETENTION_MONTHS: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(120)
+      .default(12),
     SMTP_HOST: optionalString,
     SMTP_PORT: z.preprocess(
       (value) => (value === "" ? undefined : value),

@@ -7,6 +7,7 @@ export const taskNames = [
   "purge-technical",
   "daily-digest",
   "purge-notifications",
+  "purge-audit",
 ] as const;
 export type TaskName = (typeof taskNames)[number];
 const minutes: Record<TaskName, number> = {
@@ -17,6 +18,7 @@ const minutes: Record<TaskName, number> = {
   "purge-technical": 40,
   "daily-digest": 480,
   "purge-notifications": 180,
+  "purge-audit": 50,
 };
 export function parisInstant(day: string, minute: number) {
   const desired = Date.parse(`${day}T00:00:00Z`) + minute * 60000;
@@ -79,4 +81,5 @@ export const taskLabels: Record<TaskName, string> = {
   "purge-technical": "Purge des données techniques",
   "daily-digest": "Récapitulatif quotidien",
   "purge-notifications": "Purge des anciennes notifications",
+  "purge-audit": "Purge du journal d’audit",
 };
