@@ -65,6 +65,7 @@ services:
       interval: 30s
       timeout: 12s
       start_period: 60s
+      start_interval: 1s
       retries: 3
 
   worker:
@@ -99,6 +100,7 @@ services:
       interval: 30s
       timeout: 10s
       start_period: 30s
+      start_interval: 1s
       retries: 3
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
@@ -162,14 +164,16 @@ services:
   seaweedfs:
     image: chrislusf/seaweedfs:4.48@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
     restart: unless-stopped
-    command:
-      [
+    command: [
         "server",
         "-s3",
         "-dir=/data",
         "-ip=seaweedfs",
         "-ip.bind=0.0.0.0",
         "-volume.max=32",
+        # Single embedded master/volume; no other master needs a heartbeat propagation delay.
+        # HTTP/gRPC shutdown and volume flush still complete before the process exits.
+        "-volume.preStopSeconds=0",
         "-s3.config=/configuration/s3.json",
         "-s3.allowedOrigins=",
         "-filer.allowedOrigins=",

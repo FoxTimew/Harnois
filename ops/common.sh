@@ -52,7 +52,14 @@ running() { [[ $(docker inspect --format '{{.State.Running}}' "$(container_id "$
 healthy() { [[ $(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$(container_id "$1")") == healthy ]]; }
 wait_healthy() {
   local deadline=$((SECONDS + 180))
-  until healthy "$1"; do (( SECONDS < deadline )) || return 1; sleep 2; done
+  until healthy "$1"; do (( SECONDS < deadline )) || return 1; sleep 0.5; done
+}
+start_existing() {
+  # Restart the exact existing service container; dependencies are already checked by the caller.
+  local id
+  id=$(container_id "$1")
+  [[ "$id" =~ ^[0-9a-f]{12,64}$ ]] || return 1
+  docker start "$id"
 }
 stopped_cleanly() {
   local value

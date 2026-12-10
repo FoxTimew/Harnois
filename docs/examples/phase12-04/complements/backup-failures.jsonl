@@ -1,0 +1,2 @@
+{"fault":"SIGTERM during real restic upload","exitCode":143,"servicesHealthy":true,"previousCompleteSnapshotPreserved":true,"pendingSnapshots":0}
+{"fault":"injected exit 3 after real candidate snapshot","exitCode":3,"candidateExisted":true,"candidateRemoved":true,"servicesHealthy":true,"previousCompleteSnapshotPreserved":true}

@@ -9,6 +9,7 @@ mkdir -m 700 "$PAYLOAD"
 APP_WAS_RUNNING=false WORKER_WAS_RUNNING=false STORAGE_WAS_RUNNING=false
 INTERRUPTION_START=0 RESTARTED=false SUCCESS=false
 BACKUP_PID=
+WRITER_PIDS=()
 capture_snapshot() {
   "$RESTIC_BIN" backup --json --host "$HARNOIS_BACKUP_ID" --tag harnois --tag pending --tag "run:$RUN_ID" "$PAYLOAD" "$STORAGE" &
   BACKUP_PID=$!
@@ -30,15 +31,38 @@ discard_candidate() {
 }
 
 restart_services() {
-  if [[ "$STORAGE_WAS_RUNNING" == true ]]; then compose start seaweedfs >>"$WORK/restart.log" 2>&1 || return 1; wait_healthy seaweedfs || return 1; fi
-  if [[ "$WORKER_WAS_RUNNING" == true ]]; then compose start worker >>"$WORK/restart.log" 2>&1 || return 1; wait_healthy worker || return 1; fi
-  if [[ "$APP_WAS_RUNNING" == true ]]; then compose start app >>"$WORK/restart.log" 2>&1 || return 1; wait_healthy app || return 1; fi
+  if [[ "$STORAGE_WAS_RUNNING" == true ]]; then
+    stage START_STORAGE start_existing seaweedfs >>"$WORK/restart.log" 2>&1 || return 1
+    stage WAIT_STORAGE_HEALTH wait_healthy seaweedfs || return 1
+  fi
+  if [[ "$WORKER_WAS_RUNNING" == true ]]; then
+    stage START_WORKER start_existing worker >>"$WORK/restart.log" 2>&1 || return 1
+    stage WAIT_WORKER_HEALTH wait_healthy worker || return 1
+  fi
+  if [[ "$APP_WAS_RUNNING" == true ]]; then
+    stage START_APP start_existing app >>"$WORK/restart.log" 2>&1 || return 1
+    stage WAIT_APP_HEALTH wait_healthy app || return 1
+  fi
   RESTARTED=true
   if (( INTERRUPTION_START > 0 )); then event SERVICE_INTERRUPTION "$(( $(now_ms) - INTERRUPTION_START ))" >>"$HARNOIS_STATE_DIR/$RUN_ID.jsonl"; fi
+}
+stop_writers() {
+  local app_pid worker_pid failed=0
+  # Independent drains remain concurrent; both must finish cleanly before inventory/dump.
+  (trap - EXIT INT TERM; stage STOP_APP compose stop --timeout 60 app) & app_pid=$!
+  WRITER_PIDS+=("$app_pid")
+  (trap - EXIT INT TERM; stage STOP_WORKER compose stop --timeout 60 worker) & worker_pid=$!
+  WRITER_PIDS+=("$worker_pid")
+  wait "$app_pid" || failed=1
+  wait "$worker_pid" || failed=1
+  WRITER_PIDS=()
+  return "$failed"
 }
 finish() {
   local code=$?
   trap - EXIT INT TERM
+  # Never race a still-running drain with recovery when interrupted during STOP_WRITERS.
+  for writer_pid in "${WRITER_PIDS[@]}"; do wait "$writer_pid" 2>/dev/null || true; done
   if [[ -n "$BACKUP_PID" ]]; then
     kill -TERM "$BACKUP_PID" 2>/dev/null || true
     for ((attempt=0; attempt<30; attempt++)); do
@@ -79,7 +103,7 @@ if [[ -n $(find "$ERASURE_LEDGER_DIR" -mindepth 1 -print -quit) ]]; then
   stage LEDGER_EXTERNAL_COPY "$ERASURE_LEDGER_COPY_HOOK" "$ERASURE_LEDGER_DIR" >"$WORK/ledger-copy.log" 2>&1
 fi
 INTERRUPTION_START=$(now_ms)
-stage STOP_WRITERS compose stop --timeout 60 app worker >"$WORK/stop-writers.log" 2>&1
+stage STOP_WRITERS stop_writers >"$WORK/stop-writers.log" 2>&1
 if ! stopped_cleanly app || ! stopped_cleanly worker; then fail WRITERS_NOT_DRAINED; fi
 stage STORAGE_CLEANUP operation_cli prepare-backup --writers-stopped >"$WORK/cleanup.jsonl" 2>"$WORK/cleanup.stderr"
 stage LOGICAL_INVENTORY operation_cli inventory >"$PAYLOAD/inventory.json" 2>"$WORK/inventory.stderr"

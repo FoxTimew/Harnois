@@ -1,5 +1,9 @@
 # Phase 12 — PR 4 : exploitation, preuves et limites
 
+Les [compléments demandés avant merge](PHASE12-04-COMPLEMENTS.md) remplacent
+la politique de diagnostic décrite ici et ajoutent les mesures après optimisation.
+Les mesures ci-dessous restent celles de l'essai initial.
+
 Branche `feat/12-operations`, issue du merge autorisé de la PR #17 (`7752f72`).
 La nouvelle PR reste à relire et ne doit pas être mergée automatiquement. L'état
 et la durée de sa CI sont ceux du dernier contrôle GitHub, indiqués dans le

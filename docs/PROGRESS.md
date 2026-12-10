@@ -4,6 +4,17 @@
 
 ### Phase 12 — PR 4 : exploitation
 
+- Compléments avant merge de la PR #18 : erreurs structurées avec nom/code/appels
+  et causes, messages exclus en info et filtrés en debug avec avertissement au
+  démarrage. Treize tests supplémentaires, dont six injections dans les vrais
+  points d'entrée Route Handler/worker/commande. Les sorties JSON des commandes
+  restent séparées de tous les journaux, y compris les avertissements debug.
+- Interruption médiane après réduction des attentes : 50,136 s sur trois essais
+  (49,434–54,943), contre 66,263 s lors de la nouvelle référence détaillée.
+  Restauration du snapshot optimisé et deux pannes de sauvegarde rejouées avec
+  succès. Détail des anciennes 76 s, sous-étapes et estimation 500 Mo / 20 Go :
+  [PHASE12-04-COMPLEMENTS.md](PHASE12-04-COMPLEMENTS.md).
+
 - PR #17 passée en Ready for review et mergée sur autorisation explicite ; branche
   `feat/12-operations` depuis main `7752f72`.
 - Vivacité publique minimale, disponibilité ADMIN, healthchecks Node app/worker,
