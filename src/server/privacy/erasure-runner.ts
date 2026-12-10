@@ -414,6 +414,9 @@ export async function runErasureBatch(
   await db.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('harnois:scheduler',0))`;
     await lockStaff(tx);
+    if (current.confirmedById !== "restore")
+      await lockUsers(tx, [current.confirmedById]);
+    await tx.$queryRaw`SELECT id FROM "Employee" WHERE id=${current.employeeId} FOR UPDATE`;
     const changed = await tx.privacyOperation.updateMany({
       where: { id: current.id, status: "WAITING_STORAGE" },
       data: { status: "COMPLETE", completedAt: now },

@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requirePageUser } from "@/server/auth/require-page-user";
 import { getDb } from "@/server/db";
 import { checklistDetail } from "@/server/services/checklists";
@@ -21,6 +21,7 @@ export default async function Page({
     data = await checklistDetail(getDb(), actor, id);
   } catch (e) {
     if (e instanceof ServiceError && e.status === 404) notFound();
+    if (e instanceof ServiceError && e.status === 403) redirect("/forbidden");
     throw e;
   }
   const mfa = await new MfaService().status(actor);

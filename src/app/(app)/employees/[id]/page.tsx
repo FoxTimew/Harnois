@@ -53,6 +53,8 @@ export default async function EmployeePage({
     row = await employeeDetail(getDb(), actor, id);
   } catch (error) {
     if (error instanceof ServiceError && error.status === 404) notFound();
+    if (error instanceof ServiceError && error.status === 403)
+      redirect("/forbidden");
     throw error;
   }
   const edit = user.role === "ADMIN" || user.role === "IT_MANAGER";
