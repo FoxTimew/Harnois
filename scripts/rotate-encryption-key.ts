@@ -1,5 +1,8 @@
 import { config } from "dotenv";
+import "../src/server/operations/command";
+import { logError, announceLoggingMode } from "../src/server/operations/log";
 config({ quiet: true });
+announceLoggingMode("command");
 import { parseArgs } from "node:util";
 import { getServerEnv } from "../src/server/env";
 import { getDb } from "../src/server/db";
@@ -70,7 +73,8 @@ try {
     }
   }
 } catch (error) {
-  console.error(
+  logError("COMMAND_FAILED", error, "command");
+  console.info(
     `Rotation refusée (${error instanceof RotationError ? error.code : "CONFIGURATION_OR_DATABASE"}). Aucun secret affiché. Conservez les anciennes clés et reprenez le journal existant.`,
   );
   process.exitCode = 1;

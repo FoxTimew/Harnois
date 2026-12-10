@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { z } from "zod";
 import { requireUser } from "@/server/auth/require-user";
 import { readJson } from "@/server/auth/read-json";
@@ -25,6 +26,7 @@ export async function GET(request: Request) {
       { headers },
     );
   } catch (e) {
+    logRequestError(e);
     return fileError(e);
   }
 }
@@ -60,6 +62,7 @@ export async function POST(request: Request) {
           : await retryNotifications(db, actor, input.data);
     return Response.json(result ?? { saved: true }, { headers });
   } catch (e) {
+    logRequestError(e);
     return fileError(e);
   }
 }

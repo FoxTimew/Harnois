@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
 import { exportAudit } from "@/server/services/audit";
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
+    logRequestError(error);
     const code = error instanceof ServiceError ? error.code : "INVALID_REQUEST";
     return Response.json(
       { error: actionMessage(code) },

@@ -2,6 +2,7 @@ import "server-only";
 import { Client } from "pg";
 import { HeadBucketCommand, S3Client } from "@aws-sdk/client-s3";
 import { getServerEnv } from "@/server/env";
+import { logError } from "./log";
 
 export type HealthState = "ok" | "unavailable" | "not_configured" | "stale";
 export type WorkerSample = {
@@ -52,7 +53,8 @@ export async function databaseHealth(
         ? "ok"
         : "stale",
     };
-  } catch {
+  } catch (error) {
+    logError("HEALTH_CHECK_FAILED", error);
     return { database: "unavailable", worker: "unavailable" };
   } finally {
     await client.end().catch(() => undefined);
@@ -84,7 +86,8 @@ export async function storageHealth(): Promise<HealthState> {
       abortSignal: AbortSignal.timeout(2500),
     });
     return "ok";
-  } catch {
+  } catch (error) {
+    logError("HEALTH_CHECK_FAILED", error);
     return "unavailable";
   } finally {
     client.destroy();

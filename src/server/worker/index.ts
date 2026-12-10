@@ -10,10 +10,11 @@ import {
 } from "@/server/notifications/dispatch";
 import { runScheduledBatch } from "@/server/scheduler/runner";
 import { taskNames } from "@/server/scheduler/schedule";
-import { log } from "@/server/operations/log";
+import { log, logError, announceLoggingMode } from "@/server/operations/log";
 import { writeWorkerIdentity } from "./identity";
 
 export async function runWorker() {
+  announceLoggingMode();
   const env = getServerEnv(),
     db = getDb(),
     id = randomUUID();
@@ -37,7 +38,7 @@ export async function runWorker() {
           state: stopping ? "DRAINING" : "RUNNING",
         },
       })
-      .catch(() => log("error", "WORKER_HEARTBEAT_FAILED"));
+      .catch((error) => logError("WORKER_HEARTBEAT_FAILED", error));
   }, 30000);
   const drain = () => {
     void db.workerHeartbeat
@@ -45,7 +46,7 @@ export async function runWorker() {
         where: { id, state: { not: "STOPPED" } },
         data: { state: "DRAINING", lastSeenAt: new Date() },
       })
-      .catch(() => undefined);
+      .catch((error) => logError("WORKER_HEARTBEAT_FAILED", error));
   };
   controller.signal.addEventListener("abort", drain, { once: true });
   log("info", "WORKER_STARTED");
@@ -60,8 +61,14 @@ export async function runWorker() {
             if (item) await dispatchNotification(db, item);
           }),
         );
-        if (deliveries.some((result) => result.status === "rejected"))
-          throw new Error("Notification cycle incomplete");
+        const failures = deliveries.filter(
+          (result) => result.status === "rejected",
+        );
+        if (failures.length)
+          throw new AggregateError(
+            failures.map((result) => result.reason),
+            "Notification cycle incomplete",
+          );
         for (const task of taskNames) {
           if (stopping) break;
           await runScheduledBatch(db, task);
@@ -73,8 +80,8 @@ export async function runWorker() {
           });
           log("debug", "WORKER_CYCLE_COMPLETED");
         }
-      } catch {
-        log("error", "WORKER_CYCLE_FAILED");
+      } catch (error) {
+        logError("WORKER_CYCLE_FAILED", error);
       }
       if (!stopping)
         await sleep(2000, undefined, { signal: controller.signal }).catch(
@@ -91,7 +98,7 @@ export async function runWorker() {
     log("info", "WORKER_STOPPED");
   }
 }
-runWorker().catch(() => {
-  log("error", "WORKER_START_FAILED");
+runWorker().catch((error) => {
+  logError("WORKER_START_FAILED", error);
   process.exitCode = 1;
 });

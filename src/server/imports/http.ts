@@ -1,4 +1,5 @@
 import "server-only";
+import { logRequestError } from "@/server/operations/request-error";
 import { getServerEnv } from "@/server/env";
 import { ServiceError } from "@/server/services/errors";
 import { actionMessage } from "@/lib/action-result";
@@ -9,6 +10,7 @@ export const privateHeaders = {
   "X-Content-Type-Options": "nosniff",
 };
 export function importError(error: unknown) {
+  logRequestError(error);
   const code = error instanceof ServiceError ? error.code : "INVALID_REQUEST";
   return Response.json(
     { error: actionMessage(code), code },

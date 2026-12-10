@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { requireUser } from "@/server/auth/require-user";
 import { equipmentCsvTemplate } from "@/server/imports/equipment-csv";
 import { privateHeaders, importError } from "@/server/imports/http";
@@ -16,6 +17,7 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
+    logRequestError(error);
     return importError(error);
   }
 }

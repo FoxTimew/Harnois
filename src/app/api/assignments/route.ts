@@ -1,3 +1,4 @@
+import { logRequestError } from "@/server/operations/request-error";
 import { requireUser } from "@/server/auth/require-user";
 import { getDb } from "@/server/db";
 import { assignmentContents } from "@/server/services/assignments";
@@ -22,6 +23,7 @@ export async function GET(request: Request) {
       },
     );
   } catch (error) {
+    logRequestError(error);
     return fileError(error);
   }
 }

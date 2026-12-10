@@ -1,4 +1,5 @@
 import "server-only";
+import { logRequestError } from "@/server/operations/request-error";
 import { z } from "zod";
 import { requireUser } from "@/server/auth/require-user";
 import { readJson } from "@/server/auth/read-json";
@@ -12,6 +13,7 @@ const headers = {
   "X-Content-Type-Options": "nosniff",
 };
 function errorResponse(error: unknown) {
+  logRequestError(error);
   const known = error instanceof ServiceError,
     invalid = error instanceof z.ZodError;
   const code = known

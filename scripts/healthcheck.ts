@@ -1,5 +1,7 @@
 import { databaseHealth, readiness } from "../src/server/operations/health";
 import { readWorkerIdentity } from "../src/server/worker/identity";
+import { logError, announceLoggingMode } from "../src/server/operations/log";
+announceLoggingMode();
 async function main() {
   if (process.argv[2] === "worker") {
     const identity = await readWorkerIdentity();
@@ -21,7 +23,8 @@ async function main() {
     process.exitCode = result.status === "ready" ? 0 : 1;
   } else throw new Error("Unknown check");
 }
-main().catch(() => {
+main().catch((error) => {
+  logError("HEALTH_CHECK_FAILED", error);
   process.stdout.write('{"status":"unavailable"}\n');
   process.exitCode = 1;
 });

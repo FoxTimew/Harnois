@@ -1,5 +1,8 @@
 import { config } from "dotenv";
+import "../src/server/operations/command";
+import { logError, announceLoggingMode } from "../src/server/operations/log";
 config({ quiet: true });
+announceLoggingMode("command");
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline";
 import { emailSchema } from "../src/lib/validation";
@@ -37,8 +40,9 @@ try {
       await db.$disconnect();
     }
   }
-} catch {
-  process.stderr.write(
+} catch (error) {
+  logError("COMMAND_FAILED", error, "command");
+  process.stdout.write(
     "Réinitialisation impossible. Vérifiez --email, la configuration et la connexion à la base.\n",
   );
   process.exitCode = 1;

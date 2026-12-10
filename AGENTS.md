@@ -192,6 +192,10 @@ en français ; code, variables, branches et commits en anglais.
   base/objets/secrets puis mettre les anciens envois en quarantaine avant réouverture.
 - Journaux app/worker : utiliser le schéma fermé de `src/server/operations/log.ts` ;
   jamais d'exception brute, de contenu HTTP, d'identifiant métier ou de donnée personnelle.
+  Toute erreur journalisée passe par le diagnostic borné (nom, code, appels et
+  causes, sans message ni propriétés libres). Exception de diagnostic autorisée :
+  `LOG_LEVEL=debug` inclut les messages filtrés, avec avertissement au démarrage ;
+  ce mode peut encore exposer des données personnelles et doit rester temporaire.
 - Seule la vivacité minimale `/api/health` est publique ; la disponibilité détaillée
   exige ADMIN. Le healthcheck worker vérifie son propre battement et sa progression.
 

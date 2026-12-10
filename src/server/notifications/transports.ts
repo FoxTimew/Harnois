@@ -17,8 +17,9 @@ export class DeliveryError extends Error {
   constructor(
     public readonly code: (typeof deliveryErrorCodes)[number],
     public readonly uncertain = false,
+    options?: ErrorOptions,
   ) {
-    super(code);
+    super(code, options);
   }
 }
 export type OutgoingMessage = {
@@ -68,7 +69,7 @@ export function transports(env: ServerEnv): Transports {
           responseCode?: number;
         };
         if (e.responseCode && e.responseCode >= 400)
-          throw new DeliveryError("SMTP_REJECTED");
+          throw new DeliveryError("SMTP_REJECTED", false, { cause: error });
         if (
           [
             "CONN",
@@ -81,8 +82,10 @@ export function transports(env: ServerEnv): Transports {
           ].includes(e.command ?? "") ||
           ["EDNS", "ECONNECTION"].includes(e.code ?? "")
         )
-          throw new DeliveryError("SMTP_CONNECTION_FAILED");
-        throw new DeliveryError("SMTP_UNCERTAIN", true);
+          throw new DeliveryError("SMTP_CONNECTION_FAILED", false, {
+            cause: error,
+          });
+        throw new DeliveryError("SMTP_UNCERTAIN", true, { cause: error });
       } finally {
         transport.close();
       }
@@ -108,8 +111,8 @@ export function transports(env: ServerEnv): Transports {
             signal: AbortSignal.timeout(15000),
           },
         );
-      } catch {
-        throw new DeliveryError("SMS_UNCERTAIN", true);
+      } catch (error) {
+        throw new DeliveryError("SMS_UNCERTAIN", true, { cause: error });
       }
       if (!response.ok)
         throw new DeliveryError(

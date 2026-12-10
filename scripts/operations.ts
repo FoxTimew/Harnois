@@ -1,4 +1,6 @@
 import "dotenv/config";
+import "../src/server/operations/command";
+import { logError } from "../src/server/operations/log";
 import { z } from "zod";
 import { getDb } from "../src/server/db";
 import { getStorage } from "../src/server/storage";
@@ -89,9 +91,7 @@ async function main() {
     await db.$disconnect();
   }
 }
-main().catch(() => {
-  process.stderr.write(
-    '{"level":"error","event":"OPERATIONS_COMMAND_FAILED"}\n',
-  );
+main().catch((error) => {
+  logError("COMMAND_FAILED", error, "command");
   process.exitCode = 1;
 });

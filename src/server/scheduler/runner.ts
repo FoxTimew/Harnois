@@ -1,4 +1,5 @@
 import "server-only";
+import { logError } from "@/server/operations/log";
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { Storage } from "@/server/storage";
 import { taskSlot, type TaskName } from "./schedule";
@@ -75,8 +76,8 @@ export async function runScheduledBatch(
       },
       { timeout: 30000, maxWait: 10000 },
     );
-  } catch {
-    // Never log provider errors, query parameters, identifiers or raw exceptions.
+  } catch (error) {
+    logError("TASK_FAILED", error);
     if (observedVersion !== undefined)
       await db.$transaction(async (tx) => {
         const [gate] = await tx.$queryRaw<

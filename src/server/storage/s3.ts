@@ -46,8 +46,10 @@ export function createS3Storage(config: {
           }),
           { abortSignal: signal },
         );
-      } catch {
-        throw new ServiceError("STORAGE_UNAVAILABLE", 503);
+      } catch (error) {
+        throw new ServiceError("STORAGE_UNAVAILABLE", 503, undefined, {
+          cause: error,
+        });
       }
     },
     async get(key, signal) {
@@ -61,6 +63,8 @@ export function createS3Storage(config: {
         throw new ServiceError(
           missing(e) ? "NOT_FOUND" : "STORAGE_UNAVAILABLE",
           missing(e) ? 404 : 503,
+          undefined,
+          { cause: e },
         );
       }
     },
@@ -69,8 +73,10 @@ export function createS3Storage(config: {
         await client.send(new DeleteObjectCommand(target(key)), {
           abortSignal: AbortSignal.timeout(15000),
         });
-      } catch {
-        throw new ServiceError("STORAGE_UNAVAILABLE", 503);
+      } catch (error) {
+        throw new ServiceError("STORAGE_UNAVAILABLE", 503, undefined, {
+          cause: error,
+        });
       }
     },
     async exists(key) {
@@ -79,7 +85,9 @@ export function createS3Storage(config: {
         return true;
       } catch (e) {
         if (missing(e)) return false;
-        throw new ServiceError("STORAGE_UNAVAILABLE", 503);
+        throw new ServiceError("STORAGE_UNAVAILABLE", 503, undefined, {
+          cause: e,
+        });
       }
     },
   };

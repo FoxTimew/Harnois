@@ -48,7 +48,10 @@ describe("operational privacy", () => {
     expect(records).toHaveLength(3);
     expect(
       records.filter((row) => row.event === "FRAMEWORK_OUTPUT_SUPPRESSED"),
-    ).toHaveLength(2);
+    ).toHaveLength(1);
+    expect(
+      records.find((row) => row.event === "FRAMEWORK_ERROR")?.error.name,
+    ).toBe("Error");
     expect(
       records.some((row) => row.event === "AUDIT_WRITE" && row.count === 1),
     ).toBe(true);
