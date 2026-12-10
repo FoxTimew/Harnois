@@ -1,0 +1,43 @@
+{
+  "runtime": {
+    "node": "v24.22.3",
+    "uid": 65532,
+    "gid": 65532,
+    "debian": "13.8",
+    "absent": ["npm", "npx", "corepack", "sh"],
+    "tmpfs": "1362 1350 0:210 / /tmp/harnois-uploads rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,size=98304k,mode=700,uid=65532,gid=65532",
+    "nativeSharp": "0.35.5",
+    "pdfkit": "function",
+    "s3": "function"
+  },
+  "healthcheck": [
+    "CMD",
+    "node",
+    "-e",
+    "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  ],
+  "migrate": {
+    "node": "v24.22.3",
+    "uid": 1000,
+    "debian": "13.8",
+    "npm": "11.21.3",
+    "tar": "7.5.22"
+  },
+  "shutdown": [
+    {
+      "container": "harnois-base-images-worker-1",
+      "elapsedMs": 1365,
+      "exitCode": 0,
+      "oomKilled": false
+    },
+    {
+      "container": "harnois-base-images-app-1",
+      "elapsedMs": 1596,
+      "exitCode": 143,
+      "oomKilled": false
+    }
+  ],
+  "workerHeartbeat": "STOPPED:true",
+  "workerLogs": ["WORKER_STARTED", "WORKER_STOPPED"],
+  "imageId": "sha256:0761c8eea623c6e215d00b6afd65a9d1df96bb4587dec03f46c140374fa55971"
+}

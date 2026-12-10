@@ -1,0 +1,8 @@
+{
+  "crossSpawnSha256": "d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce",
+  "compiledTar": {
+    "path": "node_modules/next/dist/compiled/tar/index.min.js",
+    "sha256": "afc929b535e65468c4891a31b2243f3e6a24874707135b8e183ddc4e7cabba77",
+    "version": null
+  }
+}

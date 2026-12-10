@@ -1,0 +1,10 @@
+{
+  "tests/fixtures/files/laptop-gps.jpg": {
+    "exif_fields": 7,
+    "gps": "{1: 'N', 2: (48.0, 51.0, 24.0), 3: 'E', 4: (2.0, 21.0, 8.0)}"
+  },
+  "docs/examples/phase12-base-images/photo-clean.jpg": {
+    "exif_fields": 0,
+    "gps": "{}"
+  }
+}

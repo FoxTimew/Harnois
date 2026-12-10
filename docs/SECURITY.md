@@ -102,12 +102,14 @@ doivent pas accepter de commandes ou d'arguments non fiables.
   ne pas confondre l'absence du paquet npm autonome et l'absence de ce composant.
   Sa version exacte n'est pas attestée. Aucun traitement d'archives provenant
   d'un utilisateur n'a été identifié dans le chemin applicatif utilisé.
-  L'inspection étendue à `/usr/local/lib/node_modules` trouve également
-  **tar 7.5.4 dans npm fourni par l'image Node 24.13.1**, hors du verrou Harnois.
-  Cette copie n'est pas couverte par `npm audit` du projet. Les points d'entrée
-  app, worker et migrate exécutent Node directement, sans lancer npm ni extraire
-  d'archive utilisateur. Suivre aussi cette copie lors des mises à jour de l'image
-  Node/npm ; ne pas annoncer l'absence de tar dans l'image complète.
+  La PR `chore/12-base-images` remplace **tar 7.5.4 de npm global par 7.5.22**
+  via npm 11.21.3, dernière version npm 11 admissible. L'avis critique disparaît,
+  mais 22 avis élevés restent sur cette copie, en plus de celle du verrou.
+  Debian ne corrige pas ces paquets npm. Attendre les montées compatibles de
+  npm et des consommateurs, sans remplacement manuel de leurs dépendances.
+  Les commandes `npm run` de migrate lancent les scripts administratifs ; elles
+  n'installent pas de paquets et n'extraient aucune archive fournie par un utilisateur.
+  La copie globale n'existe dans aucune couche de l'image applicative distroless.
 - **glob/minimatch et consommateurs ESLint/TypeScript ESLint** : montées coordonnées
   dans la PR 2 : glob 14.0.6 et minimatch 11.0.9, acceptés par les nouveaux
   consommateurs, sans override de majeure. Les alertes modérées précédentes
@@ -120,8 +122,8 @@ doivent pas accepter de commandes ou d'arguments non fiables.
   utilisateur n'est transmis à minimatch dans le chemin Harnois identifié.
   La copie 11.0.9 du verrou appartient à l'outillage et n'est pas tracée sous
   `/app/node_modules` dans le standalone. L'image de base contient toutefois
-  une autre copie, **minimatch 10.1.1 dans npm global** : elle n'est pas couverte
-  par l'audit du verrou Harnois et restera à réévaluer avec le retrait de npm en PR 3.
+  une autre copie dans npm global : le passage à npm 11.21.3 et le retrait total
+  de npm du runtime sont réévalués dans [PHASE12-BASE-IMAGES.md](PHASE12-BASE-IMAGES.md).
 
 ## Résultat de la montée de dépendances, phase 12 PR 2
 
@@ -240,14 +242,15 @@ revue explicite, sans wildcard.
 ### Images d'exécution et outils
 
 App et worker lancent uniquement node. npm/npx/corepack et leurs shims sont
-retirés du système de fichiers final ; migrate garde npm et les scripts
+absents de toutes les couches de l'image distroless ; migrate garde npm et les scripts
 administratifs, dont tasks:run et crypto:rotate. Le healthcheck utilise fetch dans
 Node. Les commandes npm de développement continuent d'utiliser l'étape development.
 
-Le retrait se fait au-dessus d'une image de base immuable : les fichiers masqués
-restent dans sa couche inférieure. Il réduit le système de fichiers accessible,
-pas la taille téléchargée de cette couche. Les mesures d'image et l'inventaire
-final sont fournis séparément. La copie compilée tar de Next reste distincte du
-tar global livré avec npm ; sa présence n'est pas masquée dans l'audit.
+Depuis la PR `chore/12-base-images`, le binaire officiel Node est copié sur
+distroless Debian 13 ; aucune couche de suppression ne masque npm. Cette
+construction remplace celle de PR 3 qui conservait ces fichiers dans une couche
+inférieure. Mesures et maintenance : [EXPLOITATION.md](EXPLOITATION.md).
+La copie compilée tar de Next reste distincte du tar global livré avec npm ;
+sa présence n'est pas masquée dans l'audit.
 
 Rotation : voir [ENCRYPTION-ROTATION.md](ENCRYPTION-ROTATION.md).
