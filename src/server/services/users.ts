@@ -36,6 +36,7 @@ export async function listUsers(
     async (tx) => {
       await serviceAccess(tx, actor, { action: "read", resource: "users" });
       const where: Prisma.UserWhereInput = {
+        erasedAt: null,
         ...(query.q
           ? {
               OR: [
@@ -80,6 +81,8 @@ export async function userDetail(
 ) {
   const id = recordId.parse(input);
   await serviceAccess(db, actor, { action: "read", resource: "users" });
+  if (await db.user.count({ where: { id, erasedAt: { not: null } } }))
+    throw new ServiceError("PRIVACY_ARCHIVED", 403);
   const row = await db.user.findUnique({ where: { id }, select: userSelect });
   if (!row) throw new ServiceError("NOT_FOUND", 404);
   const employees = await db.employee.findMany({

@@ -22,6 +22,9 @@ import { verifiedLedger } from "@/server/privacy/ledger";
 import { replayErasures } from "@/server/privacy/replay";
 import { runScheduledBatch } from "@/server/scheduler/runner";
 import { can } from "@/server/auth/permissions";
+import { collectErasureScope } from "@/server/privacy/erasure-scope";
+import { globalSearch } from "@/server/services/global-search";
+import { mutateUser, userDetail } from "@/server/services/users";
 import { ticketDetail } from "@/server/services/tickets";
 import { employeeDetail, listEmployees } from "@/server/services/employees";
 import { createInvitation } from "@/server/services/invitations";
@@ -113,6 +116,21 @@ it("erases every identifying domain, keeps business facts and restricts the arch
       where: { id: s.assignment.id },
     });
   const op = await confirmed(s);
+  expect(
+    (await globalSearch(f.db, s.actor, { q: "effacement" })).results.some(
+      (r) => r.id === s.employee.id,
+    ),
+  ).toBe(false);
+  await expect(
+    userDetail(f.db, s.actor, s.subject.userId),
+  ).rejects.toMatchObject({ code: "PRIVACY_ARCHIVED" });
+  await expect(
+    mutateUser(f.db, s.actor, {
+      operation: "active",
+      userId: s.subject.userId,
+      isActive: true,
+    }),
+  ).rejects.toMatchObject({ code: "PRIVACY_ARCHIVED" });
   await expect(
     employeeDetail(f.db, s.actor, s.employee.id),
   ).rejects.toMatchObject({ code: "PRIVACY_ARCHIVED" });
@@ -471,6 +489,52 @@ it("requires a fresh ADMIN proof and explicit confirmations for erasure and arch
       reviewedSharedAccounts: true,
     }),
   ).rejects.toThrow();
+});
+it("uses inclusive civil-month eligibility around the Paris daylight-saving change", async () => {
+  const s = await subject();
+  const now = new Date("2026-10-25T01:30:00Z");
+  await f.db.employee.update({
+    where: { id: s.employee.id },
+    data: { endDate: new Date("2024-10-25") },
+  });
+  const scope = () =>
+    f.db.$transaction((tx) => collectErasureScope(tx, s.employee.id, now));
+  expect((await scope()).blockers).toEqual([]);
+  await f.db.employee.update({
+    where: { id: s.employee.id },
+    data: { endDate: new Date("2024-10-26") },
+  });
+  expect((await scope()).blockers).toContain(
+    "Le départ doit dater d’au moins la durée de conservation configurée.",
+  );
+});
+it("processes at most 100 records per durable batch and preserves chronology", async () => {
+  const s = await subject();
+  for (let i = 0; i < 205; i++)
+    await f.db.ticketComment.create({
+      data: { ticketId: s.ticket.id, body: `Personal fixture ${i}` },
+    });
+  const before = await f.db.ticketComment.findMany({
+    where: { ticketId: s.ticket.id },
+    select: { id: true, createdAt: true },
+    orderBy: { id: "asc" },
+  });
+  const op = await confirmed(s);
+  await runErasureBatch(f.db, storage());
+  await runErasureBatch(f.db, storage());
+  expect(
+    await f.db.privacyOperationItem.count({
+      where: { operationId: op.id, doneAt: { not: null } },
+    }),
+  ).toBe(100);
+  await finish();
+  expect(
+    await f.db.ticketComment.findMany({
+      where: { ticketId: s.ticket.id },
+      select: { id: true, createdAt: true },
+      orderBy: { id: "asc" },
+    }),
+  ).toEqual(before);
 });
 it("proposes age-eligible dossiers once per daily slot to ADMIN only", async () => {
   const s = await subject();

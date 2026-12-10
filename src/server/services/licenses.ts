@@ -74,6 +74,7 @@ function licenseWhere(
   employeeId?: string | null,
 ): Prisma.LicenseWhereInput {
   return {
+    employee: { privacyState: "NORMAL" },
     ...(employeeId ? { employeeId } : {}),
     ...(query.subscriptionId ? { subscriptionId: query.subscriptionId } : {}),
     subscription: {

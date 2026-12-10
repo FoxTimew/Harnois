@@ -35,6 +35,7 @@ const select = {
   updatedAt: true,
   software: { select: { id: true, name: true } },
   accesses: {
+    where: { employee: { privacyState: "NORMAL" } },
     select: {
       id: true,
       employeeId: true,

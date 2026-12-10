@@ -81,6 +81,10 @@ export async function previewErasure(
       });
       return {
         employeeId,
+        subject: {
+          name: `${scope.employee.firstName} ${scope.employee.lastName}`,
+          email: scope.employee.email,
+        },
         blockers: scope.blockers,
         files: scope.files,
         sharedAccounts: scope.sharedAccounts,
@@ -161,6 +165,18 @@ export async function confirmErasure(
           completedAt: now,
           error: "PRIVACY_ERASURE",
         },
+      });
+      // Revoke pending signup tokens in the confirmation transaction, before the worker starts.
+      await tx.invitation.updateMany({
+        where: {
+          id: {
+            in: scope.items
+              .filter((i) => i.kind === "Invitation")
+              .map((i) => i.entityId),
+          },
+          revokedAt: null,
+        },
+        data: { revokedAt: now },
       });
       await writeAudit(tx, {
         userId: actor.userId,

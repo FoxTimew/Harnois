@@ -9,7 +9,9 @@ import { logError } from "../src/server/operations/log";
 async function main() {
   const command = process.argv[2];
   if (command === "init") {
-    process.stdout.write(JSON.stringify((await verifiedLedger(true)).head)+"\n");
+    process.stdout.write(
+      JSON.stringify((await verifiedLedger(true)).head) + "\n",
+    );
     return;
   }
   if (command === "verify") {

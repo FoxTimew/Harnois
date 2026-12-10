@@ -237,12 +237,20 @@ export async function reserveInvitation(
 }
 export async function invitationOverview(db: PrismaClient, actorId: string) {
   const actor = await assertAdmin(db, actorId);
+  const hidden = (
+    await db.privacyOperationItem.findMany({
+      where: { kind: "Invitation" },
+      select: { entityId: true },
+    })
+  ).map((i) => i.entityId);
   const [invitations, employees] = await Promise.all([
     db.invitation.findMany({
-      where:
-        actor.role === "ADMIN"
+      where: {
+        id: { notIn: hidden },
+        ...(actor.role === "ADMIN"
           ? {}
-          : { role: { in: ["TECHNICIAN", "EMPLOYEE"] } },
+          : { role: { in: ["TECHNICIAN", "EMPLOYEE"] as const } }),
+      },
       take: 50,
       orderBy: { createdAt: "desc" },
       select: {

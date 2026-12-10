@@ -60,7 +60,7 @@ export function ErasureReview({
     }
   }
   return (
-    <section className="border-destructive/40 mt-8 space-y-4 rounded-xl border bg-card p-5">
+    <section className="mt-8 space-y-4 rounded-xl border border-danger/40 bg-card p-5">
       <h2 className="text-xl font-semibold">
         Effacer les données identifiantes
       </h2>
@@ -112,12 +112,17 @@ export function ErasureReview({
         </p>
       )}
       {error && (
-        <p role="alert" className="text-destructive text-sm">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
       {preview && !status && (
         <>
+          <p className="rounded-lg border p-3 break-words">
+            <strong>Dossier de {preview.subject.name}</strong>
+            <br />
+            {preview.subject.email}
+          </p>
           {!!preview.blockers.length && (
             <div
               role="alert"
@@ -227,14 +232,14 @@ export function ErasureReview({
               />
             </label>
             {!!Object.keys(form.formState.errors).length && (
-              <p role="alert" className="text-destructive text-sm">
+              <p role="alert" className="text-sm text-danger">
                 Examinez le périmètre, cochez les deux confirmations et
                 saisissez EFFACER.
               </p>
             )}
             <Button
               type="submit"
-              className="bg-destructive text-white"
+              className="bg-red-700 text-white hover:bg-red-800"
               disabled={busy || !mfa.recent || !!preview.blockers.length}
             >
               Confirmer l’effacement irréversible
