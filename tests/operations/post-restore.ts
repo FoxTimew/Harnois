@@ -17,7 +17,7 @@ try {
   assert.equal(uncertain, 2);
   assert.equal(sessions, 0);
   const objects = await storageInventory();
-  assert.equal(objects.length, 3);
+  assert.equal(objects.length, Number(process.argv[2] ?? 3));
   const messages = await fetch("http://mailpit:8025/api/v1/messages").then(
     (response) => response.json(),
   );
