@@ -1,0 +1,324 @@
+{
+  "backupFirst": [
+    {
+      "timestamp": "2026-12-10T09:34:27.533739+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_WRITERS",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 837
+    },
+    {
+      "timestamp": "2026-12-10T09:34:29.922288+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STORAGE_CLEANUP",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 2065
+    },
+    {
+      "timestamp": "2026-12-10T09:34:32.187700+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "LOGICAL_INVENTORY",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 2238
+    },
+    {
+      "timestamp": "2026-12-10T09:34:32.462144+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "POSTGRES_DUMP",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 249
+    },
+    {
+      "timestamp": "2026-12-10T09:34:57.931575+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_STORAGE",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 25440
+    },
+    {
+      "timestamp": "2026-12-10T09:34:58.797875+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "MANIFEST",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 34
+    },
+    {
+      "timestamp": "2026-12-10T09:34:59.639786+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTIC_BACKUP",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 817
+    },
+    {
+      "timestamp": "2026-12-10T09:35:42.948019+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "SERVICE_INTERRUPTION",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 76256
+    },
+    {
+      "timestamp": "2026-12-10T09:35:42.974334+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTART",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 43304
+    },
+    {
+      "timestamp": "2026-12-10T09:35:43.718686+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "PUBLISH",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 720
+    },
+    {
+      "timestamp": "2026-12-10T09:35:45.212772+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RETENTION",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 742
+    },
+    {
+      "timestamp": "2026-12-10T09:35:46.199524+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "INTEGRITY",
+      "correlationId": "8573c19a-ee1e-4f73-8464-aa1820b0b943",
+      "durationMs": 960
+    }
+  ],
+  "backupSecond": [
+    {
+      "timestamp": "2026-12-10T09:36:46.481378+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_WRITERS",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 962
+    },
+    {
+      "timestamp": "2026-12-10T09:36:50.105720+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STORAGE_CLEANUP",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 3299
+    },
+    {
+      "timestamp": "2026-12-10T09:36:53.056302+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "LOGICAL_INVENTORY",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 2904
+    },
+    {
+      "timestamp": "2026-12-10T09:36:53.489539+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "POSTGRES_DUMP",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 399
+    },
+    {
+      "timestamp": "2026-12-10T09:37:18.930488+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "STOP_STORAGE",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 25411
+    },
+    {
+      "timestamp": "2026-12-10T09:37:19.873488+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "MANIFEST",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 35
+    },
+    {
+      "timestamp": "2026-12-10T09:37:20.728489+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTIC_BACKUP",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 826
+    },
+    {
+      "timestamp": "2026-12-10T09:38:02.366598+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "SERVICE_INTERRUPTION",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 76840
+    },
+    {
+      "timestamp": "2026-12-10T09:38:02.411350+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTART",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 41642
+    },
+    {
+      "timestamp": "2026-12-10T09:38:03.350698+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "PUBLISH",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 903
+    },
+    {
+      "timestamp": "2026-12-10T09:38:04.899913+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RETENTION",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 756
+    },
+    {
+      "timestamp": "2026-12-10T09:38:05.965919+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "INTEGRITY",
+      "correlationId": "15b81330-1fdf-49f8-91b2-894bc045dc09",
+      "durationMs": 1037
+    }
+  ],
+  "restore": [
+    {
+      "timestamp": "2026-12-10T09:39:44.292376+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTIC_RESTORE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 768
+    },
+    {
+      "timestamp": "2026-12-10T09:39:44.409285+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "VERIFY_ARCHIVE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 54
+    },
+    {
+      "timestamp": "2026-12-10T09:39:46.494018+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "CREATE_INSTALLATION",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 2001
+    },
+    {
+      "timestamp": "2026-12-10T09:39:47.454322+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTORE_STORAGE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 9
+    },
+    {
+      "timestamp": "2026-12-10T09:39:52.431105+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_DATABASE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 4876
+    },
+    {
+      "timestamp": "2026-12-10T09:39:55.150401+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "POSTGRES_RESTORE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 2484
+    },
+    {
+      "timestamp": "2026-12-10T09:40:09.215126+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "START_STORAGE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 14013
+    },
+    {
+      "timestamp": "2026-12-10T09:40:11.585587+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTORED_INVENTORY",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 2291
+    },
+    {
+      "timestamp": "2026-12-10T09:40:11.739853+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "COMPARE_RESTORATION",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 89
+    },
+    {
+      "timestamp": "2026-12-10T09:40:14.239007+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "QUARANTINE_RESTORED_DELIVERIES",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 2431
+    },
+    {
+      "timestamp": "2026-12-10T09:40:14.310803+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESTORE_DATA_COMPLETE",
+      "correlationId": "92f9cf1e-d8b6-4fca-97fe-e4fccf8af943",
+      "durationMs": 31507
+    }
+  ],
+  "resume": [
+    {
+      "timestamp": "2026-12-10T09:40:51.859323+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESUME_WORKER",
+      "correlationId": "67bdf529-0f1c-41be-8540-c9ae9c357173",
+      "durationMs": 9162
+    },
+    {
+      "timestamp": "2026-12-10T09:41:01.050788+00:00",
+      "level": "info",
+      "component": "operations",
+      "event": "RESUME_APP",
+      "correlationId": "67bdf529-0f1c-41be-8540-c9ae9c357173",
+      "durationMs": 9148
+    }
+  ],
+  "repositoryBytes": {
+    "first": 2107452,
+    "second": 2170089,
+    "delta": 62637
+  },
+  "restoreComparison": {
+    "amounts": true,
+    "checkConstraints": true,
+    "migrations": true,
+    "objectCount": 3,
+    "objects": true,
+    "partialIndexes": true,
+    "passed": true,
+    "secrets": true,
+    "sequences": true,
+    "tableCount": 47,
+    "tables": true
+  }
+}

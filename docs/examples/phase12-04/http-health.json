@@ -1,0 +1,156 @@
+[
+  {
+    "kind": "anonymous",
+    "route": "/api/health",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 09:34:10 GMT",
+      "keep-alive": "timeout=5",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "transfer-encoding": "chunked",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": {
+      "status": "ok"
+    }
+  },
+  {
+    "kind": "anonymous",
+    "route": "/api/health/ready",
+    "status": 401,
+    "headers": {
+      "cache-control": "private, no-store",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 09:34:10 GMT",
+      "keep-alive": "timeout=5",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "transfer-encoding": "chunked",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": {
+      "code": "UNAUTHENTICATED",
+      "message": "Votre session a expiré. Reconnectez-vous."
+    }
+  },
+  {
+    "kind": "ADMIN",
+    "route": "/api/health/ready",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 09:34:11 GMT",
+      "keep-alive": "timeout=5",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "transfer-encoding": "chunked",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": {
+      "status": "ready",
+      "checks": {
+        "database": "ok",
+        "worker": "ok",
+        "storage": "ok"
+      }
+    }
+  },
+  {
+    "kind": "IT_MANAGER",
+    "route": "/api/health/ready",
+    "status": 403,
+    "headers": {
+      "cache-control": "private, no-store",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 09:34:11 GMT",
+      "keep-alive": "timeout=5",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "transfer-encoding": "chunked",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "Vous n’avez pas les droits nécessaires."
+    }
+  },
+  {
+    "kind": "TECHNICIAN",
+    "route": "/api/health/ready",
+    "status": 403,
+    "headers": {
+      "cache-control": "private, no-store",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 09:34:11 GMT",
+      "keep-alive": "timeout=5",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "transfer-encoding": "chunked",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "Vous n’avez pas les droits nécessaires."
+    }
+  },
+  {
+    "kind": "EMPLOYEE",
+    "route": "/api/health/ready",
+    "status": 403,
+    "headers": {
+      "cache-control": "private, no-store",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 09:34:11 GMT",
+      "keep-alive": "timeout=5",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "transfer-encoding": "chunked",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "Vous n’avez pas les droits nécessaires."
+    }
+  },
+  {
+    "journey": "employee-ticket-with-personal-data",
+    "status": 200
+  },
+  {
+    "workerEmailsSent": 2
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "fault": "injected exit 3 after real candidate snapshot",
+    "exitCode": 3,
+    "candidateExisted": true,
+    "candidateRemoved": true,
+    "servicesHealthy": true,
+    "previousCompleteSnapshotPreserved": true
+  }
+]

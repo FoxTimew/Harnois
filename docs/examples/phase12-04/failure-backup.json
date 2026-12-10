@@ -1,0 +1,19 @@
+[
+  {
+    "pending": 0,
+    "uncertain": 2,
+    "sessions": 0,
+    "objectCount": 3,
+    "restoredEmailsSent": 0
+  },
+  {
+    "syntheticFailureObjectBytes": 33554432
+  },
+  {
+    "fault": "SIGTERM during real restic upload",
+    "exitCode": 143,
+    "servicesHealthy": true,
+    "previousCompleteSnapshotPreserved": true,
+    "pendingSnapshots": 0
+  }
+]

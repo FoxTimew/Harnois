@@ -1,0 +1,450 @@
+{
+  "database": {
+    "tables": [
+      {
+        "name": "Account",
+        "count": 4,
+        "sha256": "65e8a80fffe9e5593bca191b4c24911e95f22fb85eea216dbf91a28d747ee630"
+      },
+      {
+        "name": "AccountAccess",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Attachment",
+        "count": 3,
+        "sha256": "495c44607cbfbcbff5549f034457ba44fc263a701267abf0435ad7da9b8f7124"
+      },
+      {
+        "name": "AuditLog",
+        "count": 10,
+        "sha256": "80727558256897f7ee761f909f16fa7a568f36d092d14dca40b32edc5453b305"
+      },
+      {
+        "name": "Category",
+        "count": 1,
+        "sha256": "3b98d716010a8ecd28afdf94941a1dedf65fd240e147505fe1f1a0ab3f482c1d"
+      },
+      {
+        "name": "Checklist",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "ChecklistEvent",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "ChecklistItem",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "ChecklistTemplate",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "ChecklistTemplateItem",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Department",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Employee",
+        "count": 4,
+        "sha256": "267597c5200c8ed2940d2b9baf99a540593f46cb0a45427f55f2fceff8ae0840"
+      },
+      {
+        "name": "EncryptionRotation",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Equipment",
+        "count": 1,
+        "sha256": "d5c72e710cc7aa933f25ff90a94e28b5b0d0cc1f9e70984cda44c2904e4afd5b"
+      },
+      {
+        "name": "EquipmentAssignment",
+        "count": 1,
+        "sha256": "d70d3f0d0377fb2ec435a657ad437af44f254681e670442ad8af590a3167fd40"
+      },
+      {
+        "name": "Invitation",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Invoice",
+        "count": 10,
+        "sha256": "c55c6bff5c8be4acdd864b3490195baf2cdfc39eb7c18a2d910510f21b4601dc"
+      },
+      {
+        "name": "License",
+        "count": 1,
+        "sha256": "ffe03de6dc85d2f656e95b5162fae11d9b4e09aed668f088a8bcd99e740d7237"
+      },
+      {
+        "name": "Location",
+        "count": 1,
+        "sha256": "591b45b25f4309d311795c2907467c5fdff70c1966aa692bb0d6816748d838b2"
+      },
+      {
+        "name": "Notification",
+        "count": 12,
+        "sha256": "22e39f229202a7f907231c08bab1e974bca2c1a7fb47518cfb7f574911cc5f0e"
+      },
+      {
+        "name": "NotificationDedupe",
+        "count": 14,
+        "sha256": "d4c5bd8a22e25b2e1caf6d036d95b75526da77a7214b27dc0c7c1af13c54bace"
+      },
+      {
+        "name": "NotificationPreference",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "NotificationSecret",
+        "count": 1,
+        "sha256": "cad8eacdd0dbe15eee5d9e29f612a2bada3f2b4ceb03bc6cce3a1adbd89b0171"
+      },
+      {
+        "name": "NotificationSettings",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Organization",
+        "count": 1,
+        "sha256": "083afb11b28dbca540615442344b07bd10f9ac56193602c1258ad84d1fe7361c"
+      },
+      {
+        "name": "RateLimit",
+        "count": 4,
+        "sha256": "8e2680ea9b12ff4a970ff7193107ee6ae7374924523b57f6c1418ab0df6dc71f"
+      },
+      {
+        "name": "RecoveryCode",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "ScheduledTask",
+        "count": 7,
+        "sha256": "41f5cd7e49d812597fbdb9382ad44fd38244b711156c7072a1b6f4ff9c8f289f"
+      },
+      {
+        "name": "Session",
+        "count": 4,
+        "sha256": "57f24a73e01668e790473bab8afad57de646f1b009372563595d5c48d27f081f"
+      },
+      {
+        "name": "Software",
+        "count": 1,
+        "sha256": "6b52f7dcebf145f3cf23433c71b5072639bd20f80364f3077dbc189847d337e3"
+      },
+      {
+        "name": "SoftwareAccount",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "SoftwarePlan",
+        "count": 1,
+        "sha256": "b5c418e3cb6fb0f55e822661c9001b6a7ebe0f5c8a2fb245308f204e39894457"
+      },
+      {
+        "name": "StorageCleanup",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Subscription",
+        "count": 1,
+        "sha256": "fb5915ebca1f7d19257686e47cd0d0f76b2487288ffc4e2b06e36eea77a88337"
+      },
+      {
+        "name": "SubscriptionEvent",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Supplier",
+        "count": 1,
+        "sha256": "4c5cc325e7a05a00af7af08f6e8dae4587b96fbcc3a3ba874cd4e127e4bf9f0b"
+      },
+      {
+        "name": "Ticket",
+        "count": 1,
+        "sha256": "e751f92dfb70caf116c6170503b4b22fc6987cc64432bed665d08f13c5a18b2b"
+      },
+      {
+        "name": "TicketComment",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "TicketEvent",
+        "count": 1,
+        "sha256": "98cba2a25d57ccbe17168495aab1a20735c6215e5bca0732c6655fcbb9cb5fb1"
+      },
+      {
+        "name": "TotpFactor",
+        "count": 3,
+        "sha256": "660982f987cb4e27a8a75e31468ff819c0f02259c3d7debad222155457bf1e11"
+      },
+      {
+        "name": "User",
+        "count": 4,
+        "sha256": "cb8bc4652179615ae8e6a6fca447be0fa17114f219c3c547c3196106e99c6ed7"
+      },
+      {
+        "name": "Verification",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "WebAuthnCredential",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "WorkerHeartbeat",
+        "count": 2,
+        "sha256": "fd572e699cc383b2649c81a0d9c47333ae1302246027861e9be5aa4f61855821"
+      },
+      {
+        "name": "_EquipmentToInvoice",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "_InvoiceToSubscription",
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "_prisma_migrations",
+        "count": 13,
+        "sha256": "8fbba29c6ba2728f23ec8382cb718a0c4335fba255fd1dce893c804bd8c9ffd1"
+      }
+    ],
+    "amounts": [
+      {
+        "table": "Equipment",
+        "column": "purchasePrice",
+        "total": "1234.56",
+        "count": "1"
+      },
+      {
+        "table": "Invoice",
+        "column": "amountExclTax",
+        "total": "12345.60",
+        "count": "10"
+      },
+      {
+        "table": "Invoice",
+        "column": "amountInclTax",
+        "total": "14814.70",
+        "count": "10"
+      },
+      {
+        "table": "Invoice",
+        "column": "taxAmount",
+        "total": "2469.10",
+        "count": "10"
+      },
+      {
+        "table": "SoftwarePlan",
+        "column": "listPrice",
+        "total": null,
+        "count": "0"
+      },
+      {
+        "table": "Subscription",
+        "column": "unitPrice",
+        "total": "19.99",
+        "count": "1"
+      }
+    ],
+    "sequences": [
+      { "name": "Equipment_inventoryNumber_seq", "value": "1", "called": true },
+      { "name": "Ticket_number_seq", "value": "1", "called": true }
+    ],
+    "migrations": [
+      {
+        "migration_name": "20261105160024_init",
+        "checksum": "db2008b4967a4999390cfb6bc856361d2be182b8ff2e6f8d1bdd1b6d66289cd9",
+        "finished_at": "2026-12-10T09:33:44.698Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261116145842_auth_rate_limit",
+        "checksum": "0058140c431291f7e7c78b12744022da7423ebb194d7787cc6f7455c58ee8a09",
+        "finished_at": "2026-12-10T09:33:44.740Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261127103847_session_last_seen",
+        "checksum": "3954c7f4d54e42dd183b5b34e1a6eac985fe88e9f8868648c5a4136b1c04b8a4",
+        "finished_at": "2026-12-10T09:33:44.779Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261127132955_employee_search_text",
+        "checksum": "2869ad5c6ad4ec3863420bd2e54c7933ef008ced62aef8fca9f30803c95ca195",
+        "finished_at": "2026-12-10T09:33:44.816Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261127155619_equipment_foundation",
+        "checksum": "99f4c7ed7777aa095b23b6b38f14069795f8b8e28c565800083c2332db71a41c",
+        "finished_at": "2026-12-10T09:33:44.885Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261130145727_software_subscription_accounts",
+        "checksum": "b6caffc4cca615955ac2e4b6987d52520068257eb91139a1123a9cac36e3e321",
+        "finished_at": "2026-12-10T09:33:44.932Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261202102317_invoice_files_storage",
+        "checksum": "fa7070e50d634cbc8c7da91b69108678c1ad05752acabc8f177e00b99543f8d1",
+        "finished_at": "2026-12-10T09:33:45.084Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261202122633_dashboard_global_search",
+        "checksum": "3c2951291ebaaadd562c467d4b6d6926ce15d19cf1cdc5f9486191b7b3a0c1e0",
+        "finished_at": "2026-12-10T09:33:45.317Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261202152040_ticketing",
+        "checksum": "6c2d0646d687d755db24b45ac840fb1ffe25d2fa93cfd7f0c2ae362ec86516e8",
+        "finished_at": "2026-12-10T09:33:45.347Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261204160738_checklist_workflows",
+        "checksum": "ada4634334ce0773ecdb7734c2a08a64e6ef776d41e62e49d984b1dcacdffd40",
+        "finished_at": "2026-12-10T09:33:45.372Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261208123405_notifications_scheduler",
+        "checksum": "670a7d324f98b14bb834691defe32a19bbb1b6dfcd1ea5809b37772ee7c022e6",
+        "finished_at": "2026-12-10T09:33:45.538Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261209161604_encryption_rotation",
+        "checksum": "633dbe155ca98ec4ae73e04f7abc8cc55a276f23344fed9c1ab98e6b0dd29c24",
+        "finished_at": "2026-12-10T09:33:45.598Z",
+        "rolled_back_at": null
+      },
+      {
+        "migration_name": "20261210090121_operations_health",
+        "checksum": "fe65062f2f56326fc3fa64b914218cdb101ef7dee5e649e1fbed1ef0d931c7a8",
+        "finished_at": "2026-12-10T09:33:45.626Z",
+        "rolled_back_at": null
+      }
+    ],
+    "partialIndexes": [
+      {
+        "name": "AccountAccess_active_account_employee_key",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX \"AccountAccess_active_account_employee_key\" ON public.\"AccountAccess\" USING btree (\"accountId\", \"employeeId\") WHERE (\"revokedAt\" IS NULL)"
+      },
+      {
+        "name": "Checklist_active_employee_type_key",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX \"Checklist_active_employee_type_key\" ON public.\"Checklist\" USING btree (\"employeeId\", type) WHERE ((type = ANY (ARRAY['ONBOARDING'::\"ChecklistType\", 'OFFBOARDING'::\"ChecklistType\"])) AND (status = ANY (ARRAY['PENDING'::\"ChecklistStatus\", 'IN_PROGRESS'::\"ChecklistStatus\"])))"
+      },
+      {
+        "name": "Checklist_active_other_template_key",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX \"Checklist_active_other_template_key\" ON public.\"Checklist\" USING btree (\"employeeId\", \"templateId\") WHERE ((type = 'OTHER'::\"ChecklistType\") AND (status = ANY (ARRAY['PENDING'::\"ChecklistStatus\", 'IN_PROGRESS'::\"ChecklistStatus\"])))"
+      },
+      {
+        "name": "EquipmentAssignment_active_equipment_key",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX \"EquipmentAssignment_active_equipment_key\" ON public.\"EquipmentAssignment\" USING btree (\"equipmentId\") WHERE (\"returnedAt\" IS NULL)"
+      },
+      {
+        "name": "Invitation_pending_email_key",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX \"Invitation_pending_email_key\" ON public.\"Invitation\" USING btree (email) WHERE ((\"acceptedAt\" IS NULL) AND (\"revokedAt\" IS NULL))"
+      },
+      {
+        "name": "License_active_subscription_employee_key",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX \"License_active_subscription_employee_key\" ON public.\"License\" USING btree (\"subscriptionId\", \"employeeId\") WHERE (\"revokedAt\" IS NULL)"
+      }
+    ],
+    "checkConstraints": [
+      {
+        "name": "Attachment_exactly_one_parent_check",
+        "validated": true,
+        "definition": "CHECK ((num_nonnulls(\"invoiceId\", \"ticketId\", \"equipmentId\", \"softwareId\", \"ticketCommentId\") = 1))"
+      },
+      {
+        "name": "ChecklistItem_at_most_one_source_check",
+        "validated": true,
+        "definition": "CHECK ((num_nonnulls(\"sourceLicenseId\", \"sourceAccessId\") <= 1))"
+      }
+    ],
+    "secrets": [
+      {
+        "category": "TOTP",
+        "count": 3,
+        "ciphertextSha256": "0211d95817340cff2cd60737af2c1c5933393d46cb6c6d8a6c11d4dcabd528fa",
+        "readable": true
+      },
+      {
+        "category": "LICENSE",
+        "count": 1,
+        "ciphertextSha256": "eff58812820b5080c404dffc91b369c47aae5a6b9a44e4a176164ca3d99e2a43",
+        "readable": true
+      },
+      {
+        "category": "NOTIFICATION",
+        "count": 1,
+        "ciphertextSha256": "4d13ec1ff9279ae5a0975074bf96e0062d3abf1fca0dd9e486ce9ca7bf0a1505",
+        "readable": true
+      }
+    ]
+  },
+  "objects": [
+    {
+      "key": "operations-fixture/object-0",
+      "size": 2046050,
+      "sha256": "c657d5111f1f7859222b905d69210855400fc60b599689dd9f21fe4c0041d991"
+    },
+    {
+      "key": "operations-fixture/object-1",
+      "size": 45,
+      "sha256": "a2fe6d8d8fef78d212024834a30f01112df82e786fbcb6ded1f1198becd05811"
+    },
+    {
+      "key": "operations-fixture/object-2",
+      "size": 1048576,
+      "sha256": "9bc1b2a288b26af7257a36277ae3816a7d4f16e89c1e7e77d0a5c48bad62b360"
+    }
+  ]
+}

@@ -4,3 +4,6 @@
 docs/examples/phase12-base-images/node-provenance/SHASUMS256.txt -text
 docs/examples/phase12-base-images/node-provenance/SHASUMS256.txt.sig binary
 docs/examples/phase12-base-images/node-provenance/release-key.asc -text
+docs/examples/phase12-04/restic-provenance/SHA256SUMS -text
+docs/examples/phase12-04/restic-provenance/SHA256SUMS.asc -text
+docs/examples/phase12-04/restic-provenance/release-key.asc -text

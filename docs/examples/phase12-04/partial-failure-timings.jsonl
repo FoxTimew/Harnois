@@ -1,0 +1,9 @@
+{"timestamp": "2026-12-10T09:55:54.661057+00:00", "level": "info", "component": "operations", "event": "STOP_WRITERS", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 808}
+{"timestamp": "2026-12-10T09:55:57.481384+00:00", "level": "info", "component": "operations", "event": "STORAGE_CLEANUP", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 2552}
+{"timestamp": "2026-12-10T09:55:59.952339+00:00", "level": "info", "component": "operations", "event": "LOGICAL_INVENTORY", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 2407}
+{"timestamp": "2026-12-10T09:56:00.276516+00:00", "level": "info", "component": "operations", "event": "POSTGRES_DUMP", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 277}
+{"timestamp": "2026-12-10T09:56:26.093413+00:00", "level": "info", "component": "operations", "event": "STOP_STORAGE", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 25770}
+{"timestamp": "2026-12-10T09:56:26.954612+00:00", "level": "info", "component": "operations", "event": "MANIFEST", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 73}
+{"timestamp": "2026-12-10T09:56:28.472011+00:00", "level": "info", "component": "operations", "event": "RESTIC_BACKUP_FAILED", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 1476}
+{"timestamp": "2026-12-10T09:56:29.924707+00:00", "level": "info", "component": "operations", "event": "BACKUP_FAILED", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 0}
+{"timestamp": "2026-12-10T09:57:08.432815+00:00", "level": "info", "component": "operations", "event": "SERVICE_INTERRUPTION", "correlationId": "4333dee0-87a2-43a7-be5d-f77e20d28db7", "durationMs": 74616}

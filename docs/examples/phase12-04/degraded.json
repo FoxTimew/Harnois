@@ -1,0 +1,33 @@
+[
+  {
+    "scenario": "worker",
+    "status": 503,
+    "body": {
+      "status": "unavailable",
+      "checks": {
+        "database": "ok",
+        "worker": "stale",
+        "storage": "ok"
+      }
+    },
+    "livenessStatus": 200
+  },
+  {
+    "scenario": "storage",
+    "status": 503,
+    "body": {
+      "status": "unavailable",
+      "checks": {
+        "database": "ok",
+        "worker": "ok",
+        "storage": "unavailable"
+      }
+    },
+    "livenessStatus": 200
+  },
+  {
+    "scenario": "database-down",
+    "internalCheckExit": 1,
+    "boundedFailure": true
+  }
+]

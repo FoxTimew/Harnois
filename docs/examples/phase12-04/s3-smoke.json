@@ -1,0 +1,8 @@
+[
+  {
+    "backend": "S3",
+    "backup": true,
+    "integrityReadAll": true,
+    "restoreVerified": true
+  }
+]

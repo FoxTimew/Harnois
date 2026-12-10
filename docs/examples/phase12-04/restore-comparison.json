@@ -1,0 +1,13 @@
+{
+  "amounts": true,
+  "checkConstraints": true,
+  "migrations": true,
+  "objectCount": 3,
+  "objects": true,
+  "partialIndexes": true,
+  "passed": true,
+  "secrets": true,
+  "sequences": true,
+  "tableCount": 47,
+  "tables": true
+}

@@ -1,0 +1,11 @@
+using temporary cache in /control/restic-cache/restic-check-cache-222518606
+create exclusive lock for repository
+load indexes
+check all packs
+1 additional files were found in the repo, which likely contain duplicate data.
+This is non-critical, you can run `restic prune` to correct this.
+check snapshots, trees and blobs
+[0:00] 100.00%  2 / 2 snapshots
+read all data
+[0:00] 100.00%  11 / 11 packs
+no errors were found

@@ -2,6 +2,29 @@
 
 ## Fait
 
+### Phase 12 — PR 4 : exploitation
+
+- PR #17 passée en Ready for review et mergée sur autorisation explicite ; branche
+  `feat/12-operations` depuis main `7752f72`.
+- Vivacité publique minimale, disponibilité ADMIN, healthchecks Node app/worker,
+  identité propre au worker et progression distincte du battement ; migration
+  `operations_health`, second migrate dev sans différence.
+- Journal JSON fermé, sorties libres des dépendances masquées ; parcours réel
+  ticket avec données fictives et emails Mailpit, sans données personnelles dans
+  les logs. Interface de connexion restaurée vérifiée à 375 et 1280 px.
+- restic 0.20.0 vérifié contre sa liste signée, scripts hôte avec verrou partagé,
+  sauvegarde cohérente, publication après redémarrage sain, rétention et contrôle
+  d'intégrité. Deux snapshots réels sur SFTP et essai indépendant du backend S3.
+- Restauration réelle sur volumes vierges : 47 tables, montants, deux séquences,
+  13 migrations, six index partiels, deux CHECK, trois objets et trois catégories
+  de secrets identiques. Sessions révoquées et deux envois mis en quarantaine.
+- SIGTERM pendant un transfert réel et code 3 injecté après un vrai candidat :
+  services remis en route, candidat exclu/supprimé, snapshot complet conservé.
+- Guide serveur, timer 04:15 Europe/Paris, conservation des clés et commandes
+  détaillées dans [EXPLOITATION.md](EXPLOITATION.md). Mesures et limites dans
+  [PHASE12-04-VALIDATION.md](PHASE12-04-VALIDATION.md). État CI : contrôles du
+  dernier commit de la PR ; aucune modification des workflows ni du serveur.
+
 ### Phase 12 — images de base, avant PR 4
 
 - PR #16 mergée sur autorisation explicite ; `chore/12-base-images` depuis main
@@ -397,6 +420,19 @@
 
 ## Décisions
 
+- Phase 12 PR 4 : restic 0.20.0 (19 novembre 2026), mot de passe dans un fichier
+  root, destination hors serveur SFTP ou S3. Snapshots `pending` interdits à la
+  restauration ; `complete` seulement après redémarrage vérifié. Lectures de
+  contrôle par fractions quotidiennes, lecture complète mensuelle, exercice de
+  restauration trimestriel. Timer non persistant pour éviter une coupure surprise
+  en journée ; alerte obligatoire si le dernier succès dépasse 24 h.
+- Le registre d'effacement et son rejeu appartiennent à la PR RGPD. Le répertoire
+  est inclus au snapshot ; un registre non vide exige une copie séparée, et bloque
+  actuellement toute réouverture restaurée. Ne jamais le vider pour contourner ce refus.
+- Les sorties libres des bibliothèques ne sont pas publiées dans les logs ; le
+  diagnostic repose sur des codes fermés et une reproduction sur données fictives.
+  L'identifiant aléatoire du journal n'est pas un traçage utilisateur interrequêtes.
+
 - Phase 12 images : distroless Debian 13 + binaire officiel Node 24.22.3, car
   l'image distroless Node directe embarque une version trop récente ; aucune
   couche npm dans le runtime. migrate reste slim avec npm 11.21.3 et correctifs
@@ -617,16 +653,30 @@
 
 ## Points ouverts
 
+- PR 4 : choisir la destination réellement hors serveur, déposer les clés dans
+  le coffre du propriétaire, installer le timer et raccorder le verrou au script
+  de déploiement. Aucun accès ni modification du serveur effectués. RPO 24 h à
+  superviser ; RTO mesuré localement, pas encore sur le serveur et son réseau.
+- Exécuter un exercice de restauration avec volume représentatif, images venant
+  du registre et secrets provenant du coffre. Le laboratoire de cette PR utilise
+  le même hôte Docker et des données entièrement fictives ; pas de test WAN réel.
+- PR RGPD : livrer le registre signé/chiffré, sa copie indépendante et son rejeu
+  avant réouverture. Les scripts actuels refusent un registre non vide.
+- Le worker de développement local régénérait Prisma en boucle après un redémarrage
+  de Docker ; les contrôles finaux sont isolés dans Linux. Sa configuration et ses
+  données ne sont pas modifiées par cette PR.
+
 - Audit images du 10 décembre 2026 : zéro critique/élevée détectée dans le
   runtime distroless ; migrate n'a plus de critique mais conserve des alertes
   élevées Debian et npm. Attendre les correctifs Trixie et les mises à jour
   compatibles de npm/Prisma/nft ; ne pas forcer leurs transitives. Détail complet
   et réserves d'analyse dans PHASE12-BASE-IMAGES.md. Bundles Next toujours suivis.
 - Images actualisées testées en amd64 seulement ; arm64 et déploiement réel
-  restent à vérifier. La PR 4 n'a pas été commencée.
+  restent à vérifier. L'exploitation de la PR 4 est décrite ci-dessus.
 - PR 3 : staging HTTPS, appareils réels, OAuth et Brevo réels non retestés ;
   modèle Nginx à installer par l'exploitant. Pause/reprise entre lots testée,
-  pas d'arrêt électrique/SIGKILL pendant COMMIT ni restauration ancienne réelle.
+  pas d'arrêt électrique/SIGKILL pendant COMMIT. La PR 4 vérifie une restauration
+  réelle avec secrets v1 et v2 et anciennes clés.
 
 - Phase 12 PR 1 : la copie compilée de cross-spawn dans Next reste présente et
   non corrigée ; exposition Windows écartée pour les conteneurs Linux. Ne pas
@@ -770,7 +820,8 @@
 
 - Compléter les métriques et alertes d'exploitation sur les échecs de nettoyage
   du stockage ; la reprise bornée de StorageCleanup est livrée en phase 11.
-- Phase 12 : sauvegarde et restauration cohérentes PostgreSQL + volume s3-data.
+- PR 4 livrée : sauvegarde et restauration cohérentes PostgreSQL + volume s3-data ;
+  compléter les exercices réguliers et les scénarios RGPD dans les PR suivantes.
 - Avoirs et antivirus des PDF si le périmètre métier l'exige ultérieurement.
 
 - Si le catalogue devient volumineux : paginer les sélecteurs, optimiser les
