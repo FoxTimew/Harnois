@@ -17,6 +17,17 @@ capture_snapshot() {
   BACKUP_PID=
   return "$result"
 }
+discard_candidate() {
+  local candidate
+  local -a candidates=()
+  "$RESTIC_BIN" snapshots --json --host "$HARNOIS_BACKUP_ID" --tag "harnois,run:$RUN_ID,pending" >"$WORK/candidates.json" || return 1
+  jq -e 'all(.[]; .id|test("^[0-9a-f]{64}$"))' "$WORK/candidates.json" >/dev/null || return 1
+  mapfile -t candidates < <(jq -r '.[].id' "$WORK/candidates.json")
+  for candidate in "${candidates[@]}"; do
+    # A tag filter without an ID or retention policy does not delete snapshots.
+    "$RESTIC_BIN" forget "$candidate" || return 1
+  done
+}
 
 restart_services() {
   if [[ "$STORAGE_WAS_RUNNING" == true ]]; then compose start seaweedfs >>"$WORK/restart.log" 2>&1 || return 1; wait_healthy seaweedfs || return 1; fi
@@ -39,11 +50,13 @@ finish() {
   fi
   if [[ "$SUCCESS" != true ]]; then
     # Exit 3 can have created a partial snapshot. It must never acquire the complete tag.
-    "$RESTIC_BIN" forget --host "$HARNOIS_BACKUP_ID" --tag "harnois,run:$RUN_ID,pending" >"$WORK/discard.log" 2>&1 || true
-    event BACKUP_FAILED
+    if ! discard_candidate >"$WORK/discard.log" 2>&1; then
+      event CANDIDATE_DISCARD_FAILED >>"$HARNOIS_STATE_DIR/$RUN_ID.jsonl"
+    fi
+    event BACKUP_FAILED >>"$HARNOIS_STATE_DIR/$RUN_ID.jsonl"
   fi
   if [[ "$RESTARTED" != true ]]; then
-    if ! restart_services; then event RESTART_FAILED; code=1; fi
+    if ! restart_services; then event RESTART_FAILED >>"$HARNOIS_STATE_DIR/$RUN_ID.jsonl"; code=1; fi
   fi
   remove_work
   exit "$code"

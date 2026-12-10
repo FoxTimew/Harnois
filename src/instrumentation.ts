@@ -21,6 +21,8 @@ export async function register() {
 }
 
 export async function onRequestError() {
-  const { log } = await import("./server/operations/log");
-  log("error", "REQUEST_FAILED");
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { log } = await import("./server/operations/log");
+    log("error", "REQUEST_FAILED");
+  }
 }
