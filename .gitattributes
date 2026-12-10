@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+# Keep the upstream signed release manifest and signature byte-for-byte.
+docs/examples/phase12-base-images/node-provenance/SHASUMS256.txt -text
+docs/examples/phase12-base-images/node-provenance/SHASUMS256.txt.sig binary
+docs/examples/phase12-base-images/node-provenance/release-key.asc -text

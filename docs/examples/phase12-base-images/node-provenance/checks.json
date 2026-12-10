@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-10",
+  "platform": "linux/amd64",
+  "releaseVersion": "24.22.3",
+  "releaseKeysCommit": "481637f813e912c4aa3622d7964ab426c97b8e8d",
+  "signature": {
+    "exitCode": 0,
+    "status": "VALIDSIG",
+    "fingerprint": "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356",
+    "manifestSha256": "06d17307d84ec057dd2783863f12cb228c9273f9424b330532e4e3699f5d47c9"
+  },
+  "archive": {
+    "name": "node-v24.22.3-linux-x64.tar.xz",
+    "sha256": "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb",
+    "dockerSha256Check": "OK"
+  },
+  "extractedBinarySha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+  "build": {
+    "command": "docker buildx bake -f .local/base-images-build.json --load",
+    "targets": ["runtime", "migrate"],
+    "exitCode": 0,
+    "baseBinaryComparison": "identical"
+  },
+  "rejectionChecks": [
+    {
+      "case": "signed manifest with first byte altered",
+      "exitCode": 1,
+      "observed": "BADSIG"
+    },
+    {
+      "case": "amd64 archive checksum replaced by 64 zeros in temporary Dockerfile",
+      "exitCode": 1,
+      "observed": "/tmp/node.tar.xz: FAILED"
+    },
+    {
+      "case": "tampered bytes appended to extracted Node in temporary Dockerfile",
+      "exitCode": 1,
+      "observed": "cmp: EOF on /usr/local/bin/node after byte 126891984"
+    }
+  ],
+  "images": [
+    {
+      "tag": "harnois-base-images:latest",
+      "id": "sha256:3a7ebe577d53c41282af32bd21ce2470bc75bc73a954e9af13f19c0db29b7c79",
+      "sizeBytes": 352672526,
+      "user": "65532:65532",
+      "probe": {
+        "version": "v24.22.3",
+        "binary": "/usr/local/bin/node",
+        "sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+        "paths": {
+          "/usr/local/bin/npm": false,
+          "/usr/local/bin/npx": false,
+          "/usr/local/bin/corepack": false,
+          "/usr/local/lib/node_modules/npm": false,
+          "/usr/bin/curl": false,
+          "/usr/bin/xz": false
+        }
+      }
+    },
+    {
+      "tag": "harnois-base-images-migrate:latest",
+      "id": "sha256:dbdb1898e4b0b8dc4464b9b160cedc21e80752491baf16c443dca76f04aecdc6",
+      "sizeBytes": 1950391388,
+      "user": "node",
+      "probe": {
+        "version": "v24.22.3",
+        "binary": "/usr/local/bin/node",
+        "sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+        "paths": {
+          "/usr/local/bin/npm": true,
+          "/usr/local/bin/npx": true,
+          "/usr/local/bin/corepack": true,
+          "/usr/local/lib/node_modules/npm": true,
+          "/usr/bin/curl": false,
+          "/usr/bin/xz": false
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "arm64, ppc64le and s390x checksums authenticated by the signed manifest; builds and execution not tested on those architectures.",
+    "App and worker share the same runtime image.",
+    "Trivy and functional reports from the initial PR remain historical evidence; this change adds provenance validation without changing the pinned Node source or runtime dependencies."
+  ]
+}

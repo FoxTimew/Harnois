@@ -4,6 +4,12 @@ PR courte `chore/12-base-images`, depuis le merge autorisé de PR #16 sur
 `main` (`6ca0531`). Aucun changement métier, de schéma, de verrou npm ou de workflow.
 La PR 4 n'est pas commencée.
 
+Complément avant merge : la provenance du binaire est désormais contrôlée
+explicitement au build, au-delà du digest de l'image source. Liste signée,
+identité du signataire, empreintes et tests de refus :
+[NODE-PROVENANCE.md](NODE-PROVENANCE.md). Ce complément ne change ni la version
+ni les octets du binaire Node mesuré ci-dessous.
+
 ## Choix des versions
 
 - **Node 24.22.3 LTS** : publié le 10 novembre 2026 selon l'index officiel

@@ -1,4 +1,29 @@
+# Archive hashes come from the GPG-verified Node release manifest.
+# Signer and reproducible verification: docs/NODE-PROVENANCE.md.
+FROM --platform=$BUILDPLATFORM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS node-verifier
+ARG TARGETARCH
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+RUN set -eu; \
+    case "$TARGETARCH" in \
+      amd64) arch=x64; checksum=4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb ;; \
+      arm64) arch=arm64; checksum=6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c ;; \
+      ppc64le) arch=ppc64le; checksum=c4b446699171f64763304a0bc6fb972b0fb4acb1de5358e52b4c52a95883593a ;; \
+      s390x) arch=s390x; checksum=b5dbeb563ffb81946478fd765ae92efc21117e410e4e9b7d966bf59b00cee55d ;; \
+      *) echo "Unsupported Node architecture: $TARGETARCH" >&2; exit 1 ;; \
+    esac; \
+    curl --fail --show-error --silent --location --proto '=https' --tlsv1.2 --retry 3 \
+      --output /tmp/node.tar.xz "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-$arch.tar.xz"; \
+    printf '%s  %s\n' "$checksum" /tmp/node.tar.xz | sha256sum --check --strict; \
+    mkdir /verified; \
+    tar -xJf /tmp/node.tar.xz -C /verified --strip-components=2 "node-v24.22.3-linux-$arch/bin/node"; \
+    test -x /verified/node
+
 FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS base
+# Compare without persisting an extra binary layer in the tooling image.
+RUN --mount=type=bind,from=node-verifier,source=/verified/node,target=/tmp/verified-node \
+    cmp /usr/local/bin/node /tmp/verified-node
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends openssl ca-certificates \
@@ -42,7 +67,7 @@ FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
-COPY --from=base /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-verifier /verified/node /usr/local/bin/node
 COPY --from=builder --chown=65532:65532 /app/.next/standalone ./
 USER 65532:65532
 EXPOSE 3000

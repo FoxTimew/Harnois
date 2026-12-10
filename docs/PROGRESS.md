@@ -9,6 +9,11 @@
   dans l'outillage slim ; correctifs APT disponibles intégrés.
 - Runtime app/worker distroless, même binaire Node officiel ; npm/npx/corepack
   absents de toutes les couches, healthcheck exec Node, UID et tmpfs 65532.
+- Complément PR #17 : signature GPG de SHASUMS256.txt vérifiée avec une clé active
+  de publication Node ; SHA-256 des archives épinglés dans Dockerfile, extraction
+  après contrôle et comparaison octet pour octet avec le Node de build/migrate.
+  Retour obligatoire à distroless Node officiel dès qu'une version admissible
+  est disponible ; détails et preuves dans NODE-PROVENANCE.md.
 - Photos sans EXIF via S3 réel, PDF d'attestation/étiquettes, 14 emails Mailpit,
   arrêts SIGTERM et toutes les commandes migrate vérifiés ; 1054 tests verts.
 - Audit Trivy avant/après, limites des bundles compilés et analyse des alertes
