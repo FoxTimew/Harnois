@@ -330,7 +330,14 @@ it.each(roles)(
     expect(nav.personal.some((item) => item.id === "my-employee")).toBe(true);
     expect(nav.admin.map((item) => item.id)).toEqual(
       role === "ADMIN"
-        ? ["notifications-admin", "users", "invitations", "mfa", "audit"]
+        ? [
+            "privacy-admin",
+            "notifications-admin",
+            "users",
+            "invitations",
+            "mfa",
+            "audit",
+          ]
         : role === "IT_MANAGER"
           ? ["invitations", "audit"]
           : [],
