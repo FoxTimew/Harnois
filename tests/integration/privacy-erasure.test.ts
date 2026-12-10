@@ -475,16 +475,27 @@ it("requires a fresh ADMIN proof and explicit confirmations for erasure and arch
 it("proposes age-eligible dossiers once per daily slot to ADMIN only", async () => {
   const s = await subject();
   const now = new Date("2030-06-05T08:00:00Z");
-  await runScheduledBatch(f.db, "privacy-candidates", now);
-  await runScheduledBatch(f.db, "privacy-candidates", now);
-  const proposals = await f.db.notification.findMany({
-    where: { userId: s.actor.userId, event: "PRIVACY_REVIEW" },
+  const saved = await f.db.scheduledTask.findUnique({
+    where: { key: "privacy-candidates" },
   });
-  expect(proposals).toHaveLength(1);
-  expect(proposals[0].body).not.toContain(s.employee.email);
-  expect(
-    await f.db.notification.count({
-      where: { userId: s.subject.userId, event: "PRIVACY_REVIEW" },
-    }),
-  ).toBe(0);
+  await f.db.scheduledTask.deleteMany({ where: { key: "privacy-candidates" } });
+  try {
+    await runScheduledBatch(f.db, "privacy-candidates", now);
+    await runScheduledBatch(f.db, "privacy-candidates", now);
+    const proposals = await f.db.notification.findMany({
+      where: { userId: s.actor.userId, event: "PRIVACY_REVIEW" },
+    });
+    expect(proposals).toHaveLength(1);
+    expect(proposals[0].body).not.toContain(s.employee.email);
+    expect(
+      await f.db.notification.count({
+        where: { userId: s.subject.userId, event: "PRIVACY_REVIEW" },
+      }),
+    ).toBe(0);
+  } finally {
+    await f.db.scheduledTask.deleteMany({
+      where: { key: "privacy-candidates" },
+    });
+    if (saved) await f.db.scheduledTask.create({ data: saved });
+  }
 });

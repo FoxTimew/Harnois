@@ -97,14 +97,16 @@ APP_WAS_RUNNING=true WORKER_WAS_RUNNING=true STORAGE_WAS_RUNNING=true
 STORAGE=$(storage_path)
 [[ -d "$STORAGE" && ! -L "$STORAGE" && "$STORAGE" == /* ]] || fail INVALID_STORAGE_VOLUME
 [[ -d "$ERASURE_LEDGER_DIR" && ! -L "$ERASURE_LEDGER_DIR" ]] || fail LEDGER_DIRECTORY_REQUIRED
-if [[ -n $(find "$ERASURE_LEDGER_DIR" -mindepth 1 -print -quit) ]]; then
-  : "${ERASURE_LEDGER_COPY_HOOK:?A separate off-server ledger copy is required}"
-  private_file "$ERASURE_LEDGER_COPY_HOOK"
-  stage LEDGER_EXTERNAL_COPY "$ERASURE_LEDGER_COPY_HOOK" "$ERASURE_LEDGER_DIR" >"$WORK/ledger-copy.log" 2>&1
-fi
 INTERRUPTION_START=$(now_ms)
 stage STOP_WRITERS stop_writers >"$WORK/stop-writers.log" 2>&1
 if ! stopped_cleanly app || ! stopped_cleanly worker; then fail WRITERS_NOT_DRAINED; fi
+stage VERIFY_LEDGER_MIRRORS privacy_cli verify >"$PAYLOAD/ledger-checkpoint.json" 2>"$WORK/ledger.stderr"
+if [[ -f "$ERASURE_LEDGER_DIR/head.json" ]]; then
+  jq -S '{version,count,digest}' "$ERASURE_LEDGER_DIR/head.json" >"$WORK/host-head.json"
+  jq -S '{version,count,digest}' "$PAYLOAD/ledger-checkpoint.json" >"$WORK/container-head.json"
+  cmp "$WORK/host-head.json" "$WORK/container-head.json" || fail LEDGER_MOUNT_MISMATCH
+elif [[ -n $(find "$ERASURE_LEDGER_DIR" -mindepth 1 -print -quit) ]]; then fail LEDGER_HEAD_REQUIRED;
+elif [[ $(jq -r .count "$PAYLOAD/ledger-checkpoint.json") != 0 ]]; then fail LEDGER_MOUNT_MISMATCH; fi
 stage STORAGE_CLEANUP operation_cli prepare-backup --writers-stopped >"$WORK/cleanup.jsonl" 2>"$WORK/cleanup.stderr"
 stage LOGICAL_INVENTORY operation_cli inventory >"$PAYLOAD/inventory.json" 2>"$WORK/inventory.stderr"
 stage POSTGRES_DUMP dump_database

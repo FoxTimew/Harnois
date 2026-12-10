@@ -30,7 +30,8 @@
     "worker": "node --conditions=react-server --import tsx src/server/worker/index.ts",
     "tasks:run": "node --conditions=react-server --import tsx scripts/run-task.ts",
     "crypto:rotate": "node --conditions=react-server --import tsx scripts/rotate-encryption-key.ts",
-    "security:guards": "node --import tsx scripts/check-auth-guards.ts"
+    "security:guards": "node --import tsx scripts/check-auth-guards.ts",
+    "privacy:ledger": "node --conditions=react-server --import tsx scripts/privacy-erasure.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1177.0",

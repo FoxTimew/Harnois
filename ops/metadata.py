@@ -56,7 +56,7 @@ def main():
         payload, storage = Path(payload), Path(storage)
         # Restic authenticates physical files. Stored immutable-object hashes come from PostgreSQL.
         objects = json.loads((payload / "inventory.json").read_text())["objects"]
-        write(payload / "manifest.json", {"format": 2, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "commit": revision, "postgresMajor": 17, "images": json.loads(Path(image_file).read_text()), "payloadPath": str(payload), "storagePath": str(storage), "files": files(payload, False), "storageFiles": files(storage, False), "objects": objects, "privacyRegistryVersion": 0})
+        write(payload / "manifest.json", {"format": 2, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "commit": revision, "postgresMajor": 17, "images": json.loads(Path(image_file).read_text()), "payloadPath": str(payload), "storagePath": str(storage), "files": files(payload, False), "storageFiles": files(storage, False), "objects": objects, "privacyRegistryVersion": 1 if (payload / "ledger-checkpoint.json").exists() else 0})
     elif command == "verify":
         target, snapshot_file = args
         target = Path(target).resolve()
@@ -82,9 +82,13 @@ def main():
             raise ValueError("Checksum mismatch")
         if not legacy and manifest["objects"] != json.loads((payload / "inventory.json").read_text())["objects"]:
             raise ValueError("Object manifest mismatch")
-        # PR 6 will implement signed-ledger replay. Never reopen an old snapshot silently.
-        if manifest["privacyRegistryVersion"] != 0 or any((payload / "erasure-ledger").iterdir()):
-            raise ValueError("Ledger replay required")
+        # Cryptographic verification/replay uses the CURRENT independent registry before reopening.
+        if manifest["privacyRegistryVersion"] not in (0, 1):
+            raise ValueError("Unsupported ledger")
+        if manifest["privacyRegistryVersion"] == 1 and not (payload / "ledger-checkpoint.json").is_file():
+            raise ValueError("Missing ledger checkpoint")
+        if manifest["privacyRegistryVersion"] == 0 and any((payload / "erasure-ledger").iterdir()):
+            raise ValueError("Unversioned ledger")
         write(target / "verified.json", {"payload": str(payload), "storage": str(storage), "commit": manifest["commit"], "images": manifest["images"]})
     elif command == "compare":
         before, after, output = args

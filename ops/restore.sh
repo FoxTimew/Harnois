@@ -13,7 +13,7 @@ for volume in postgres-data s3-data s3-config; do
     [[ -d "$path" && ! -L "$path" && -z $(find "$path" -mindepth 1 ! -type d -print -quit) ]] || fail FRESH_VOLUMES_REQUIRED
   fi
 done
-[[ -d "$ERASURE_LEDGER_DIR" && -z $(find "$ERASURE_LEDGER_DIR" -mindepth 1 -print -quit) ]] || fail CURRENT_LEDGER_REPLAY_REQUIRED
+[[ -d "$ERASURE_LEDGER_DIR" ]] || fail CURRENT_LEDGER_REPLAY_REQUIRED
 private_tmp
 RESTORE_PARENT=$(realpath -m -- "$HARNOIS_RESTORE_DIR")
 [[ "$RESTORE_PARENT" != / && ! -L "$HARNOIS_RESTORE_DIR" ]] || fail INVALID_RESTORE_DIRECTORY
@@ -67,6 +67,16 @@ start_storage() { compose up -d --no-build seaweedfs s3-bucket && wait_healthy s
 stage START_STORAGE start_storage >"$WORK/start-storage.log" 2>&1
 stage RESTORED_INVENTORY operation_cli inventory-verified >"$WORK/restored-inventory.json" 2>"$WORK/inventory.stderr"
 stage COMPARE_RESTORATION python3 "$OPS_ROOT/metadata.py" compare "$PAYLOAD/inventory.json" "$WORK/restored-inventory.json" "$HARNOIS_STATE_DIR/restore-comparison.json"
+stage VERIFY_CURRENT_LEDGER privacy_cli verify >"$WORK/current-checkpoint.json" 2>"$WORK/ledger.stderr"
+if [[ -f "$PAYLOAD/ledger-checkpoint.json" ]]; then cp -- "$PAYLOAD/ledger-checkpoint.json" "$WORK/snapshot-checkpoint.json";
+else printf '{"version":1,"count":0,"digest":"%064d"}\n' 0 >"$WORK/snapshot-checkpoint.json"; fi
+if [[ -n ${ERASURE_LEDGER_CHECKPOINT_FILE:-} || $(jq -r .count "$WORK/current-checkpoint.json") != 0 || $(jq -r .count "$WORK/snapshot-checkpoint.json") != 0 ]]; then
+  : "${ERASURE_LEDGER_CHECKPOINT_FILE:?Latest off-server checkpoint required}"
+  private_file "$ERASURE_LEDGER_CHECKPOINT_FILE"
+  jq -n --slurpfile current "$ERASURE_LEDGER_CHECKPOINT_FILE" --slurpfile snapshot "$WORK/snapshot-checkpoint.json" '{current:$current[0],snapshot:$snapshot[0]}' >"$WORK/replay-input.json"
+  stage REPLAY_ERASURES privacy_cli replay --writers-stopped <"$WORK/replay-input.json" >"$WORK/replay.json" 2>"$WORK/replay.stderr"
+fi
+cp -- "$WORK/current-checkpoint.json" "$HARNOIS_STATE_DIR/restore-ledger-checkpoint.json"
 stage QUARANTINE_RESTORED_DELIVERIES operation_cli quarantine-restore --writers-stopped >"$WORK/quarantine.jsonl" 2>"$WORK/quarantine.stderr"
 jq --arg project "$HARNOIS_PROJECT" --arg snapshot "$SNAPSHOT" --arg run "$RUN_ID" '{project:$project,snapshot:$snapshot,run:$run,commit:.commit,images:.images,reviewRequired:true}' "$RESTORE/verified.json" >"$HARNOIS_STATE_DIR/restore-review.json"
 event RESTORE_DATA_COMPLETE "$(( $(now_ms) - TOTAL_START ))" >>"$HARNOIS_STATE_DIR/$RUN_ID.jsonl"
